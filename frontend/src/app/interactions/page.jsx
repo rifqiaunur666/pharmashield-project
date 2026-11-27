@@ -146,11 +146,11 @@ export default function DrugInteractionsPage() {
   return (
     <div className="space-y-6 animate-fade-in">
       <PageHeader
-        title="Uji Interaksi Antar-Obat &amp; Skrining Alergi"
-        description="Analisis kompatibilitas farmakokinetik dan farmakodinamik antara kombinasi obat serta validasi silang terhadap rekam alergi pasien."
+        title="Cek Bahaya Campuran Obat"
+        description="Periksa apakah dua obat atau lebih aman diminum bersamaan, serta pastikan tidak memicu alergi Anda."
         breadcrumbs={[
-          { label: 'Konsol', href: '/app' },
-          { label: 'Uji Interaksi Obat' },
+          { label: 'Beranda', href: '/app' },
+          { label: 'Cek Campuran Obat' },
         ]}
       />
 
@@ -159,17 +159,17 @@ export default function DrugInteractionsPage() {
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[var(--border-hairline)] pb-4">
           <div className="space-y-1">
             <h2 className="text-base font-bold text-[var(--text-primary)]">
-              Daftar Sediaan yang Diuji
+              Daftar Obat yang Mau Dicek
             </h2>
             <p className="text-xs text-[var(--text-secondary)]">
-              Masukkan minimal dua jenis obat untuk menganalisis risiko toksisitas atau penurunan efikasi terapi.
+              Masukkan minimal dua nama obat untuk mengecek apakah ada efek samping jika diminum berbarengan.
             </p>
           </div>
 
           {/* Quick Presets */}
           <div className="flex items-center gap-1.5 flex-wrap">
             <span className="text-[11px] font-mono text-[var(--text-muted)] hidden sm:inline">
-              Uji Cepat:
+              Contoh Campuran:
             </span>
             {PRESET_COMBINATIONS.map((preset, idx) => (
               <button

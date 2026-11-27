@@ -255,26 +255,26 @@ export default function WorkspacePage() {
               <div className="space-y-1">
                 <div className="flex items-center gap-2 flex-wrap">
                   <span className="text-xs font-semibold text-[var(--text-primary)]">
-                    Profil Rekam Medis:
+                    Profil Kesehatan:
                   </span>
                   {user?.medical_profile?.profile_completed ? (
-                    <StatusPill status="safe" label="Lengkap & Terverifikasi" size="sm" />
+                    <StatusPill status="safe" label="Lengkap" size="sm" />
                   ) : (
-                    <StatusPill status="caution" label="Belum Dilengkapi" size="sm" />
+                    <StatusPill status="caution" label="Belum Diisi" size="sm" />
                   )}
                 </div>
                 <p className="text-xs text-[var(--text-secondary)]">
-                  Alergi Terdaftar:{' '}
+                  Riwayat Alergi:{' '}
                   <span className="font-mono text-[var(--text-primary)] font-medium">
                     {user?.medical_profile?.allergies?.length > 0
                       ? user.medical_profile.allergies.join(', ')
-                      : 'Nihil'}
+                      : 'Tidak ada'}
                   </span>{' '}
-                  | Resep Rutin:{' '}
+                  | Obat Rutin:{' '}
                   <span className="font-mono text-[var(--text-primary)] font-medium">
                     {user?.medical_profile?.current_prescriptions?.length > 0
                       ? user.medical_profile.current_prescriptions.join(', ')
-                      : 'Nihil'}
+                      : 'Tidak ada'}
                   </span>
                 </p>
               </div>
@@ -286,39 +286,39 @@ export default function WorkspacePage() {
               leftIcon={<Settings size={14} strokeWidth={1.75} />}
               onClick={openProfileModal}
             >
-              Perbarui Data Medis
+              Atur Alergi &amp; Obat Rutin
             </Button>
           </div>
 
           {/* Metric Grid: 12-column responsive layout */}
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
             <StatBlock
-              label="Indeks Kelayakan"
+              label="Persentase Obat Aman"
               value={hasHistory ? `${safeRate}%` : null}
-              caption={hasHistory ? 'Rasio sediaan aman dikonsumsi' : 'Belum ada log evaluasi'}
+              caption={hasHistory ? 'Dari riwayat obat yang diperiksa' : 'Belum ada obat yang diperiksa'}
               intent={safeRate >= 80 ? 'safe' : safeRate !== null ? 'caution' : 'default'}
               icon={<Activity size={16} strokeWidth={1.75} />}
             />
             <StatBlock
-              label="Total Pemindaian"
+              label="Total Obat Diperiksa"
               value={metrics.total}
-              unit="evaluasi"
-              caption="Seluruh rekam jejak sistem"
+              unit="obat"
+              caption="Tersimpan di akun Anda"
               icon={<HistoryIcon size={16} strokeWidth={1.75} />}
             />
             <StatBlock
-              label="Sediaan Bebas Risiko"
+              label="Obat Aman Diminum"
               value={metrics.safe}
-              unit="sediaan"
-              caption="Status aman tanpa kontraindikasi"
+              unit="obat"
+              caption="Sesuai aturan pakai"
               intent="safe"
               icon={<ShieldCheck size={16} strokeWidth={1.75} />}
             />
             <StatBlock
-              label="Perhatian & Peringatan"
+              label="Perlu Resep / Waspada"
               value={metrics.warning + metrics.danger}
-              unit="sediaan"
-              caption="Obat Keras atau risiko interaksi"
+              unit="obat"
+              caption="Perlu resep atau ada pantangan"
               intent={metrics.warning + metrics.danger > 0 ? 'risk' : 'default'}
               icon={<AlertTriangle size={16} strokeWidth={1.75} />}
             />
@@ -329,10 +329,10 @@ export default function WorkspacePage() {
             <div className="flex items-center justify-between">
               <div>
                 <h2 className="text-base font-semibold text-[var(--text-primary)]">
-                  Log Evaluasi Terakhir
+                  Riwayat Pemeriksaan Terakhir
                 </h2>
                 <p className="text-xs text-[var(--text-secondary)]">
-                  Catatan pemindaian sediaan obat yang telah diuji keamanannya.
+                  Daftar obat yang baru saja Anda periksa keamanannya.
                 </p>
               </div>
             </div>
