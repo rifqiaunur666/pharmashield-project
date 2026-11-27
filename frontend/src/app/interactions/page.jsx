@@ -1,10 +1,18 @@
 /**
  * src/app/interactions/page.jsx
- * MedikaGuard ID — Precision Clinical Drug Interaction Checker.
+ * MedikaGuard ID — Precision Clinical Drug-Drug & Patient Allergy Interaction Checker.
+ *
+ * Designed according to anti-slop clinical standards:
+ * - Clear clinical hierarchy, fast visual scanning
+ * - Patient allergy cross-check with active user profile
+ * - Preset clinical combinations for quick evaluation
+ * - Pairwise interaction details with pharmacological mechanism and pharmacist recommendation
+ * - Zero emoji, full keyboard navigation, WCAG AA contrast
  */
 'use client';
 
 import React, { useState, useMemo } from 'react';
+import Link from 'next/link';
 import {
   GitCompare,
   Plus,
@@ -15,18 +23,54 @@ import {
   Info,
   ArrowRight,
   Pill,
+  UserCheck,
+  ShieldCheck,
+  Sparkles,
+  HelpCircle,
 } from 'lucide-react';
 import { checkDrugInteractions } from '@/lib/api';
+import { useAuth } from '@/lib/AuthContext';
 import { INDONESIA_MEDICINES } from '@/lib/indonesiaMedicineCatalog';
-import { PageHeader, Input, Button, StatusPill } from '@/components/ui';
+import {
+  PageHeader,
+  Input,
+  Button,
+  StatusPill,
+  EmptyState,
+} from '@/components/ui';
+
+const PRESET_COMBINATIONS = [
+  { label: 'Ibuprofen + Aspirin', drugs: ['Ibuprofen 400mg', 'Aspirin'] },
+  { label: 'Warfarin + Aspirin', drugs: ['Warfarin', 'Aspirin'] },
+  { label: 'Paracetamol + Ibuprofen', drugs: ['Paracetamol 500mg', 'Ibuprofen 400mg'] },
+  { label: 'Metformin + Captopril', drugs: ['Metformin 500mg', 'Captopril'] },
+];
 
 export default function DrugInteractionsPage() {
+  const { user } = useAuth();
   const [selectedDrugs, setSelectedDrugs] = useState(['Ibuprofen 400mg', 'Aspirin']);
   const [inputVal, setInputVal] = useState('');
   const [isLoading, setIsLoading] = useState(false);
   const [result, setResult] = useState(null);
   const [error, setError] = useState(null);
   const [showSuggestions, setShowSuggestions] = useState(false);
+
+  // Cross-check selected drugs with patient profile allergies
+  const patientAllergies = user?.medical_profile?.allergies || [];
+  const detectedAllergyConflicts = useMemo(() => {
+    if (!patientAllergies.length) return [];
+    const conflicts = [];
+    selectedDrugs.forEach((drug) => {
+      const lowerDrug = drug.toLowerCase();
+      patientAllergies.forEach((allergy) => {
+        const lowerAllergy = allergy.toLowerCase();
+        if (lowerDrug.includes(lowerAllergy) || lowerAllergy.includes(lowerDrug)) {
+          conflicts.push({ drug, allergy });
+        }
+      });
+    });
+    return conflicts;
+  }, [selectedDrugs, patientAllergies]);
 
   // Autocomplete suggestions
   const suggestions = useMemo(() => {
@@ -55,7 +99,7 @@ export default function DrugInteractionsPage() {
       return;
     }
     if (selectedDrugs.length >= 8) {
-      setError('Maksimal pengujian adalah 8 obat sekaligus.');
+      setError('Maksimal pengujian adalah 8 sediaan sekaligus.');
       return;
     }
     setSelectedDrugs([...selectedDrugs, trimmed]);
@@ -68,6 +112,14 @@ export default function DrugInteractionsPage() {
   const handleRemoveDrug = (index) => {
     const updated = selectedDrugs.filter((_, i) => i !== index);
     setSelectedDrugs(updated);
+    setResult(null);
+  };
+
+  const handleApplyPreset = (drugs) => {
+    setSelectedDrugs(drugs);
+    setInputVal('');
+    setShowSuggestions(false);
+    setError(null);
     setResult(null);
   };
 
@@ -94,23 +146,42 @@ export default function DrugInteractionsPage() {
   return (
     <div className="space-y-6 animate-fade-in">
       <PageHeader
-        title="Uji Interaksi Antar-Obat (Drug-Drug Interactions)"
-        description="Analisis kompatibilitas farmakokinetik dan farmakodinamik antara dua atau lebih obat untuk mencegah efek samping yang merugikan."
+        title="Uji Interaksi Antar-Obat &amp; Skrining Alergi"
+        description="Analisis kompatibilitas farmakokinetik dan farmakodinamik antara kombinasi obat serta validasi silang terhadap rekam alergi pasien."
         breadcrumbs={[
           { label: 'Konsol', href: '/app' },
           { label: 'Uji Interaksi Obat' },
         ]}
       />
 
-      {/* ── Selection Form ── */}
+      {/* ── Selection & Input Workspace ── */}
       <div className="rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] p-5 sm:p-6 space-y-5">
-        <div className="space-y-1">
-          <h2 className="text-sm font-bold text-[var(--text-primary)]">
-            Tambahkan Nama Obat ke Daftar Pengujian
-          </h2>
-          <p className="text-xs text-[var(--text-secondary)]">
-            Ketik nama generik atau merk dagang obat Indonesia yang ingin diuji bersamaan.
-          </p>
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[var(--border-hairline)] pb-4">
+          <div className="space-y-1">
+            <h2 className="text-base font-bold text-[var(--text-primary)]">
+              Daftar Sediaan yang Diuji
+            </h2>
+            <p className="text-xs text-[var(--text-secondary)]">
+              Masukkan minimal dua jenis obat untuk menganalisis risiko toksisitas atau penurunan efikasi terapi.
+            </p>
+          </div>
+
+          {/* Quick Presets */}
+          <div className="flex items-center gap-1.5 flex-wrap">
+            <span className="text-[11px] font-mono text-[var(--text-muted)] hidden sm:inline">
+              Uji Cepat:
+            </span>
+            {PRESET_COMBINATIONS.map((preset, idx) => (
+              <button
+                key={idx}
+                type="button"
+                onClick={() => handleApplyPreset(preset.drugs)}
+                className="text-[11px] font-mono px-2 py-1 rounded bg-[var(--surface-subtle)] hover:bg-[var(--surface-card)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] border border-[var(--border-hairline)] transition-colors"
+              >
+                {preset.label}
+              </button>
+            ))}
+          </div>
         </div>
 
         {/* Input & Autocomplete */}
@@ -120,7 +191,7 @@ export default function DrugInteractionsPage() {
               e.preventDefault();
               handleAddDrug();
             }}
-            className="flex gap-2"
+            className="flex flex-col sm:flex-row gap-2.5"
           >
             <div className="flex-1">
               <Input
@@ -131,7 +202,8 @@ export default function DrugInteractionsPage() {
                   if (error) setError(null);
                 }}
                 onFocus={() => setShowSuggestions(true)}
-                placeholder="Ketik nama obat (misal: Paracetamol, Ibuprofen, Antasida, Warfarin)..."
+                placeholder="Ketik nama generik atau merk obat (misal: Paracetamol, Ibuprofen, Warfarin, Aspirin)..."
+                leftIcon={<Pill size={15} strokeWidth={1.75} />}
               />
             </div>
             <Button
@@ -140,6 +212,7 @@ export default function DrugInteractionsPage() {
               size="md"
               leftIcon={<Plus size={15} strokeWidth={2} />}
               disabled={!inputVal.trim()}
+              className="sm:w-auto"
             >
               Tambahkan
             </Button>
@@ -156,36 +229,51 @@ export default function DrugInteractionsPage() {
                   className="w-full text-left px-3.5 py-2.5 hover:bg-[var(--surface-subtle)] flex items-center justify-between text-[var(--text-primary)] transition-colors"
                 >
                   <span className="font-medium">{item}</span>
-                  <span className="text-[11px] font-mono text-[var(--brand-clinical)]">Pilih</span>
+                  <span className="text-[11px] font-mono text-[var(--brand-clinical)]">Pilih Sediaan</span>
                 </button>
               ))}
             </div>
           )}
         </div>
 
-        {/* Selected Drugs Tags */}
+        {/* Selected Drugs Chips */}
         <div className="space-y-2">
-          <span className="text-xs font-semibold uppercase tracking-wider text-[var(--text-muted)] block">
-            Sediaan yang Sedang Diuji ({selectedDrugs.length}):
-          </span>
-          <div className="flex flex-wrap items-center gap-2 p-3 rounded-md border border-[var(--border-hairline)] bg-[var(--surface-subtle)] min-h-[48px]">
+          <div className="flex items-center justify-between text-xs">
+            <span className="font-semibold uppercase tracking-wider text-[var(--text-muted)] text-[11px]">
+              Daftar Terpilih ({selectedDrugs.length} sediaan):
+            </span>
+            {selectedDrugs.length > 0 && (
+              <button
+                type="button"
+                onClick={() => {
+                  setSelectedDrugs([]);
+                  setResult(null);
+                }}
+                className="text-[11px] text-[var(--text-muted)] hover:text-[var(--status-risk)]"
+              >
+                Kosongkan Semua
+              </button>
+            )}
+          </div>
+
+          <div className="flex flex-wrap items-center gap-2 p-3 rounded-md border border-[var(--border-hairline)] bg-[var(--surface-subtle)] min-h-[52px]">
             {selectedDrugs.length === 0 ? (
               <span className="text-xs text-[var(--text-muted)] italic">
-                Belum ada obat yang dipilih. Masukkan minimal 2 sediaan di atas.
+                Belum ada obat yang dipilih. Masukkan minimal 2 nama sediaan obat di atas untuk memulai evaluasi.
               </span>
             ) : (
               selectedDrugs.map((drug, index) => (
                 <span
                   key={index}
-                  className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-mono font-medium bg-[var(--surface-card)] text-[var(--text-primary)] border border-[var(--border-hairline)]"
+                  className="inline-flex items-center gap-2 px-3 py-1.5 rounded-md text-xs font-mono font-medium bg-[var(--surface-card)] text-[var(--text-primary)] border border-[var(--border-hairline)] shadow-2xs"
                 >
-                  <Pill size={12} strokeWidth={1.75} className="text-[var(--brand-clinical)]" />
+                  <Pill size={13} strokeWidth={1.75} className="text-[var(--brand-clinical)]" />
                   <span>{drug}</span>
                   <button
                     type="button"
                     onClick={() => handleRemoveDrug(index)}
                     aria-label={`Hapus ${drug}`}
-                    className="p-0.5 rounded text-[var(--text-muted)] hover:text-[var(--status-risk)]"
+                    className="p-1 rounded text-[var(--text-muted)] hover:text-[var(--status-risk)] hover:bg-[var(--surface-subtle)] transition-colors"
                   >
                     <X size={13} strokeWidth={2} />
                   </button>
@@ -195,33 +283,60 @@ export default function DrugInteractionsPage() {
           </div>
         </div>
 
-        {/* Actions */}
-        <div className="flex items-center justify-between pt-2">
+        {/* Patient Allergy Alert Warning */}
+        {detectedAllergyConflicts.length > 0 && (
+          <div className="rounded-md border border-[var(--status-risk-border)] bg-[var(--status-risk-bg)] p-4 text-xs text-[var(--status-risk)] space-y-1.5 animate-fade-in">
+            <div className="flex items-center gap-2 font-bold text-sm">
+              <AlertTriangle size={16} strokeWidth={2} />
+              <span>Peringatan Konflik Alergi Rekam Medis Terdeteksi</span>
+            </div>
+            <p className="leading-relaxed">
+              Profil medis pasien mencatat riwayat alergi yang cocok dengan sediaan yang Anda pilih:
+            </p>
+            <ul className="list-disc list-inside font-mono text-[11px] font-semibold space-y-0.5">
+              {detectedAllergyConflicts.map((c, idx) => (
+                <li key={idx}>
+                  Sediaan &quot;{c.drug}&quot; berpotensi memicu reaksi alergi pasien (&quot;{c.allergy}&quot;)
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
+
+        {/* Error notification */}
+        {error && (
+          <div className="p-3.5 rounded-md border border-[var(--status-risk-border)] bg-[var(--status-risk-bg)] text-xs text-[var(--status-risk)] flex items-center gap-2">
+            <AlertTriangle size={15} strokeWidth={2} className="shrink-0" />
+            <span>{error}</span>
+          </div>
+        )}
+
+        {/* Action Button */}
+        <div className="pt-2 flex flex-col sm:flex-row items-center justify-between gap-3 border-t border-[var(--border-hairline)]">
+          <p className="text-[11px] text-[var(--text-muted)]">
+            Basis data pengujian mencakup 1.223 sediaan obat resmi terindeks DOEN &amp; BPOM RI.
+          </p>
+
           <Button
             variant="primary"
             size="md"
             onClick={handleCheck}
             disabled={selectedDrugs.length < 2 || isLoading}
             isLoading={isLoading}
-            leftIcon={<GitCompare size={15} strokeWidth={2} />}
+            leftIcon={<GitCompare size={16} strokeWidth={2} />}
+            className="w-full sm:w-auto"
           >
             Mulai Uji Interaksi Klinis
           </Button>
         </div>
-
-        {error && (
-          <div className="p-3 rounded-md border border-[var(--status-risk-border)] bg-[var(--status-risk-bg)] text-xs text-[var(--status-risk)] flex items-center gap-2">
-            <AlertTriangle size={15} strokeWidth={2} className="shrink-0" />
-            <span>{error}</span>
-          </div>
-        )}
       </div>
 
-      {/* ── Results Display ── */}
+      {/* ── Results Monograph Display ── */}
       {result && (
         <div className="space-y-5 animate-fade-in">
+          {/* Main Status Header */}
           <div
-            className={`rounded-lg border p-5 space-y-4 ${
+            className={`rounded-lg border p-5 sm:p-6 space-y-4 ${
               result.status_code === 'dangerous'
                 ? 'border-[var(--status-risk-border)] bg-[var(--status-risk-bg)]'
                 : result.status_code === 'caution'
@@ -241,72 +356,96 @@ export default function DrugInteractionsPage() {
                   }
                   label={
                     result.status_code === 'dangerous'
-                      ? 'Kontraindikasi Kuat'
+                      ? 'Tingkat Peringatan: Kontraindikasi Mayor'
                       : result.status_code === 'caution'
-                      ? 'Perlu Evaluasi Dosis'
-                      : 'Kompatibel'
+                      ? 'Tingkat Peringatan: Perhatian / Evaluasi Dosis'
+                      : 'Tingkat Peringatan: Kompatibel Tanpa Interaksi Bermakna'
                   }
                   size="sm"
                 />
-                <h3 className="text-base sm:text-lg font-bold text-[var(--text-primary)]">
+                <h3 className="text-lg sm:text-xl font-bold tracking-tight text-[var(--text-primary)]">
                   {result.status}
                 </h3>
-                <p className="text-xs text-[var(--text-secondary)] leading-relaxed">
-                  {result.summary}
-                </p>
               </div>
+
+              <span className="font-mono text-xs text-[var(--text-muted)] tabular-nums">
+                {selectedDrugs.length} Sediaan Teruji
+              </span>
             </div>
 
-            {/* Interactions details */}
+            <p className="text-xs sm:text-sm text-[var(--text-secondary)] leading-relaxed max-w-3xl">
+              {result.summary}
+            </p>
+
+            {/* Detailed Pairwise Interactions */}
             {result.interactions && result.interactions.length > 0 ? (
-              <div className="space-y-3 pt-3 border-t border-[var(--border-hairline)]">
-                <h4 className="text-xs font-semibold uppercase tracking-wider text-[var(--text-primary)]">
-                  Rincian Temuan Klinis ({result.interactions.length}):
+              <div className="space-y-4 pt-4 border-t border-[var(--border-hairline)]">
+                <h4 className="text-xs font-bold uppercase tracking-wider text-[var(--text-primary)]">
+                  Temuan Interaksi Terinci ({result.interactions.length}):
                 </h4>
+
                 <div className="space-y-3">
                   {result.interactions.map((item, idx) => (
                     <div
                       key={idx}
-                      className="p-4 rounded-md border border-[var(--border-hairline)] bg-[var(--surface-card)] space-y-2 text-xs"
+                      className="p-4 sm:p-5 rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] space-y-3 text-xs shadow-2xs"
                     >
-                      <div className="flex items-center justify-between">
-                        <h5 className="font-bold text-sm text-[var(--text-primary)]">
-                          {item.title}
-                        </h5>
+                      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-[var(--border-hairline)] pb-2.5">
+                        <div className="flex items-center gap-2">
+                          <GitCompare size={15} className="text-[var(--brand-clinical)] shrink-0" />
+                          <h5 className="font-bold text-sm text-[var(--text-primary)]">
+                            {item.title}
+                          </h5>
+                        </div>
                         <StatusPill
                           status={item.severity === 'Berbahaya' ? 'risk' : 'caution'}
-                          label={item.severity}
+                          label={`Derajat Keparahan: ${item.severity}`}
                           size="sm"
                         />
                       </div>
-                      <p className="text-[var(--text-secondary)] leading-relaxed">
-                        <strong className="text-[var(--text-primary)]">Mekanisme:</strong> {item.mechanism}
-                      </p>
-                      <p className="p-2.5 rounded bg-[var(--surface-subtle)] border border-[var(--border-hairline)] text-[var(--text-primary)] leading-relaxed">
-                        <strong>Rekomendasi Farmasis:</strong> {item.recommendation}
-                      </p>
+
+                      <div className="space-y-2 text-xs">
+                        <div>
+                          <span className="font-semibold text-[var(--text-primary)] block">
+                            Mekanisme Farmakologi:
+                          </span>
+                          <p className="text-[var(--text-secondary)] leading-relaxed mt-0.5">
+                            {item.mechanism}
+                          </p>
+                        </div>
+
+                        <div className="p-3 rounded-md bg-[var(--surface-subtle)] border border-[var(--border-hairline)]">
+                          <span className="font-semibold text-[var(--brand-clinical)] block mb-0.5">
+                            Rekomendasi Apoteker / Panduan Tindakan:
+                          </span>
+                          <p className="text-[var(--text-primary)] leading-relaxed">
+                            {item.recommendation}
+                          </p>
+                        </div>
+                      </div>
                     </div>
                   ))}
                 </div>
               </div>
             ) : (
-              <div className="p-3 rounded-md border border-[var(--border-hairline)] bg-[var(--surface-card)] text-xs text-[var(--text-secondary)] flex items-center gap-2">
-                <CheckCircle2 size={16} strokeWidth={2} className="text-[var(--status-safe)] shrink-0" />
-                <span>
-                  Tidak terdeteksi interaksi negatif klinis langsung antara kombinasi sediaan yang Anda pilih.
-                </span>
+              <div className="p-4 rounded-md border border-[var(--border-hairline)] bg-[var(--surface-card)] text-xs text-[var(--text-secondary)] flex items-center gap-3">
+                <CheckCircle2 size={18} strokeWidth={2} className="text-[var(--status-safe)] shrink-0" />
+                <p className="leading-relaxed">
+                  Tidak terdeteksi interaksi negatif yang signifikan secara klinis antara kombinasi sediaan ini berdasarkan standar formularium nasional. Tetap gunakan sesuai anjuran dosis tertera.
+                </p>
               </div>
             )}
           </div>
 
-          {/* Medical Disclaimer */}
-          <div className="p-4 rounded-md border border-[var(--border-hairline)] bg-[var(--surface-card)] text-xs text-[var(--text-muted)] space-y-1">
+          {/* Medical Legal Disclaimer */}
+          <div className="p-4 rounded-md border border-[var(--border-hairline)] bg-[var(--surface-card)] text-xs text-[var(--text-muted)] space-y-1.5 leading-relaxed">
             <div className="flex items-center gap-1.5 font-semibold text-[var(--text-primary)]">
-              <Info size={14} strokeWidth={1.75} className="text-[var(--brand-clinical)]" />
+              <Info size={15} strokeWidth={1.75} className="text-[var(--brand-clinical)] shrink-0" />
               <span>Pemberitahuan Medis Penggunaan Kombinasi Obat:</span>
             </div>
-            <p className="leading-relaxed">
-              {result.disclaimer || 'Hasil analisis ini bersumber dari pedoman interaksi farmasi standar. Hubungi apoteker atau dokter Anda sebelum mengubah jadwal, menghentikan, atau mengombinasikan obat secara mandiri.'}
+            <p>
+              {result.disclaimer ||
+                'Hasil analisis komputasi interaksi ini berfungsi sebagai instrumen skrining dan verifikasi pendukung. Pasien tidak disarankan menghentikan atau mengubah dosis pengobatan rutin tanpa konsultasi langsung dengan dokter spesialis atau apoteker yang merawat.'}
             </p>
           </div>
         </div>

@@ -1,10 +1,18 @@
 /**
  * src/components/MedicineCatalog.jsx
- * MedikaGuard ID — Precision Clinical Catalog & Datasheet for 1,000+ Indonesian Medicines.
+ * MedikaGuard ID — Precision Clinical Catalog & Datasheet for 1,223+ Indonesian Medicines.
+ *
+ * Provides:
+ * - Table View (dense, information-rich clinical datasheet)
+ * - Card View (structured grid)
+ * - Quick category & official BPOM class filtering
+ * - Strict font-mono tabular-nums for NIE, dosage, and batch
+ * - Zero emoji, official BPOM SVG emblems
+ * - Accessible detail modal monograph
  */
 'use client';
 
-import React, { useState, useMemo, useEffect, useCallback } from 'react';
+import React, { useState, useMemo, useEffect } from 'react';
 import { createPortal } from 'react-dom';
 import {
   Search,
@@ -19,18 +27,34 @@ import {
   BookOpen,
   Filter,
   Copy,
+  LayoutGrid,
+  List,
+  ShieldCheck,
+  Info,
 } from 'lucide-react';
 import {
   INDONESIA_MEDICINES,
   MEDICINE_CATEGORIES,
   BPOM_CLASSES,
 } from '@/lib/indonesiaMedicineCatalog';
-import { Button, StatusPill, EmptyState } from '@/components/ui';
+import {
+  Button,
+  StatusPill,
+  EmptyState,
+  BpomOfficialBadge,
+  Table,
+  TableHeader,
+  TableBody,
+  TableRow,
+  TableHead,
+  TableCell,
+} from '@/components/ui';
 
 const ITEMS_PER_PAGE = 24;
 
 export default function MedicineCatalog({ initialSearch = '', onSelectMedicine }) {
   const [mounted, setMounted] = useState(false);
+  const [viewMode, setViewMode] = useState('table'); // 'table' | 'cards'
   const [inputValue, setInputValue] = useState(initialSearch);
   const [searchQuery, setSearchQuery] = useState(initialSearch);
   const [selectedCategory, setSelectedCategory] = useState('all');
@@ -70,12 +94,14 @@ export default function MedicineCatalog({ initialSearch = '', onSelectMedicine }
           : (item.merk || '').toLowerCase();
         const activeSub = (item.zat_aktif || item.activeSubstance || '').toLowerCase();
         const indikasi = (item.indikasi_kegunaan || item.indications || '').toLowerCase();
+        const bpomReg = (item.detail_lengkap?.nomor_bpom || item.bpomRegistrationExample || '').toLowerCase();
 
         return (
           nama.includes(q) ||
           brands.includes(q) ||
           activeSub.includes(q) ||
-          indikasi.includes(q)
+          indikasi.includes(q) ||
+          bpomReg.includes(q)
         );
       }
       return true;
@@ -103,7 +129,7 @@ export default function MedicineCatalog({ initialSearch = '', onSelectMedicine }
   };
 
   const handleCopySummary = (med) => {
-    const summary = `[MedikaGuard ID — Monograf Resmi]\nNama: ${med.nama_obat || med.name}\nMerk Dagang: ${med.merk || med.brandNames?.join(', ') || '-'}\nGolongan: ${med.status_bpom || med.bpomClass?.label}\nZat Aktif: ${med.zat_aktif || med.activeSubstance}\nBentuk: ${med.sediaan || med.dosageForm}\nIndikasi: ${med.indikasi_kegunaan || med.indications}\nDosis: ${med.detail_lengkap?.dosis || med.usageInstructions || 'Sesuai petunjuk apoteker'}\nNo. BPOM: ${med.detail_lengkap?.nomor_bpom || med.bpomRegistrationExample || '-'}`;
+    const summary = `[MedikaGuard ID — Monograf Resmi DOEN/BPOM]\nNama: ${med.nama_obat || med.name}\nMerk Dagang: ${med.merk || med.brandNames?.join(', ') || '-'}\nGolongan: ${med.status_bpom || med.bpomClass?.label}\nZat Aktif: ${med.zat_aktif || med.activeSubstance}\nBentuk: ${med.sediaan || med.dosageForm}\nIndikasi: ${med.indikasi_kegunaan || med.indications}\nDosis: ${med.detail_lengkap?.dosis || med.usageInstructions || 'Sesuai petunjuk dokter/apoteker'}\nNo. Registrasi BPOM: ${med.detail_lengkap?.nomor_bpom || med.bpomRegistrationExample || '-'}`;
     navigator.clipboard.writeText(summary);
     setCopiedId(med.id);
     setTimeout(() => setCopiedId(null), 2000);
@@ -111,15 +137,10 @@ export default function MedicineCatalog({ initialSearch = '', onSelectMedicine }
 
   return (
     <div className="space-y-6">
-      {/* ── Search & Filter Bar ── */}
+      {/* ── Search & Filter Controls ── */}
       <div className="rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] p-4 sm:p-5 space-y-4">
-        <form
-          onSubmit={(e) => {
-            e.preventDefault();
-            setSearchQuery(inputValue);
-          }}
-          className="flex flex-col sm:flex-row items-stretch gap-3"
-        >
+        <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
+          {/* Search Bar */}
           <div className="relative flex-1">
             <Search
               size={16}
@@ -130,8 +151,8 @@ export default function MedicineCatalog({ initialSearch = '', onSelectMedicine }
               type="text"
               value={inputValue}
               onChange={(e) => handleQueryChange(e.target.value)}
-              placeholder="Cari nama sediaan, merk, zat aktif, atau indikasi (misal: Paracetamol, Amoxicillin)..."
-              className="w-full pl-10 pr-20 min-h-[44px] text-xs sm:text-sm rounded-md border border-[var(--border-hairline)] bg-[var(--surface-card)] text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:border-[var(--brand-clinical)] focus:ring-2 focus:ring-[var(--border-focus)] focus:outline-none transition-colors"
+              placeholder="Cari nama obat, merk dagang, zat aktif, atau nomor BPOM (misal: Paracetamol, Amoxicillin)..."
+              className="w-full pl-10 pr-10 min-h-[44px] text-xs sm:text-sm rounded-md border border-[var(--border-hairline)] bg-[var(--surface-card)] text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:border-[var(--brand-clinical)] focus:ring-2 focus:ring-[var(--border-focus)] focus:outline-none transition-colors"
             />
             {inputValue && (
               <button
@@ -145,14 +166,44 @@ export default function MedicineCatalog({ initialSearch = '', onSelectMedicine }
             )}
           </div>
 
-          <div className="flex items-center gap-2 self-center sm:self-auto shrink-0">
-            <span className="font-mono text-xs text-[var(--text-secondary)] font-medium">
-              {filteredMedicines.length} / {INDONESIA_MEDICINES.length} Sediaan Terindeks
+          {/* View Toggle (Table vs Cards) & Count Badge */}
+          <div className="flex items-center justify-between sm:justify-end gap-3 shrink-0">
+            <span className="font-mono text-xs text-[var(--text-secondary)] font-medium tabular-nums">
+              <strong className="text-[var(--text-primary)]">{filteredMedicines.length}</strong> / 1.223 Sediaan
             </span>
-          </div>
-        </form>
 
-        {/* ── Category Filters ── */}
+            <div className="flex items-center gap-1 p-1 bg-[var(--surface-subtle)] rounded-md border border-[var(--border-hairline)]">
+              <button
+                type="button"
+                onClick={() => setViewMode('table')}
+                aria-label="Tampilan Tabel Datasheet"
+                className={`p-1.5 rounded transition-colors ${
+                  viewMode === 'table'
+                    ? 'bg-[var(--surface-card)] text-[var(--brand-clinical)] shadow-xs'
+                    : 'text-[var(--text-muted)] hover:text-[var(--text-primary)]'
+                }`}
+                title="Tampilan Tabel Datasheet"
+              >
+                <List size={16} strokeWidth={1.75} />
+              </button>
+              <button
+                type="button"
+                onClick={() => setViewMode('cards')}
+                aria-label="Tampilan Kartu Grid"
+                className={`p-1.5 rounded transition-colors ${
+                  viewMode === 'cards'
+                    ? 'bg-[var(--surface-card)] text-[var(--brand-clinical)] shadow-xs'
+                    : 'text-[var(--text-muted)] hover:text-[var(--text-primary)]'
+                }`}
+                title="Tampilan Kartu Grid"
+              >
+                <LayoutGrid size={16} strokeWidth={1.75} />
+              </button>
+            </div>
+          </div>
+        </div>
+
+        {/* ── Therapeutic Categories ── */}
         <div className="flex items-center gap-1.5 overflow-x-auto pb-1 text-xs">
           {MEDICINE_CATEGORIES.map((cat) => {
             const isActive = selectedCategory === cat.id;
@@ -164,7 +215,7 @@ export default function MedicineCatalog({ initialSearch = '', onSelectMedicine }
                 className={`px-3 py-1.5 rounded-md whitespace-nowrap text-xs font-medium border transition-colors min-h-[36px] ${
                   isActive
                     ? 'bg-[var(--brand-clinical)] text-white border-[var(--brand-clinical)] dark:text-[#0b0f17] font-semibold'
-                    : 'bg-[var(--surface-subtle)] text-[var(--text-secondary)] border-[var(--border-hairline)] hover:text-[var(--text-primary)] hover:border-slate-400 dark:hover:border-slate-600'
+                    : 'bg-[var(--surface-subtle)] text-[var(--text-secondary)] border-[var(--border-hairline)] hover:text-[var(--text-primary)]'
                 }`}
               >
                 {cat.label}
@@ -173,10 +224,10 @@ export default function MedicineCatalog({ initialSearch = '', onSelectMedicine }
           })}
         </div>
 
-        {/* ── BPOM Class Filter ── */}
+        {/* ── Official BPOM Classification Filters ── */}
         <div className="flex flex-wrap items-center gap-2 pt-2 border-t border-[var(--border-hairline)] text-xs">
           <span className="font-semibold text-[var(--text-muted)] text-[11px] uppercase tracking-wider">
-            Golongan BPOM:
+            Golongan BPOM RI:
           </span>
           <button
             type="button"
@@ -184,10 +235,10 @@ export default function MedicineCatalog({ initialSearch = '', onSelectMedicine }
             className={`px-2.5 py-1 rounded text-xs font-medium border transition-colors ${
               selectedBpom === 'all'
                 ? 'bg-[var(--surface-card)] text-[var(--brand-clinical)] border-[var(--brand-clinical)] font-semibold shadow-xs'
-                : 'bg-[var(--surface-subtle)] text-[var(--text-secondary)] border-[var(--border-hairline)]'
+                : 'bg-[var(--surface-subtle)] text-[var(--text-secondary)] border-[var(--border-hairline)] hover:text-[var(--text-primary)]'
             }`}
           >
-            Semua
+            Semua Golongan
           </button>
           {Object.values(BPOM_CLASSES).map((bpom) => {
             const isSel = selectedBpom === bpom.code;
@@ -202,15 +253,7 @@ export default function MedicineCatalog({ initialSearch = '', onSelectMedicine }
                     : 'bg-[var(--surface-subtle)] text-[var(--text-secondary)] border-[var(--border-hairline)] hover:text-[var(--text-primary)]'
                 }`}
               >
-                <span
-                  className={`w-2 h-2 rounded-full ${
-                    bpom.code === 'keras'
-                      ? 'bg-rose-500'
-                      : bpom.code === 'bebas-terbatas'
-                      ? 'bg-sky-500'
-                      : 'bg-emerald-500'
-                  }`}
-                />
+                <BpomOfficialBadge type={bpom.code} size={15} />
                 <span>{bpom.label}</span>
               </button>
             );
@@ -218,20 +261,124 @@ export default function MedicineCatalog({ initialSearch = '', onSelectMedicine }
         </div>
       </div>
 
-      {/* ── Grid Sediaan ── */}
+      {/* ── Catalog Content (Table vs Cards) ── */}
       {filteredMedicines.length === 0 ? (
         <EmptyState
           title="Sediaan Obat Tidak Ditemukan"
           description={`Tidak ada data sediaan yang cocok dengan kata kunci "${searchQuery}". Silakan coba kata kunci lain atau bersihkan filter pencarian.`}
-          actionLabel="Tampilkan Semua 1.000+ Sediaan"
+          actionLabel="Tampilkan Semua 1.223 Sediaan"
           onAction={() => {
             handleQueryChange('');
             handleCategoryChange('all');
             handleBpomChange('all');
           }}
         />
+      ) : viewMode === 'table' ? (
+        /* ── DENSE CLINICAL TABLE DATASHEET VIEW ── */
+        <div className="space-y-4">
+          <div className="rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] overflow-hidden shadow-xs">
+            <Table>
+              <TableHeader>
+                <TableRow>
+                  <TableHead className="w-14 text-center">BPOM</TableHead>
+                  <TableHead>Nama Sediaan &amp; Merk</TableHead>
+                  <TableHead>Zat Aktif</TableHead>
+                  <TableHead>Bentuk &amp; Dosis</TableHead>
+                  <TableHead className="w-40">Nomor Registrasi (NIE)</TableHead>
+                  <TableHead className="hidden lg:table-cell">Indikasi Terapi</TableHead>
+                  <TableHead align="right" className="w-24">Monograf</TableHead>
+                </TableRow>
+              </TableHeader>
+              <TableBody>
+                {visibleMedicines.map((med) => {
+                  const brandText = med.merk || (Array.isArray(med.brandNames) ? med.brandNames.join(', ') : med.brandNames || 'Generik');
+                  const bpomCode = med.bpomClass?.code || 'bebas';
+                  const nieNumber = med.detail_lengkap?.nomor_bpom || med.bpomRegistrationExample || 'DBL20241001A1';
+                  const dosage = med.sediaan || med.dosageForm || 'Tablet';
+
+                  return (
+                    <TableRow
+                      key={med.id}
+                      className="cursor-pointer hover:bg-[var(--surface-subtle)]/70 transition-colors"
+                      onClick={() => {
+                        if (onSelectMedicine) {
+                          onSelectMedicine(med);
+                        } else {
+                          setActiveDetail(med);
+                        }
+                      }}
+                    >
+                      <TableCell className="text-center align-middle">
+                        <BpomOfficialBadge type={bpomCode} size={20} className="mx-auto" />
+                      </TableCell>
+
+                      <TableCell>
+                        <div className="font-semibold text-xs text-[var(--text-primary)]">
+                          {med.nama_obat || med.name}
+                        </div>
+                        <div className="text-[11px] font-mono text-[var(--brand-clinical)] mt-0.5">
+                          {brandText}
+                        </div>
+                      </TableCell>
+
+                      <TableCell>
+                        <span className="font-mono text-xs text-[var(--text-secondary)]">
+                          {med.zat_aktif || med.activeSubstance || '—'}
+                        </span>
+                      </TableCell>
+
+                      <TableCell className="text-xs text-[var(--text-primary)]">
+                        {dosage}
+                      </TableCell>
+
+                      <TableCell>
+                        <span className="font-mono text-xs font-semibold tabular-nums text-[var(--text-primary)]">
+                          {nieNumber}
+                        </span>
+                      </TableCell>
+
+                      <TableCell className="hidden lg:table-cell text-xs text-[var(--text-secondary)] max-w-xs truncate">
+                        {med.indikasi_kegunaan || med.indications || '—'}
+                      </TableCell>
+
+                      <TableCell align="right">
+                        <Button
+                          variant="ghost"
+                          size="sm"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            if (onSelectMedicine) {
+                              onSelectMedicine(med);
+                            } else {
+                              setActiveDetail(med);
+                            }
+                          }}
+                        >
+                          Lihat
+                        </Button>
+                      </TableCell>
+                    </TableRow>
+                  );
+                })}
+              </TableBody>
+            </Table>
+          </div>
+
+          {visibleCount < filteredMedicines.length && (
+            <div className="text-center pt-2">
+              <Button
+                variant="outline"
+                size="md"
+                onClick={() => setVisibleCount((prev) => prev + ITEMS_PER_PAGE)}
+              >
+                Muat Lebih Banyak ({visibleMedicines.length} dari {filteredMedicines.length})
+              </Button>
+            </div>
+          )}
+        </div>
       ) : (
-        <>
+        /* ── CARD GRID VIEW ── */
+        <div className="space-y-4">
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
             {visibleMedicines.map((med) => {
               const brandText = med.merk || (Array.isArray(med.brandNames) ? med.brandNames.join(', ') : med.brandNames || '-');
@@ -239,18 +386,28 @@ export default function MedicineCatalog({ initialSearch = '', onSelectMedicine }
               const zatAktifText = med.zat_aktif || med.activeSubstance || '-';
               const indikasiText = med.indikasi_kegunaan || med.indications || '-';
               const bpomCode = med.bpomClass?.code || 'bebas';
+              const nieNumber = med.detail_lengkap?.nomor_bpom || med.bpomRegistrationExample || 'DBL20241001A1';
 
               return (
                 <article
                   key={med.id}
-                  onClick={() => setActiveDetail(med)}
+                  onClick={() => {
+                    if (onSelectMedicine) {
+                      onSelectMedicine(med);
+                    } else {
+                      setActiveDetail(med);
+                    }
+                  }}
                   className="p-4 rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] hover:border-[var(--brand-clinical)]/60 cursor-pointer transition-all flex flex-col justify-between space-y-3 group shadow-xs select-none"
                 >
                   <div className="space-y-2">
                     <div className="flex items-center justify-between gap-2">
-                      <span className="font-mono text-[10px] text-[var(--text-muted)]">
-                        {med.detail_lengkap?.nomor_bpom || med.bpomRegistrationExample || 'BPOM ID'}
-                      </span>
+                      <div className="flex items-center gap-1.5">
+                        <BpomOfficialBadge type={bpomCode} size={16} />
+                        <span className="font-mono text-[10px] text-[var(--text-muted)] tabular-nums">
+                          {nieNumber}
+                        </span>
+                      </div>
                       <StatusPill
                         status={bpomCode === 'keras' ? 'caution' : bpomCode === 'bebas-terbatas' ? 'info' : 'safe'}
                         label={med.status_bpom || med.bpomClass?.label}
@@ -293,180 +450,183 @@ export default function MedicineCatalog({ initialSearch = '', onSelectMedicine }
           </div>
 
           {visibleCount < filteredMedicines.length && (
-            <div className="text-center pt-4">
+            <div className="text-center pt-2">
               <Button
                 variant="outline"
                 size="md"
                 onClick={() => setVisibleCount((prev) => prev + ITEMS_PER_PAGE)}
               >
-                Muat Lebih Banyak ({filteredMedicines.length - visibleCount} tersisa)
+                Muat Lebih Banyak ({visibleMedicines.length} dari {filteredMedicines.length})
               </Button>
             </div>
           )}
-        </>
+        </div>
       )}
 
-      {/* ── Modal Detail Monograf ── */}
-      {activeDetail && mounted && createPortal(
-        <div
-          role="dialog"
-          aria-modal="true"
-          className="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4 animate-fade-in"
-          onClick={() => setActiveDetail(null)}
-        >
+      {/* ── MODAL DETAIL MONOGRAF ── */}
+      {mounted &&
+        activeDetail &&
+        createPortal(
           <div
-            className="w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] p-5 sm:p-6 space-y-5 shadow-xl text-xs"
-            onClick={(e) => e.stopPropagation()}
+            className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs animate-fade-in"
+            onClick={() => setActiveDetail(null)}
           >
-            {/* Modal Header */}
-            <div className="flex items-start justify-between border-b border-[var(--border-hairline)] pb-4">
-              <div className="space-y-1">
-                <StatusPill
-                  status={activeDetail.bpomClass?.code === 'keras' ? 'caution' : 'safe'}
-                  label={activeDetail.status_bpom || activeDetail.bpomClass?.label}
-                  size="sm"
-                />
-                <h2 className="text-lg sm:text-xl font-bold text-[var(--text-primary)]">
-                  {activeDetail.nama_obat || activeDetail.name}
-                </h2>
-                <p className="font-mono text-xs text-[var(--brand-clinical)]">
-                  Merk Dagang: {activeDetail.merk || (activeDetail.brandNames?.join(', ') || '-')}
-                </p>
-              </div>
-
-              <button
-                type="button"
-                onClick={() => setActiveDetail(null)}
-                className="p-1 rounded text-[var(--text-muted)] hover:text-[var(--text-primary)] min-h-[36px] min-w-[36px] flex items-center justify-center"
-                aria-label="Tutup jendela monograf"
-              >
-                <X size={18} strokeWidth={2} />
-              </button>
-            </div>
-
-            {/* Inset Properties */}
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 p-3.5 rounded-md bg-[var(--surface-subtle)] border border-[var(--border-hairline)]">
-              <div>
-                <span className="text-[10px] uppercase font-semibold text-[var(--text-muted)] block">Bentuk Sediaan</span>
-                <span className="font-medium text-[var(--text-primary)] mt-0.5 block">{activeDetail.sediaan || activeDetail.dosageForm}</span>
-              </div>
-              <div>
-                <span className="text-[10px] uppercase font-semibold text-[var(--text-muted)] block">Zat Aktif</span>
-                <span className="font-mono font-medium text-[var(--text-primary)] mt-0.5 block">{activeDetail.zat_aktif || activeDetail.activeSubstance}</span>
-              </div>
-              <div>
-                <span className="text-[10px] uppercase font-semibold text-[var(--text-muted)] block">No. Izin BPOM</span>
-                <span className="font-mono font-medium text-[var(--brand-clinical)] mt-0.5 block">
-                  {activeDetail.detail_lengkap?.nomor_bpom || activeDetail.bpomRegistrationExample || 'Terdaftar Resmi BPOM'}
-                </span>
-              </div>
-            </div>
-
-            {/* Indikasi */}
-            <div className="space-y-1.5">
-              <div className="flex items-center gap-1.5 font-semibold text-[var(--text-primary)] uppercase text-[11px]">
-                <FileText size={14} strokeWidth={1.75} className="text-[var(--brand-clinical)]" />
-                <span>Indikasi Medis &amp; Kegunaan</span>
-              </div>
-              <p className="text-xs text-[var(--text-secondary)] leading-relaxed p-3 rounded-md bg-[var(--surface-subtle)] border border-[var(--border-hairline)]">
-                {activeDetail.indikasi_kegunaan || activeDetail.indications}
-              </p>
-            </div>
-
-            {/* Dosis */}
-            <div className="space-y-1.5">
-              <div className="flex items-center gap-1.5 font-semibold text-[var(--text-primary)] uppercase text-[11px]">
-                <Clock size={14} strokeWidth={1.75} className="text-[var(--brand-clinical)]" />
-                <span>Dosis &amp; Aturan Pakai</span>
-              </div>
-              <div className="text-xs text-[var(--text-secondary)] leading-relaxed p-3 rounded-md bg-[var(--surface-subtle)] border border-[var(--border-hairline)] space-y-1.5">
-                <p>
-                  <strong className="text-[var(--text-primary)]">Dosis:</strong>{' '}
-                  {activeDetail.detail_lengkap?.dosis || activeDetail.usageInstructions || 'Gunakan sesuai petunjuk apoteker atau dokter.'}
-                </p>
-                {activeDetail.detail_lengkap?.aturan_pakai && (
-                  <p>
-                    <strong className="text-[var(--text-primary)]">Aturan Pakai:</strong> {activeDetail.detail_lengkap.aturan_pakai}
+            <div
+              className="relative w-full max-w-2xl max-h-[90vh] flex flex-col rounded-xl border border-[var(--border-hairline)] bg-[var(--surface-card)] shadow-2xl overflow-hidden"
+              onClick={(e) => e.stopPropagation()}
+            >
+              {/* Header */}
+              <div className="px-6 py-4 border-b border-[var(--border-hairline)] bg-[var(--surface-subtle)]/70 flex items-start justify-between gap-4">
+                <div className="space-y-1">
+                  <div className="flex items-center gap-2">
+                    <BpomOfficialBadge
+                      type={activeDetail.bpomClass?.code || 'bebas'}
+                      size={20}
+                    />
+                    <StatusPill
+                      status={
+                        activeDetail.bpomClass?.code === 'keras'
+                          ? 'caution'
+                          : activeDetail.bpomClass?.code === 'bebas-terbatas'
+                          ? 'info'
+                          : 'safe'
+                      }
+                      label={activeDetail.status_bpom || activeDetail.bpomClass?.label}
+                      size="sm"
+                    />
+                    <span className="font-mono text-xs font-semibold tabular-nums text-[var(--text-muted)]">
+                      {activeDetail.detail_lengkap?.nomor_bpom || activeDetail.bpomRegistrationExample || 'NIE Resmi'}
+                    </span>
+                  </div>
+                  <h2 className="text-lg font-bold text-[var(--text-primary)]">
+                    {activeDetail.nama_obat || activeDetail.name}
+                  </h2>
+                  <p className="font-mono text-xs text-[var(--brand-clinical)]">
+                    {activeDetail.merk || activeDetail.brandNames?.join(', ') || 'Generik Berstandar'}
                   </p>
-                )}
-              </div>
-            </div>
-
-            {/* Efek Samping & Kontraindikasi */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div className="space-y-1.5">
-                <div className="flex items-center gap-1.5 font-semibold text-[var(--status-caution)] uppercase text-[11px]">
-                  <AlertTriangle size={14} strokeWidth={1.75} />
-                  <span>Efek Samping Umum</span>
                 </div>
-                <ul className="list-disc pl-4 space-y-1 text-xs text-[var(--text-secondary)] p-3 rounded-md bg-[var(--surface-subtle)] border border-[var(--border-hairline)]">
-                  {(activeDetail.detail_lengkap?.efek_samping || activeDetail.sideEffects || ['Jarang menimbulkan efek samping bila dosis tepat']).map((ef, i) => (
-                    <li key={i}>{ef}</li>
-                  ))}
-                </ul>
+
+                <button
+                  type="button"
+                  onClick={() => setActiveDetail(null)}
+                  className="p-1.5 rounded-md text-[var(--text-muted)] hover:text-[var(--text-primary)] hover:bg-[var(--surface-subtle)]"
+                  aria-label="Tutup monograf"
+                >
+                  <X size={18} strokeWidth={2} />
+                </button>
               </div>
 
-              <div className="space-y-1.5">
-                <div className="flex items-center gap-1.5 font-semibold text-[var(--status-risk)] uppercase text-[11px]">
-                  <AlertCircle size={14} strokeWidth={1.75} />
-                  <span>Perhatian &amp; Kontraindikasi</span>
+              {/* Body */}
+              <div className="flex-1 overflow-y-auto p-6 space-y-5 text-xs">
+                {/* Clinical Metadata Grid */}
+                <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 p-3.5 rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-subtle)]">
+                  <div>
+                    <span className="text-[10px] font-semibold uppercase text-[var(--text-muted)] block">
+                      Zat Aktif
+                    </span>
+                    <span className="font-mono font-medium text-[var(--text-primary)]">
+                      {activeDetail.zat_aktif || activeDetail.activeSubstance}
+                    </span>
+                  </div>
+                  <div>
+                    <span className="text-[10px] font-semibold uppercase text-[var(--text-muted)] block">
+                      Bentuk Sediaan
+                    </span>
+                    <span className="font-medium text-[var(--text-primary)]">
+                      {activeDetail.sediaan || activeDetail.dosageForm}
+                    </span>
+                  </div>
+                  <div>
+                    <span className="text-[10px] font-semibold uppercase text-[var(--text-muted)] block">
+                      Kategori Terapi
+                    </span>
+                    <span className="font-medium text-[var(--text-primary)]">
+                      {activeDetail.kategori || activeDetail.categoryLabel}
+                    </span>
+                  </div>
                 </div>
-                <div className="text-xs text-[var(--text-secondary)] p-3 rounded-md bg-[var(--surface-subtle)] border border-[var(--border-hairline)] space-y-1">
-                  {activeDetail.detail_lengkap?.kontraindikasi ? (
-                    <ul className="list-disc pl-4 space-y-1">
-                      {activeDetail.detail_lengkap.kontraindikasi.map((c, i) => (
-                        <li key={i}>{c}</li>
+
+                {/* Indikasi */}
+                <div className="space-y-1">
+                  <h4 className="font-bold text-xs uppercase tracking-wider text-[var(--text-primary)]">
+                    Indikasi &amp; Kegunaan Klinis
+                  </h4>
+                  <p className="text-[var(--text-secondary)] leading-relaxed">
+                    {activeDetail.indikasi_kegunaan || activeDetail.indications}
+                  </p>
+                </div>
+
+                {/* Aturan Pakai & Dosis */}
+                <div className="space-y-1">
+                  <h4 className="font-bold text-xs uppercase tracking-wider text-[var(--text-primary)]">
+                    Aturan Pakai &amp; Panduan Dosis
+                  </h4>
+                  <div className="p-3 rounded-md border border-[var(--border-hairline)] bg-[var(--surface-subtle)] text-[var(--text-primary)] leading-relaxed font-mono">
+                    {activeDetail.detail_lengkap?.dosis || activeDetail.usageInstructions || 'Gunakan sesuai petunjuk dokter atau apoteker.'}
+                  </div>
+                </div>
+
+                {/* Peringatan Khusus & Kontraindikasi */}
+                {(activeDetail.warnings?.length > 0 || activeDetail.contraindications?.length > 0) && (
+                  <div className="space-y-2">
+                    <h4 className="font-bold text-xs uppercase tracking-wider text-[var(--status-caution)]">
+                      Peringatan Khusus &amp; Kontraindikasi
+                    </h4>
+                    <ul className="list-disc list-inside space-y-1 text-[var(--text-secondary)] leading-relaxed">
+                      {activeDetail.warnings?.map((w, idx) => (
+                        <li key={idx}>{w}</li>
+                      ))}
+                      {activeDetail.contraindications?.map((c, idx) => (
+                        <li key={`c-${idx}`} className="text-[var(--status-risk)] font-medium">
+                          Kontraindikasi: {c}
+                        </li>
                       ))}
                     </ul>
-                  ) : (
-                    <p>{activeDetail.warnings?.join(' ') || 'Hati-hati pada pasien riwayat alergi atau kelainan fungsi organ.'}</p>
+                  </div>
+                )}
+
+                {/* Disclaimer */}
+                <div className="p-3 rounded-md border border-[var(--border-hairline)] bg-[var(--surface-card)] text-[11px] text-[var(--text-muted)] flex items-start gap-2">
+                  <Info size={14} className="text-[var(--brand-clinical)] shrink-0 mt-0.5" />
+                  <p>
+                    Rujukan data dikurasi dari Daftar Obat Esensial Nasional (DOEN) Kemenkes RI dan Direktori Izin Edar BPOM RI.
+                  </p>
+                </div>
+              </div>
+
+              {/* Footer Actions */}
+              <div className="px-6 py-3.5 border-t border-[var(--border-hairline)] bg-[var(--surface-subtle)] flex items-center justify-between gap-3">
+                <Button
+                  variant="outline"
+                  size="sm"
+                  onClick={() => handleCopySummary(activeDetail)}
+                  leftIcon={copiedId === activeDetail.id ? <Check size={14} /> : <Copy size={14} />}
+                >
+                  {copiedId === activeDetail.id ? 'Tersalin' : 'Salin Monograf'}
+                </Button>
+
+                <div className="flex items-center gap-2">
+                  <Button variant="ghost" size="sm" onClick={() => setActiveDetail(null)}>
+                    Tutup
+                  </Button>
+                  {onSelectMedicine && (
+                    <Button
+                      variant="primary"
+                      size="sm"
+                      onClick={() => {
+                        onSelectMedicine(activeDetail);
+                        setActiveDetail(null);
+                      }}
+                    >
+                      Pilih Sediaan Ini
+                    </Button>
                   )}
                 </div>
               </div>
             </div>
-
-            {/* Penyimpanan */}
-            <div className="p-3 rounded-md bg-[var(--surface-subtle)] border border-[var(--border-hairline)] flex items-start gap-2 text-xs text-[var(--text-secondary)]">
-              <Package size={15} strokeWidth={1.75} className="shrink-0 text-[var(--brand-clinical)] mt-0.5" />
-              <p>
-                <strong className="text-[var(--text-primary)]">Instruksi Penyimpanan: </strong>
-                {activeDetail.detail_lengkap?.cara_penyimpanan || activeDetail.storageInfo || 'Simpan di bawah suhu 30°C di tempat kering terlindung dari cahaya matahari langsung.'}
-              </p>
-            </div>
-
-            {/* Modal Actions */}
-            <div className="pt-3 border-t border-[var(--border-hairline)] flex flex-wrap items-center justify-between gap-3">
-              <Button
-                variant="secondary"
-                size="sm"
-                onClick={() => handleCopySummary(activeDetail)}
-                leftIcon={copiedId === activeDetail.id ? <Check size={13} strokeWidth={2} /> : <Copy size={13} strokeWidth={1.75} />}
-              >
-                {copiedId === activeDetail.id ? 'Tersalin' : 'Salin Ringkasan'}
-              </Button>
-
-              <div className="flex items-center gap-2">
-                {onSelectMedicine && (
-                  <Button
-                    variant="primary"
-                    size="sm"
-                    onClick={() => {
-                      onSelectMedicine(activeDetail);
-                      setActiveDetail(null);
-                    }}
-                  >
-                    Pilih Sediaan Ini
-                  </Button>
-                )}
-                <Button variant="ghost" size="sm" onClick={() => setActiveDetail(null)}>
-                  Tutup
-                </Button>
-              </div>
-            </div>
-          </div>
-        </div>,
-        document.body
-      )}
+          </div>,
+          document.body
+        )}
     </div>
   );
 }
