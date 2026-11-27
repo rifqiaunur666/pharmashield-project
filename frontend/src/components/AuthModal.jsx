@@ -31,7 +31,7 @@ function validatePassword(password) {
 
 export default function AuthModal({ isOpen, onClose, initialMode = 'login', onSuccess }) {
   const [mounted, setMounted] = useState(false);
-  const { login, register } = useAuth();
+  const { login, register, loginAsDemo } = useAuth();
   const [mode, setMode] = useState(initialMode); // 'login' | 'register' | 'forgot'
   const [fullName, setFullName] = useState('');
   const [email, setEmail] = useState('');
@@ -68,6 +68,13 @@ export default function AuthModal({ isOpen, onClose, initialMode = 'login', onSu
       document.body.style.overflow = '';
     };
   }, [isOpen]);
+
+  const handleDemoLogin = () => {
+    loginAsDemo();
+    if (onSuccess) onSuccess('login');
+    onClose();
+    window.location.href = '/app';
+  };
 
   const switchMode = (newMode) => {
     setMode(newMode);
@@ -168,12 +175,20 @@ export default function AuthModal({ isOpen, onClose, initialMode = 'login', onSu
 
         {/* Backend Offline Warning */}
         {backendOffline && (
-          <div className="rounded-md border border-amber-200 bg-amber-50 dark:border-amber-800 dark:bg-amber-950/40 p-3 text-xs text-amber-700 dark:text-amber-300 flex items-start gap-2">
-            <WifiOff size={15} strokeWidth={2} className="mt-0.5 shrink-0" />
-            <span>
-              Server sedang tidak aktif. Fitur masuk dan daftar memerlukan server yang berjalan.
-              Jalankan <code className="font-mono bg-amber-100 dark:bg-amber-900 px-1 rounded">.\start-all.ps1</code> di komputer Anda terlebih dahulu.
-            </span>
+          <div className="rounded-md border border-amber-200 bg-amber-50 dark:border-amber-800 dark:bg-amber-950/40 p-3 text-xs text-amber-700 dark:text-amber-300 space-y-2">
+            <div className="flex items-start gap-2">
+              <WifiOff size={15} strokeWidth={2} className="mt-0.5 shrink-0" />
+              <span>
+                Server backend lokal belum terhubung. Anda tetap dapat mencoba seluruh fitur aplikasi secara langsung menggunakan <strong>Akun Demo</strong>.
+              </span>
+            </div>
+            <button
+              type="button"
+              onClick={handleDemoLogin}
+              className="w-full py-2 px-3 rounded-md bg-amber-600 hover:bg-amber-700 text-white font-semibold text-xs transition-colors"
+            >
+              Masuk Cepat Mode Demo &rarr;
+            </button>
           </div>
         )}
 
@@ -300,7 +315,7 @@ export default function AuthModal({ isOpen, onClose, initialMode = 'login', onSu
           )}
 
           {/* Submit Button */}
-          <div className="pt-1">
+          <div className="pt-1 space-y-2">
             <Button
               type="submit"
               variant="primary"
@@ -316,6 +331,16 @@ export default function AuthModal({ isOpen, onClose, initialMode = 'login', onSu
                 ? 'Daftar Akun'
                 : 'Kirim Tautan Pemulihan'}
             </Button>
+
+            {mode !== 'forgot' && (
+              <button
+                type="button"
+                onClick={handleDemoLogin}
+                className="w-full py-2.5 px-3 rounded-md border border-[var(--border-hairline)] bg-[var(--surface-subtle)] hover:bg-[var(--surface-card)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors text-xs font-semibold flex items-center justify-center gap-1.5"
+              >
+                <span>Coba Masuk Akun Demo (Tanpa Daftar)</span>
+              </button>
+            )}
           </div>
         </form>
 

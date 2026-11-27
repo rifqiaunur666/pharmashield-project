@@ -71,6 +71,24 @@ export function AuthProvider({ children }) {
     return newUser;
   };
 
+  const loginAsDemo = () => {
+    const demoUser = {
+      id: 'demo-user-01',
+      name: 'Pengguna Demo',
+      email: 'demo@medikaguard.id',
+      token: 'demo_token_' + Date.now(),
+      medical_profile: {
+        allergies: ['Amoksisilin'],
+        current_prescriptions: ['Amlodipine 5mg'],
+        medical_conditions: ['Hipertensi'],
+      },
+    };
+    setAuthToken(demoUser.token);
+    setStoredUser(demoUser);
+    setUser(demoUser);
+    return demoUser;
+  };
+
   const logout = () => {
     clearAuthSession();
     setUser(null);
@@ -90,6 +108,7 @@ export function AuthProvider({ children }) {
         isAuthenticated: Boolean(user),
         login,
         register,
+        loginAsDemo,
         logout,
         refreshUser,
         saveMedicalProfile,
