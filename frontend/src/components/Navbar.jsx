@@ -9,8 +9,8 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 
 const NAV_LINKS = [
-  { href: '/',        label: '📸 Scanner',  emoji: true },
-  { href: '/history', label: '📋 Riwayat',  emoji: true },
+  { href: '/app',     label: 'Scanner Konsol' },
+  { href: '/history', label: 'Riwayat' },
 ];
 
 /** Shield SVG icon */

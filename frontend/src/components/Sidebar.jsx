@@ -1,114 +1,39 @@
-/**
- * src/components/Sidebar.jsx
- * PharmaShield — Adaptive Admin Sidebar (Ocean Blue in Light Mode, Lime Green in Dark Mode).
- * Includes AKSESIBILITAS menu section below PENGATURAN.
- */
 'use client';
 
-import { useState } from 'react';
+import React, { useState } from 'react';
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
+import {
+  ScanLine,
+  Bell,
+  GitCompare,
+  BookOpen,
+  History,
+  BarChart2,
+  Settings,
+  SlidersHorizontal,
+  ChevronLeft,
+  ChevronRight,
+  Search,
+  Shield,
+  Check,
+} from 'lucide-react';
 import { useSidebar } from './AdminShell';
 import { useAccessibility } from '@/lib/AccessibilityContext';
 
-// ─── Icons ────────────────────────────────────────────────────────────────────
-function IconScanner() {
-  return (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" className="w-5 h-5 shrink-0">
-      <rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/>
-      <rect x="3" y="14" width="7" height="7" rx="1.5"/>
-      <path d="M14 14h3v3m0 4h4v-4m-4 0v-3h3"/>
-    </svg>
-  );
-}
-function IconDatasheet() {
-  return (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" className="w-5 h-5 shrink-0">
-      <path d="m10.5 20.5 10-10a4.95 4.95 0 1 0-7-7l-10 10a4.95 4.95 0 1 0 7 7Z"/>
-      <path d="m8.5 8.5 7 7"/>
-    </svg>
-  );
-}
-function IconHistory() {
-  return (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" className="w-5 h-5 shrink-0">
-      <path d="M12 8v4l3 3"/><path d="M3.05 11a9 9 0 1 0 .5-4.5L1 4"/>
-      <path d="M1 1v6h6"/>
-    </svg>
-  );
-}
-function IconAnalytics() {
-  return (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" className="w-5 h-5 shrink-0">
-      <path d="M3 3v18h18"/>
-      <path d="m7 16 4-4 4 4 4-4"/>
-    </svg>
-  );
-}
-function IconSettings() {
-  return (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" className="w-5 h-5 shrink-0">
-      <circle cx="12" cy="12" r="3"/>
-      <path d="M12 1v4M12 19v4M4.22 4.22l2.83 2.83M16.95 16.95l2.83 2.83M1 12h4M19 12h4M4.22 19.78l2.83-2.83M16.95 7.05l2.83-2.83"/>
-    </svg>
-  );
-}
-function IconChevron() {
-  return (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className="w-4 h-4">
-      <path d="m15 18-6-6 6-6"/>
-    </svg>
-  );
-}
-function ShieldIcon() {
-  return (
-    <svg viewBox="0 0 24 24" className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
-      <path d="M12 2l7 3.5v6c0 5-3.5 9-7 10.5-3.5-1.5-7-5.5-7-10.5v-6L12 2z"/>
-      <path d="m9 12 2 2 4-4"/>
-    </svg>
-  );
-}
-function IconInteraction() {
-  return (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" className="w-5 h-5 shrink-0">
-      <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
-      <circle cx="18" cy="18" r="3"/>
-      <circle cx="6" cy="6" r="3"/>
-    </svg>
-  );
-}
-function IconAccessibility() {
-  return (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" className="w-5 h-5 shrink-0">
-      <circle cx="12" cy="5" r="1.5" fill="currentColor" stroke="none"/>
-      <path d="M5 8h14M9 22V12l3-3 3 3v10"/>
-      <path d="M7 22l2-5M17 22l-2-5"/>
-    </svg>
-  );
-}
-
-function IconBell() {
-  return (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" className="w-5 h-5 shrink-0">
-      <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
-      <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
-    </svg>
-  );
-}
-
-// ─── Nav items ────────────────────────────────────────────────────────────────
+// ─── Clean Navigation Items (Zero Decorative Badges) ──────────────────────────
 const NAV_ITEMS = [
-  { href: '/',             label: 'Dashboard / Scanner', badge: null,         Icon: IconScanner     },
-  { href: '/reminders',    label: 'Pengingat WhatsApp',  badge: 'Meta API',   Icon: IconBell        },
-  { href: '/interactions', label: 'Cek Interaksi Obat',  badge: 'Fitur Baru', Icon: IconInteraction },
-  { href: '/medicines',    label: 'Datasheet Obat ID',    badge: 'Indonesia',  Icon: IconDatasheet   },
-  { href: '/history',      label: 'Riwayat Pindai',       badge: null,         Icon: IconHistory     },
-  { href: '/analytics',    label: 'Analitik & Grafik',    badge: null,         Icon: IconAnalytics   },
-  { href: '/settings',     label: 'Pengaturan',           badge: null,         Icon: IconSettings    },
+  { href: '/app',          label: 'Dashboard & Pemindai', Icon: ScanLine          },
+  { href: '/medicines',    label: 'Datasheet Obat ID',    Icon: BookOpen          },
+  { href: '/interactions', label: 'Uji Interaksi Obat',   Icon: GitCompare        },
+  { href: '/reminders',    label: 'Pengingat Obat',       Icon: Bell              },
+  { href: '/history',      label: 'Riwayat Pemindaian',   Icon: History           },
+  { href: '/analytics',    label: 'Analitik & Distribusi',Icon: BarChart2         },
+  { href: '/settings',     label: 'Pengaturan Sistem',    Icon: Settings          },
 ];
 
-// ─── Nav link ──────────────────────────────────────────────────────────────────
-function NavLink({ href, label, badge, Icon, collapsed, onClick }) {
+// ─── Single Nav Item ──────────────────────────────────────────────────────────
+function NavLink({ href, label, Icon, collapsed, onClick }) {
   const pathname = usePathname();
   const isActive = pathname === href;
 
@@ -118,43 +43,34 @@ function NavLink({ href, label, badge, Icon, collapsed, onClick }) {
       onClick={onClick}
       aria-current={isActive ? 'page' : undefined}
       title={collapsed ? label : undefined}
-      className={[
-        'relative flex items-center justify-between px-3.5 py-3 rounded-2xl mx-3 my-1',
-        'text-xs transition-all duration-180 group',
+      className={`relative flex items-center min-h-[44px] px-3 py-2.5 my-0.5 rounded-md text-xs font-medium transition-all duration-150 select-none group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--border-focus)] ${
         isActive
-          ? 'bg-[#0284c7] text-white shadow-md shadow-sky-500/25 font-extrabold dark:bg-[#10b981] dark:text-[#0f172a] dark:shadow-[#10b981]/20'
-          : 'text-slate-800 hover:text-slate-950 hover:bg-slate-100 dark:text-neutral-300 dark:hover:text-white dark:hover:bg-white/[0.06] font-bold',
-      ].join(' ')}
+          ? 'bg-[var(--brand-clinical-subtle)] text-[var(--brand-clinical)] border-l-2 border-[var(--brand-clinical)] font-semibold dark:text-teal-400'
+          : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--surface-subtle)]'
+      }`}
     >
-      <div className="flex items-center gap-3 min-w-0">
-        <span className={isActive ? 'text-white dark:text-[#0f172a]' : 'text-slate-600 group-hover:text-slate-950 dark:text-neutral-400 dark:group-hover:text-white'}>
-          <Icon />
-        </span>
+      <div className={`flex items-center gap-3 min-w-0 ${collapsed ? 'mx-auto justify-center' : ''}`}>
+        <Icon
+          size={18}
+          strokeWidth={1.75}
+          className={`shrink-0 transition-colors ${
+            isActive
+              ? 'text-[var(--brand-clinical)] dark:text-teal-400'
+              : 'text-[var(--text-muted)] group-hover:text-[var(--text-primary)]'
+          }`}
+          aria-hidden="true"
+        />
         {!collapsed && (
-          <span className={`truncate ${isActive ? 'text-white dark:text-[#0f172a] font-black' : 'text-slate-800 group-hover:text-slate-950 dark:text-neutral-200 dark:group-hover:text-white font-bold'}`}>
+          <span className="truncate tracking-tight">
             {label}
           </span>
         )}
       </div>
-
-      {!collapsed && (
-        <div>
-          {isActive ? (
-            <span className="text-[10px] uppercase font-black px-2 py-0.5 rounded-full bg-white/20 text-white border border-white/30 dark:bg-black/25 dark:text-[#0f172a] dark:border-black/15">
-              Aktif
-            </span>
-          ) : badge ? (
-            <span className="text-[9px] font-bold px-1.5 py-0.5 rounded bg-slate-100 border border-slate-300 text-slate-700 dark:bg-white/10 dark:border-transparent dark:text-neutral-300">
-              {badge}
-            </span>
-          ) : null}
-        </div>
-      )}
     </Link>
   );
 }
 
-// ─── Accessibility Button (special — triggers modal, not route) ───────────────
+// ─── Accessibility Action Button (Modal trigger) ──────────────────────────────
 function A11yNavButton({ collapsed }) {
   const { toggleA11yModal } = useSidebar();
   const { activeCount } = useAccessibility();
@@ -164,32 +80,33 @@ function A11yNavButton({ collapsed }) {
       type="button"
       onClick={toggleA11yModal}
       title={collapsed ? 'Aksesibilitas' : undefined}
-      aria-label="Buka pengaturan aksesibilitas"
-      className="relative w-full flex items-center justify-between px-3.5 py-3 rounded-2xl mx-3 my-1 text-xs font-bold transition-all duration-150 text-[#0284c7] bg-sky-50 hover:bg-sky-100 hover:text-[#0369a1] border border-sky-200 dark:bg-transparent dark:border-transparent dark:text-[#38BDF8] dark:hover:bg-[#38BDF8]/10 dark:hover:text-[#7DD3FC] group"
-      style={{ width: 'calc(100% - 24px)' }}
+      aria-label="Buka pengaturan aksesibilitas antarmuka"
+      className="relative w-full flex items-center min-h-[44px] px-3 py-2.5 my-0.5 rounded-md text-xs font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--surface-subtle)] transition-all duration-150 select-none group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--border-focus)]"
     >
-      <div className="flex items-center gap-3 min-w-0">
-        <IconAccessibility />
-        {!collapsed && <span className="truncate font-extrabold">Aksesibilitas</span>}
+      <div className={`flex items-center gap-3 min-w-0 ${collapsed ? 'mx-auto justify-center' : ''}`}>
+        <SlidersHorizontal
+          size={18}
+          strokeWidth={1.75}
+          className="shrink-0 text-[var(--text-muted)] group-hover:text-[var(--text-primary)]"
+          aria-hidden="true"
+        />
+        {!collapsed && <span className="truncate">Aksesibilitas</span>}
       </div>
 
       {!collapsed && activeCount > 0 && (
-        <span className="inline-flex items-center justify-center w-5 h-5 rounded-full bg-[#0284c7] text-white dark:bg-[#38BDF8] dark:text-[#05080E] text-[10px] font-black shrink-0">
-          {activeCount}
+        <span className="ml-auto inline-flex items-center justify-center px-1.5 py-0.5 rounded text-[10px] font-mono font-medium bg-[var(--surface-subtle)] text-[var(--brand-clinical)] border border-[var(--border-hairline)]">
+          {activeCount} aktif
         </span>
       )}
 
-      {/* Collapsed mode: show count badge as corner dot */}
       {collapsed && activeCount > 0 && (
-        <span className="absolute top-1 right-1 w-4 h-4 rounded-full bg-[#0284c7] text-white dark:bg-[#38BDF8] dark:text-[#05080E] text-[9px] font-black flex items-center justify-center">
-          {activeCount}
-        </span>
+        <span className="absolute top-2 right-2 w-2 h-2 rounded-full bg-[var(--brand-clinical)]" />
       )}
     </button>
   );
 }
 
-// ─── Main Sidebar Component ───────────────────────────────────────────────────
+// ─── Clean Sidebar ─────────────────────────────────────────────────────────────
 export default function Sidebar() {
   const { collapsed, mobileOpen, toggleCollapse, closeMobile } = useSidebar();
   const router = useRouter();
@@ -197,124 +114,129 @@ export default function Sidebar() {
 
   return (
     <aside
-      className={[
-        'sidebar',
-        collapsed  ? 'collapsed'   : '',
-        mobileOpen ? 'mobile-open' : '',
-      ].join(' ')}
-      aria-label="Navigasi sidebar MedikaGuard"
+      className={`fixed top-0 bottom-0 left-0 z-40 flex flex-col bg-[var(--surface-card)] border-r border-[var(--border-hairline)] transition-[width,transform] duration-200 ease-out select-none ${
+        collapsed ? 'w-[var(--sidebar-collapsed-width)]' : 'w-[var(--sidebar-width)]'
+      } ${
+        mobileOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'
+      }`}
+      aria-label="Navigasi Utama MedikaGuard"
     >
-      {/* ── Brand logo ── */}
-      <div className={[
-        'flex items-center border-b border-[var(--color-border)] shrink-0',
-        collapsed ? 'justify-center px-0 py-4 h-16' : 'gap-3 px-5 py-4 h-16',
-      ].join(' ')}>
-        <div className="flex items-center justify-center w-10 h-10 rounded-2xl bg-[#0284c7] text-white shadow-lg shadow-sky-500/25 dark:bg-[#10b981] dark:text-[#0f172a] dark:shadow-[#10b981]/25 font-black shrink-0">
-          <ShieldIcon />
-        </div>
-        {!collapsed && (
-          <div className="min-w-0">
-            <div className="flex items-center gap-1.5">
-              <span className="text-[var(--color-text-primary)] font-black text-base tracking-tight truncate">MedikaGuard</span>
-              <span className="text-[9px] font-bold px-1.5 py-0.2 rounded bg-[#f1f5f9] text-[#0f172a] border border-[#cbd5e1] dark:bg-[#10b981]/15 dark:text-[#10b981] dark:border-[#10b981]/30">ID</span>
-            </div>
-            <p className="text-[var(--color-text-muted)] text-[10px] font-medium tracking-wide">Healthcare Dashboard</p>
+      {/* ── Brand Title / Logo ── */}
+      <div
+        className={`flex items-center border-b border-[var(--border-hairline)] h-[var(--header-height)] shrink-0 px-4 ${
+          collapsed ? 'justify-center px-0' : 'justify-between'
+        }`}
+      >
+        <Link
+          href="/"
+          onClick={closeMobile}
+          className="flex items-center gap-2.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--border-focus)] rounded-md"
+          aria-label="MedikaGuard ID Beranda"
+        >
+          <div className="w-8 h-8 rounded-md bg-[var(--brand-clinical)] text-white flex items-center justify-center shrink-0">
+            <Shield size={18} strokeWidth={2} />
           </div>
-        )}
+          {!collapsed && (
+            <div className="flex flex-col text-left leading-tight">
+              <span className="font-bold text-sm tracking-tight text-[var(--text-primary)]">
+                MedikaGuard <span className="font-normal text-[var(--text-muted)]">ID</span>
+              </span>
+              <span className="text-[10px] text-[var(--text-muted)] tracking-wide">
+                Verifikasi Klinis
+              </span>
+            </div>
+          )}
+        </Link>
       </div>
 
-      {/* ── Search in Sidebar ── */}
+      {/* ── Quick Search in Sidebar (Clean Minimalist Input) ── */}
       {!collapsed && (
-        <form
-          onSubmit={(e) => {
-            e.preventDefault();
-            if (sidebarSearch.trim()) {
-              router.push(`/medicines?q=${encodeURIComponent(sidebarSearch.trim())}`);
-              closeMobile();
-            }
-          }}
-          className="px-3 pt-4"
-        >
-          <div className="relative">
-            <span className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 dark:text-neutral-500 text-xs pointer-events-none">
-              🔍
-            </span>
-            <input
-              type="text"
-              value={sidebarSearch}
-              onChange={(e) => setSidebarSearch(e.target.value)}
-              placeholder="Cari obat... (Enter)"
-              className="w-full pl-8 pr-3 py-2 text-xs rounded-xl bg-slate-50 border border-slate-200 text-slate-900 placeholder-slate-400 focus:outline-none focus:border-[#0284c7] focus:ring-1 focus:ring-[#0284c7] dark:bg-black/40 dark:border-[var(--color-border)] dark:text-[var(--color-text-primary)] dark:placeholder-[var(--color-text-muted)] dark:focus:border-[#10b981] dark:focus:ring-[#10b981] transition-all"
-            />
-          </div>
-        </form>
+        <div className="px-3 pt-3">
+          <form
+            onSubmit={(e) => {
+              e.preventDefault();
+              if (sidebarSearch.trim()) {
+                router.push(`/medicines?q=${encodeURIComponent(sidebarSearch.trim())}`);
+                closeMobile();
+              }
+            }}
+          >
+            <div className="relative flex items-center">
+              <Search
+                size={14}
+                strokeWidth={1.75}
+                className="absolute left-2.5 text-[var(--text-muted)] pointer-events-none"
+                aria-hidden="true"
+              />
+              <input
+                type="text"
+                value={sidebarSearch}
+                onChange={(e) => setSidebarSearch(e.target.value)}
+                placeholder="Cari katalog obat..."
+                className="w-full pl-8 pr-2.5 py-1.5 text-xs rounded-md bg-[var(--surface-subtle)] text-[var(--text-primary)] border border-transparent placeholder:text-[var(--text-muted)] hover:border-[var(--border-hairline)] focus:bg-[var(--surface-card)] focus:border-[var(--brand-clinical)] focus:outline-none focus:ring-1 focus:ring-[var(--brand-clinical)] transition-all"
+              />
+            </div>
+          </form>
+        </div>
       )}
 
-      {/* ── Navigation ── */}
-      <nav className="flex-1 overflow-y-auto overflow-x-hidden py-3" aria-label="Main navigation">
-        {/* MENU UTAMA */}
+      {/* ── Menu List ── */}
+      <nav className="flex-1 overflow-y-auto px-2.5 py-3 space-y-0.5" aria-label="Menu Aplikasi">
         {!collapsed && (
-          <p className="px-5 pt-3 pb-1 text-[11px] font-black uppercase tracking-wider text-slate-500 dark:text-neutral-400">
-            Menu Utama
+          <p className="px-2 pt-1 pb-1.5 text-[10px] font-semibold uppercase tracking-wider text-[var(--text-muted)]">
+            Navigasi Konsol
           </p>
         )}
-        {NAV_ITEMS.map(({ href, label, badge, Icon }) => (
+        {NAV_ITEMS.map((item) => (
           <NavLink
-            key={href}
-            href={href}
-            label={label}
-            badge={badge}
-            Icon={Icon}
+            key={item.href}
+            {...item}
             collapsed={collapsed}
             onClick={closeMobile}
           />
         ))}
 
-        {/* AKSESIBILITAS section */}
-        <div className="mt-3">
+        <div className="pt-3">
           {!collapsed && (
-            <p className="px-5 pt-3 pb-1 text-[11px] font-black uppercase tracking-wider text-[#0284c7] dark:text-[#38BDF8]">
-              Aksesibilitas
+            <p className="px-2 pt-1 pb-1.5 text-[10px] font-semibold uppercase tracking-wider text-[var(--text-muted)]">
+              Preferensi
             </p>
           )}
-          {collapsed && <div className="mx-3 my-2 border-t border-[var(--color-border)]" />}
           <A11yNavButton collapsed={collapsed} />
         </div>
       </nav>
 
-      {/* ── Collapse toggle (desktop only) ── */}
-      <div className="border-t border-[var(--color-border)] p-3 hidden lg:block shrink-0">
-        <button
-          onClick={toggleCollapse}
-          aria-label={collapsed ? 'Perluas sidebar' : 'Perkecil sidebar'}
-          className={[
-            'w-full flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl',
-            'text-slate-500 hover:text-slate-900 hover:bg-slate-100 dark:text-neutral-400 dark:hover:text-white dark:hover:bg-white/5',
-            'text-xs font-bold transition-all duration-150',
-          ].join(' ')}
-        >
-          <span className={`transition-transform duration-200 ${collapsed ? 'rotate-180' : ''}`}>
-            <IconChevron />
-          </span>
-          {!collapsed && <span>Perkecil Navigasi</span>}
-        </button>
-      </div>
-
-      {/* ── System status badge ── */}
+      {/* ── Clean System Indicator ── */}
       {!collapsed && (
-        <div className="mx-3 mb-4 px-4 py-3 rounded-2xl bg-slate-50 border border-slate-200 dark:bg-[#161922] dark:border-[var(--color-border)] shrink-0">
-          <div className="flex items-center justify-between">
-            <div className="flex items-center gap-2">
-              <span className="w-2 h-2 rounded-full bg-[#0284c7] dark:bg-[#10b981] animate-pulse-dot" aria-hidden="true" />
-              <span className="text-[11px] font-bold text-slate-800 dark:text-neutral-200">AI Guard &amp; OCR</span>
-            </div>
-            <span className="text-[9px] font-bold text-[#0284c7] dark:text-[#10b981] uppercase">Siap</span>
+        <div className="mx-2.5 mb-2 p-2.5 rounded-md border border-[var(--border-hairline)] bg-[var(--surface-subtle)] text-[11px] text-[var(--text-secondary)]">
+          <div className="flex items-center gap-1.5 font-medium text-[var(--text-primary)]">
+            <Check size={12} strokeWidth={2.5} className="text-[var(--status-safe)]" />
+            <span>Katalog DOEN &amp; BPOM</span>
           </div>
-          <p className="text-[10px] text-slate-500 dark:text-neutral-500 mt-1 leading-tight">
-            Database obat umum Indonesia tersinkronisasi.
+          <p className="text-[10px] text-[var(--text-muted)] mt-0.5 leading-normal">
+            Referensi sediaan farmasi aktif.
           </p>
         </div>
       )}
+
+      {/* ── Collapse Toggle for Desktop ── */}
+      <div className="hidden lg:flex items-center justify-between border-t border-[var(--border-hairline)] p-2">
+        <button
+          type="button"
+          onClick={toggleCollapse}
+          aria-label={collapsed ? 'Perluas sidebar' : 'Perkecil sidebar'}
+          className="w-full flex items-center justify-center gap-2 min-h-[36px] py-1.5 px-2 rounded-md text-xs font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--surface-subtle)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--border-focus)] transition-colors"
+        >
+          {collapsed ? (
+            <ChevronRight size={16} strokeWidth={1.75} />
+          ) : (
+            <>
+              <ChevronLeft size={16} strokeWidth={1.75} />
+              <span>Perkecil Menu</span>
+            </>
+          )}
+        </button>
+      </div>
     </aside>
   );
 }

@@ -9,6 +9,7 @@
 
 import { useState, useEffect } from 'react';
 import { createPortal } from 'react-dom';
+import { X, AlertTriangle, CheckCircle2 } from 'lucide-react';
 import { useAuth } from '@/lib/AuthContext';
 import { requestPasswordReset } from '@/lib/api';
 
@@ -138,17 +139,17 @@ export default function AuthModal({ isOpen, onClose, initialMode = 'login', onSu
           </div>
           <button
             onClick={onClose}
-            className="p-1 text-slate-400 hover:text-slate-900 dark:text-neutral-400 dark:hover:text-white rounded-lg hover:bg-slate-100 dark:hover:bg-white/5 text-lg"
+            className="p-1 text-slate-400 hover:text-slate-900 dark:text-neutral-400 dark:hover:text-white rounded-lg hover:bg-slate-100 dark:hover:bg-white/5"
             aria-label="Tutup"
           >
-            ✕
+            <X size={18} strokeWidth={2} />
           </button>
         </div>
 
         {/* Error banner */}
         {error && (
           <div className="rounded-xl border border-rose-200 dark:border-rose-500/30 bg-rose-50 dark:bg-rose-500/10 p-3 text-xs text-rose-800 dark:text-rose-300 flex items-start gap-2">
-            <span className="mt-0.5">⚠️</span>
+            <AlertTriangle size={15} strokeWidth={2} className="mt-0.5 shrink-0" />
             <span>{error}</span>
           </div>
         )}
@@ -156,7 +157,7 @@ export default function AuthModal({ isOpen, onClose, initialMode = 'login', onSu
         {/* Success banner */}
         {successMsg && (
           <div className="rounded-xl border border-emerald-200 dark:border-emerald-500/30 bg-emerald-50 dark:bg-emerald-500/10 p-3 text-xs text-emerald-800 dark:text-emerald-300 flex items-start gap-2">
-            <span className="mt-0.5">✅</span>
+            <CheckCircle2 size={15} strokeWidth={2} className="mt-0.5 shrink-0" />
             <span>{successMsg}</span>
           </div>
         )}

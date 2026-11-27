@@ -694,7 +694,7 @@ export default function RemindersPage() {
               title="Atur token WhatsApp Gateway Fonnte agar pesan otomatis masuk ke HP"
             >
               <Key className="w-4 h-4 text-amber-700 dark:text-[#10b981]" />
-              <span>{gatewayStatus.fonnte_configured ? '🔑 Token Terpasang (Aktif)' : '🔑 Masukkan Token WhatsApp'}</span>
+              <span>{gatewayStatus.fonnte_configured ? 'Token Terpasang (Aktif)' : 'Masukkan Token WhatsApp'}</span>
             </button>
             <button
               onClick={() => setShowQRScanModal(true)}
@@ -940,7 +940,7 @@ export default function RemindersPage() {
                     : 'text-slate-600 hover:text-slate-900 dark:text-zinc-400 dark:hover:text-white'
                 }`}
               >
-                📋 Jadwal Minum Obat
+                Jadwal Minum Obat
               </button>
               <button
                 onClick={() => setActiveViewTab('WEBHOOK_LOGS')}
@@ -950,7 +950,7 @@ export default function RemindersPage() {
                     : 'text-slate-600 hover:text-slate-900 dark:text-zinc-400 dark:hover:text-white'
                 }`}
               >
-                💬 Riwayat WhatsApp ({activityLogs.length})
+                Riwayat WhatsApp ({activityLogs.length})
               </button>
             </div>
 
@@ -981,7 +981,7 @@ export default function RemindersPage() {
                       : 'text-slate-600 hover:text-slate-900 dark:text-zinc-400 dark:hover:text-white'
                   }`}
                 >
-                  📅 Jadwal Hari Ini ({todayLogsCount})
+                  Jadwal Hari Ini ({todayLogsCount})
                 </button>
                 <button
                   onClick={() => setTimeHorizon('ALL')}
@@ -991,7 +991,7 @@ export default function RemindersPage() {
                       : 'text-slate-600 hover:text-slate-900 dark:text-zinc-400 dark:hover:text-white'
                   }`}
                 >
-                  🗓️ Semua Jadwal ({logs.length})
+                  Semua Jadwal ({logs.length})
                 </button>
               </div>
             </div>
@@ -1154,7 +1154,7 @@ export default function RemindersPage() {
                                   title="Kirim pesan notifikasi pengingat otomatis langsung ke WhatsApp pasien"
                                 >
                                   <Send className="w-3 h-3 text-amber-600 dark:text-amber-400" />
-                                  <span>🔔 Ingatkan Sekarang</span>
+                                  <span>Ingatkan Sekarang</span>
                                 </button>
                               </div>
 
@@ -1166,14 +1166,14 @@ export default function RemindersPage() {
                                     className="px-2 py-1 rounded-lg text-[10px] font-bold bg-emerald-600 hover:bg-emerald-500 text-white shadow-sm"
                                     title="Konfirmasi bahwa pasien sudah minum obat"
                                   >
-                                    ✅ Sudah Minum
+                                    Sudah Minum
                                   </button>
                                   <button
                                     onClick={() => handleSimulateButton(`BTN_ONTIME_NOT:${log.id}`)}
                                     className="px-2 py-1 rounded-lg text-[10px] font-bold bg-rose-600 hover:bg-rose-500 text-white shadow-sm"
                                     title="Pasien belum minum obat"
                                   >
-                                    ⏰ Belum Minum
+                                    Belum Minum
                                   </button>
                                 </div>
                               )}
@@ -1184,7 +1184,7 @@ export default function RemindersPage() {
                                   className="px-2.5 py-1 rounded-lg text-[10px] font-bold bg-violet-600 hover:bg-violet-500 text-white shadow-sm"
                                   title="Pasien baru minum sekarang ➔ Jadwal berikutnya disesuaikan"
                                 >
-                                  🔄 Sudah Minum Sekarang
+                                  Sudah Minum Sekarang
                                 </button>
                               )}
                             </div>
@@ -1479,7 +1479,7 @@ export default function RemindersPage() {
                   onClick={handleQuickFillPatientDemo}
                   className="text-xs text-[#0284c7] dark:text-[#10b981] hover:underline font-bold"
                 >
-                  ⚡ Contoh Data Demo
+                  Contoh Data Demo
                 </button>
 
                 <div className="flex items-center gap-2">
@@ -1701,7 +1701,7 @@ export default function RemindersPage() {
                   onClick={handleQuickFillMedDemo}
                   className="text-xs text-[#0284c7] dark:text-[#10b981] hover:underline font-bold"
                 >
-                  ⚡ Contoh Jadwal Demo
+                  Contoh Jadwal Demo
                 </button>
 
                 <div className="flex items-center gap-2">
@@ -1774,11 +1774,11 @@ export default function RemindersPage() {
                   <div>
                     <span className="font-bold text-sm">
                       {gatewayStatus.is_connected
-                        ? '🟢 Bot Terhubung & Siap Kirim'
+                        ? 'Bot Terhubung & Siap Kirim'
                         : gatewayStatus.device_status === 'disconnect'
-                        ? '⚠️ Perangkat Belum Terhubung (Disconnect)'
+                        ? 'Perangkat Belum Terhubung (Disconnect)'
                         : gatewayStatus.fonnte_configured
-                        ? '⚠️ Token Tersimpan (Menunggu Koneksi)'
+                        ? 'Token Tersimpan (Menunggu Koneksi)'
                         : 'Belum Ada Token'}
                     </span>
                     {gatewayStatus.device_phone && (
@@ -1794,7 +1794,7 @@ export default function RemindersPage() {
                 <div className="p-3 rounded-xl bg-amber-100 border border-amber-300 text-[11px] text-amber-900 leading-relaxed dark:bg-amber-500/10 dark:border-amber-500/20 dark:text-amber-200">
                   <strong>Penyebab Pesan Belum Masuk:</strong> Token akun Anda sudah terdeteksi di server, tetapi nomor pengirim (<strong>+{gatewayStatus.device_phone}</strong>) statusnya masih <em>Disconnect</em>.
                   <br />
-                  👉 Silakan buka menu <strong>Device</strong> di <a href="https://fonnte.com" target="_blank" rel="noreferrer" className="text-[#0284c7] dark:text-[#10b981] underline font-bold">fonnte.com</a>, lalu klik tombol <strong>Scan QR / Connect</strong> pada nomor tersebut. Begitu terhubung, pesan pengingat langsung masuk otomatis ke HP Anda!
+                  Petunjuk: Silakan buka menu <strong>Device</strong> di <a href="https://fonnte.com" target="_blank" rel="noreferrer" className="text-[#0284c7] dark:text-[#10b981] underline font-bold">fonnte.com</a>, lalu klik tombol <strong>Scan QR / Connect</strong> pada nomor tersebut. Begitu terhubung, pesan pengingat langsung masuk otomatis ke HP Anda!
                 </div>
               )}
             </div>

@@ -14,6 +14,7 @@
 
 import { useState, useEffect } from 'react';
 import { createPortal } from 'react-dom';
+import { X } from 'lucide-react';
 
 export default function MedicalProfileModal({ isOpen, onClose, initialProfile, onSave }) {
   const [mounted, setMounted] = useState(false);
@@ -111,9 +112,10 @@ export default function MedicalProfileModal({ isOpen, onClose, initialProfile, o
           </div>
           <button
             onClick={onClose}
-            className="p-1.5 text-slate-400 hover:text-slate-900 dark:text-neutral-400 dark:hover:text-white rounded-lg hover:bg-slate-100 dark:hover:bg-white/5 text-lg"
+            className="p-1.5 text-slate-400 hover:text-slate-900 dark:text-neutral-400 dark:hover:text-white rounded-lg hover:bg-slate-100 dark:hover:bg-white/5"
+            aria-label="Tutup"
           >
-            ✕
+            <X size={18} strokeWidth={2} />
           </button>
         </div>
 

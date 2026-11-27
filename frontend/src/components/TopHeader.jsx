@@ -1,33 +1,29 @@
-/**
- * src/components/TopHeader.jsx
- * PharmaShield — Adaptive Top Header with Theme Switcher & Auth state.
- */
 'use client';
 
-import { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import { usePathname } from 'next/navigation';
+import {
+  Menu,
+  Sun,
+  Moon,
+  User,
+  LogOut,
+  FileBadge,
+  ChevronDown,
+} from 'lucide-react';
 import { useSidebar } from './AdminShell';
 import { useAuth } from '@/lib/AuthContext';
-import { fetchHistory } from '@/lib/api';
-import { INDONESIA_MEDICINES } from '@/lib/indonesiaMedicineCatalog';
 import { useTheme } from '@/lib/ThemeContext';
 
-function HamburgerIcon() {
-  return (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" className="w-5 h-5">
-      <path d="M4 6h16M4 12h16M4 18h16"/>
-    </svg>
-  );
-}
-
-const PAGE_TITLES = {
-  '/':             { label: 'Dashboard',              sub: 'Scanner Obat & AI Guard' },
-  '/reminders':    { label: 'Pengingat WhatsApp',     sub: 'Pengingat Obat Pasien & Lansia' },
-  '/interactions': { label: 'Interaksi Obat',         sub: 'Drug Interaction Safety Checker' },
-  '/medicines':    { label: 'Datasheet ID',            sub: 'Katalog Obat Penyakit Umum' },
-  '/history':      { label: 'Riwayat',                sub: 'Log Pemindaian Sistem' },
-  '/analytics':    { label: 'Analitik & Grafik',      sub: 'Analitik & Visualisasi Metrik' },
-  '/settings':     { label: 'Pengaturan',             sub: 'Konfigurasi Endpoint & OCR' },
+const PAGE_METADATA = {
+  '/app':          { title: 'Dashboard & Pemindai', breadcrumb: 'Konsol / Pemindai Obat' },
+  '/':             { title: 'Dashboard & Pemindai', breadcrumb: 'Konsol / Pemindai Obat' },
+  '/medicines':    { title: 'Datasheet Obat ID',    breadcrumb: 'Konsol / Datasheet Obat' },
+  '/interactions': { title: 'Uji Interaksi Obat',   breadcrumb: 'Konsol / Interaksi Obat' },
+  '/reminders':    { title: 'Pengingat Jadwal',     breadcrumb: 'Konsol / Jadwal Pasien' },
+  '/history':      { title: 'Riwayat Pemindaian',   breadcrumb: 'Konsol / Log Evaluasi' },
+  '/analytics':    { title: 'Analitik & Distribusi',breadcrumb: 'Konsol / Analitik Data' },
+  '/settings':     { title: 'Pengaturan Sistem',    breadcrumb: 'Konsol / Konfigurasi' },
 };
 
 export default function TopHeader({ onOpenAuth, onOpenProfile }) {
@@ -35,22 +31,12 @@ export default function TopHeader({ onOpenAuth, onOpenProfile }) {
   const { user, isAuthenticated, logout } = useAuth();
   const { theme, toggleTheme } = useTheme();
   const pathname = usePathname();
-  const page = PAGE_TITLES[pathname] ?? { label: 'MedikaGuard', sub: 'Dashboard' };
+  const currentMeta = PAGE_METADATA[pathname] ?? {
+    title: 'MedikaGuard ID',
+    breadcrumb: 'Konsol Medis',
+  };
 
-  const [stats, setStats] = useState({ total: 0, safe: 0, warning: 0 });
-  const [showUserDropdown, setShowUserDropdown] = useState(false);
-
-  useEffect(() => {
-    fetchHistory()
-      .then((data) => {
-        setStats({
-          total: data.total ?? 0,
-          safe: data.safe ?? 0,
-          warning: data.warning ?? 0,
-        });
-      })
-      .catch(() => {});
-  }, [pathname]);
+  const [showUserMenu, setShowUserMenu] = useState(false);
 
   const initials = user?.full_name
     ? user.full_name
@@ -62,128 +48,125 @@ export default function TopHeader({ onOpenAuth, onOpenProfile }) {
     : 'MG';
 
   return (
-    <header className="sticky top-0 z-20 flex items-center gap-4 h-16 px-4 sm:px-6 bg-white/95 dark:bg-[#11141a]/95 backdrop-blur-md border-b border-slate-200 dark:border-[var(--color-border)] shadow-xs">
-      {/* Mobile hamburger */}
-      <button
-        onClick={toggleMobile}
-        aria-label="Buka menu navigasi"
-        className="lg:hidden p-2 rounded-xl text-slate-500 hover:bg-slate-100 hover:text-slate-900 dark:text-neutral-400 dark:hover:bg-white/10 dark:hover:text-white transition-colors"
-      >
-        <HamburgerIcon />
-      </button>
+    <header className="sticky top-0 z-30 flex items-center justify-between h-[var(--header-height)] px-4 sm:px-6 bg-[var(--surface-card)] border-b border-[var(--border-hairline)] select-none">
+      {/* ── Left: Mobile Hamburger & Page Context Breadcrumb ── */}
+      <div className="flex items-center gap-3">
+        <button
+          type="button"
+          onClick={toggleMobile}
+          aria-label="Buka menu navigasi"
+          className="lg:hidden p-2 -ml-1 rounded-md text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--surface-subtle)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--border-focus)] transition-colors min-h-[44px] min-w-[44px] flex items-center justify-center"
+        >
+          <Menu size={20} strokeWidth={1.75} />
+        </button>
 
-      {/* Breadcrumb */}
-      <div className="hidden sm:flex flex-col leading-none mr-2">
-        <span className="text-[11px] text-[var(--color-text-muted)] font-semibold tracking-wide uppercase">
-          MedikaGuard / <span className="text-[#0284c7] dark:text-[#10b981]">{page.label}</span>
-        </span>
-        <span className="text-sm font-extrabold text-[var(--color-text-primary)] mt-1">{page.sub}</span>
+        <div className="flex flex-col">
+          <span className="text-[11px] font-medium text-[var(--text-muted)] tracking-wide">
+            {currentMeta.breadcrumb}
+          </span>
+          <span className="text-xs sm:text-sm font-semibold text-[var(--text-primary)] leading-tight">
+            {currentMeta.title}
+          </span>
+        </div>
       </div>
 
-      {/* Quick status chips */}
-      <div className="flex items-center gap-2.5 ml-auto">
-        <div className="hidden xl:flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold bg-slate-100 dark:bg-[#161922] border border-slate-200 dark:border-[var(--color-border)] text-slate-800 dark:text-neutral-300">
-          <span>📊</span>
-          <span>{stats.total}</span>
-          <span className="text-[10px] text-[var(--color-text-muted)]">Pindai</span>
-        </div>
-
-        <div data-status="green" className="hidden xl:flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold bg-emerald-50 dark:bg-emerald-500/10 border border-emerald-200 dark:border-emerald-500/30 text-emerald-700 dark:text-emerald-400 status-green">
-          <span className="font-mono text-[10px] font-black">[✓]</span>
-          <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 shrink-0" />
-          <span>{stats.safe}</span>
-          <span className="text-[10px] opacity-80">Aman</span>
-        </div>
-
-        <div className="hidden md:flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold bg-sky-50 dark:bg-[#10b981]/10 border border-sky-200 dark:border-[#10b981]/30 text-sky-700 dark:text-[#10b981]">
-          <span>💊</span>
-          <span>{INDONESIA_MEDICINES.length}</span>
-          <span className="text-[10px] opacity-80">Datasheet ID</span>
-        </div>
-
-        {/* Medical Profile Indicator */}
+      {/* ── Right: Theme Toggle & User Auth Status ── */}
+      <div className="flex items-center gap-2 sm:gap-3">
+        {/* Profile Shortcut if authenticated */}
         {isAuthenticated && (
           <button
+            type="button"
             onClick={onOpenProfile}
-            className="flex items-center gap-1 px-3 py-1.5 rounded-xl text-xs font-bold border border-sky-200 bg-sky-50 text-[#0284c7] hover:bg-sky-100 dark:border-[#10b981]/30 dark:bg-[#10b981]/10 dark:text-[#10b981] dark:hover:bg-[#10b981]/20 transition-all"
+            className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--surface-subtle)] border border-[var(--border-hairline)] min-h-[38px] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--border-focus)]"
           >
-            <span>🩺</span>
-            <span className="hidden sm:inline">Profil Medis</span>
+            <FileBadge size={14} strokeWidth={1.75} className="text-[var(--brand-clinical)]" />
+            <span>Profil Pasien</span>
           </button>
         )}
 
-        {/* Theme Toggle Button (Hitam / Putih) */}
+        {/* Theme Toggle (Sun / Moon) */}
         <button
+          type="button"
           onClick={toggleTheme}
-          title={theme === 'dark' ? 'Ganti ke Mode Putih (Light)' : 'Ganti ke Mode Hitam (Dark)'}
-          aria-label="Toggle tema putih / hitam"
-          className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold border border-slate-200 bg-slate-50 text-slate-800 hover:bg-slate-100 hover:border-slate-300 dark:border-[var(--color-border)] dark:bg-[var(--color-card-bg)] dark:text-[var(--color-text-primary)] dark:hover:border-[#10b981]/50 dark:hover:bg-white/10 transition-all shadow-xs"
+          title={theme === 'dark' ? 'Beralih ke mode terang' : 'Beralih ke mode gelap'}
+          aria-label={theme === 'dark' ? 'Beralih ke mode terang' : 'Beralih ke mode gelap'}
+          className="p-2 rounded-md text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--surface-subtle)] border border-[var(--border-hairline)] min-h-[38px] min-w-[38px] sm:min-h-[40px] sm:min-w-[40px] flex items-center justify-center transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--border-focus)]"
         >
-          <span>{theme === 'dark' ? '☀️' : '🌙'}</span>
-          <span className="hidden sm:inline font-bold">
-            {theme === 'dark' ? 'Tema Putih' : 'Tema Hitam'}
-          </span>
+          {theme === 'dark' ? (
+            <Sun size={16} strokeWidth={1.75} className="text-amber-400" />
+          ) : (
+            <Moon size={16} strokeWidth={1.75} className="text-slate-600" />
+          )}
         </button>
 
-        {/* Divider */}
-        <div className="w-px h-6 bg-slate-200 dark:bg-[var(--color-border)] mx-1" />
-
-        {/* Auth Button or User Profile Dropdown */}
+        {/* User Account / Login Button */}
         {isAuthenticated ? (
           <div className="relative">
             <button
-              onClick={() => setShowUserDropdown(!showUserDropdown)}
-              className="flex items-center gap-2.5 pl-1 focus:outline-none"
+              type="button"
+              onClick={() => setShowUserMenu(!showUserMenu)}
+              aria-expanded={showUserMenu}
+              aria-label="Menu akun pengguna"
+              className="flex items-center gap-2 p-1 rounded-md hover:bg-[var(--surface-subtle)] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--border-focus)] min-h-[40px]"
             >
-              <div className="w-9 h-9 rounded-xl bg-[#0284c7] text-white shadow-md shadow-sky-500/25 dark:bg-[#10b981] dark:text-[#0f172a] dark:shadow-[#10b981]/25 flex items-center justify-center font-black text-xs shrink-0">
+              <div className="w-8 h-8 rounded-full bg-[var(--brand-clinical)] text-white flex items-center justify-center font-mono font-semibold text-xs shrink-0 dark:text-[#0b0f17]">
                 {initials}
               </div>
-              <div className="hidden md:flex flex-col text-left leading-none">
-                <span className="text-xs font-extrabold text-[var(--color-text-primary)] truncate max-w-[120px]">
-                  {user?.full_name || 'Pengguna'}
-                </span>
-                <span className="text-[10px] text-[var(--color-text-muted)] mt-0.5 truncate max-w-[120px]">
-                  {user?.email || 'Akun Aktif'}
-                </span>
-              </div>
+              <ChevronDown size={14} strokeWidth={1.75} className="text-[var(--text-muted)] hidden sm:block" />
             </button>
 
-            {showUserDropdown && (
-              <div className="absolute right-0 mt-2 w-48 rounded-xl border border-slate-200 bg-white p-2 shadow-2xl z-30 animate-fade-in text-xs dark:border-white/10 dark:bg-[#161922]">
-                <div className="px-3 py-2 border-b border-slate-100 dark:border-white/5">
-                  <p className="font-bold text-slate-900 dark:text-white truncate">{user?.full_name}</p>
-                  <p className="text-[10px] text-slate-500 dark:text-neutral-400 truncate">{user?.email}</p>
+            {showUserMenu && (
+              <>
+                <div
+                  className="fixed inset-0 z-40"
+                  onClick={() => setShowUserMenu(false)}
+                  aria-hidden="true"
+                />
+                <div className="absolute right-0 mt-2 w-52 rounded-md border border-[var(--border-hairline)] bg-[var(--surface-card)] p-1.5 shadow-lg z-50 animate-fade-in text-xs">
+                  <div className="px-2.5 py-2 border-b border-[var(--border-hairline)] mb-1">
+                    <p className="font-semibold text-[var(--text-primary)] truncate">
+                      {user?.full_name || 'Pengguna MedikaGuard'}
+                    </p>
+                    <p className="text-[11px] text-[var(--text-muted)] truncate mt-0.5">
+                      {user?.email || 'Sesi Aktif'}
+                    </p>
+                  </div>
+
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setShowUserMenu(false);
+                      if (onOpenProfile) onOpenProfile();
+                    }}
+                    className="w-full flex items-center gap-2 px-2.5 py-2 rounded text-left text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--surface-subtle)] min-h-[38px] transition-colors"
+                  >
+                    <User size={14} strokeWidth={1.75} />
+                    <span>Perbarui Profil &amp; Alergi</span>
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setShowUserMenu(false);
+                      logout();
+                    }}
+                    className="w-full flex items-center gap-2 px-2.5 py-2 rounded text-left text-[var(--status-risk)] hover:bg-rose-50 dark:hover:bg-rose-950/30 min-h-[38px] transition-colors mt-0.5"
+                  >
+                    <LogOut size={14} strokeWidth={1.75} />
+                    <span>Keluar (Logout)</span>
+                  </button>
                 </div>
-                <button
-                  onClick={() => {
-                    setShowUserDropdown(false);
-                    if (onOpenProfile) onOpenProfile();
-                  }}
-                  className="w-full text-left px-3 py-2 hover:bg-slate-100 dark:hover:bg-white/5 rounded-lg text-slate-700 dark:text-neutral-300 hover:text-slate-900 dark:hover:text-white flex items-center gap-2"
-                >
-                  <span>📋</span> Edit Profil Medis
-                </button>
-                <button
-                  onClick={() => {
-                    setShowUserDropdown(false);
-                    logout();
-                  }}
-                  className="w-full text-left px-3 py-2 hover:bg-rose-50 dark:hover:bg-rose-500/10 rounded-lg text-rose-600 dark:text-rose-400 hover:text-rose-700 dark:hover:text-rose-200 flex items-center gap-2"
-                >
-                  <span>🚪</span> Keluar (Logout)
-                </button>
-              </div>
+              </>
             )}
           </div>
         ) : (
-          <div className="flex items-center gap-2">
-            <button
-              onClick={onOpenAuth}
-              className="px-3.5 py-1.5 rounded-xl bg-[#0284c7] text-white hover:bg-[#075985] shadow-sky-500/20 dark:bg-[#10b981] dark:text-[#0f172a] dark:hover:bg-[#059669] text-xs font-black transition-all shadow-xs"
-            >
-              Masuk / Daftar
-            </button>
-          </div>
+          <button
+            type="button"
+            onClick={onOpenAuth}
+            className="inline-flex items-center justify-center px-3.5 py-1.5 rounded-md text-xs font-semibold bg-[var(--brand-clinical)] text-white hover:bg-[var(--brand-clinical-hover)] min-h-[38px] transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--border-focus)] dark:text-[#0b0f17]"
+          >
+            Masuk / Daftar
+          </button>
         )}
       </div>
     </header>

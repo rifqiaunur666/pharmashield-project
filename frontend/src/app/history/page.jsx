@@ -1,14 +1,15 @@
 /**
  * src/app/history/page.jsx
- * PharmaShield — Log & Riwayat Pemindaian Obat (Dark Mode & Neon Lime Style).
- * Bersih tanpa pelacak kedaluwarsa.
+ * MedikaGuard ID — Precision Clinical History Log.
  */
 'use client';
 
-import { useState, useEffect, useCallback, useMemo } from 'react';
+import React, { useState, useEffect, useCallback, useMemo } from 'react';
+import { Search, RefreshCw, Trash2, CheckCircle2, AlertTriangle, AlertCircle } from 'lucide-react';
 import HistoryTable from '@/components/HistoryTable';
 import { useAuth } from '@/lib/AuthContext';
 import { fetchHistory, deleteHistoryItem, clearAllHistory } from '@/lib/api';
+import { PageHeader, Input, Button } from '@/components/ui';
 
 export default function HistoryPage() {
   const { isAuthenticated } = useAuth();
@@ -28,7 +29,7 @@ export default function HistoryPage() {
     setError(null);
     try {
       const data = await fetchHistory();
-      setItems(data.items);
+      setItems(data.items || []);
     } catch (err) {
       console.error('[History] Failed loading:', err);
       setError(err.message || 'Gagal mengambil data riwayat pemindaian.');
@@ -52,7 +53,7 @@ export default function HistoryPage() {
   }, []);
 
   const handleClear = useCallback(async () => {
-    if (!window.confirm('Hapus semua riwayat pemindaian? Tindakan ini permanen.')) return;
+    if (!window.confirm('Hapus seluruh riwayat pemindaian? Tindakan ini tidak dapat dibatalkan.')) return;
     const ok = await clearAllHistory();
     if (ok) {
       setItems([]);
@@ -61,12 +62,11 @@ export default function HistoryPage() {
     }
   }, []);
 
-  // Filtered items by search query & status
   const filteredItems = useMemo(() => {
     return items.filter((item) => {
       const name = (item.name || item.medicine_name || '').toLowerCase();
       const purpose = (item.purpose || '').toLowerCase();
-      const q = searchQuery.toLowerCase();
+      const q = searchQuery.toLowerCase().trim();
       const matchesSearch = !q || name.includes(q) || purpose.includes(q);
 
       const status = item.status || 'yellow';
@@ -77,65 +77,65 @@ export default function HistoryPage() {
   }, [items, searchQuery, statusFilter]);
 
   return (
-    <div className="space-y-6">
-      {/* ── Page Header ── */}
-      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-        <div>
-          <h1 className="text-3xl font-black tracking-tight text-[var(--color-text-primary)]">
-            📋 Log &amp; Riwayat Pemindaian
-          </h1>
-          <p className="mt-1 text-sm text-[var(--color-text-secondary)]">
-            Daftar lengkap hasil OCR label obat, indikasi klinis, dan status evaluasi keamanan.
-          </p>
-        </div>
-
-        <div className="flex items-center gap-2">
-          <button
-            onClick={loadHistory}
-            disabled={isLoading}
-            className="flex items-center gap-1.5 px-3.5 py-2 text-xs font-bold rounded-xl border border-[var(--color-border)] bg-white dark:bg-[#161922] text-slate-700 dark:text-neutral-300 hover:text-[#0284c7] dark:hover:text-white hover:border-[#0284c7]/40 dark:hover:border-[#10b981]/30 transition-all shadow-sm"
-          >
-            <span className={isLoading ? 'animate-spin' : ''}>↻</span>
-            <span>Segarkan</span>
-          </button>
-
-          {items.length > 0 && (
-            <button
-              onClick={handleClear}
-              className="px-3.5 py-2 text-xs font-bold rounded-xl border border-rose-500/30 bg-rose-500/10 text-rose-700 dark:text-rose-300 hover:bg-rose-500/20 transition-all"
+    <div className="space-y-6 animate-fade-in">
+      <PageHeader
+        title="Riwayat Pemindaian &amp; Evaluasi"
+        description="Log rekaman lengkap hasil ekstraksi label sediaan obat, indikasi klinis, dan status evaluasi keamanan."
+        breadcrumbs={[
+          { label: 'Konsol', href: '/app' },
+          { label: 'Riwayat Pemindaian' },
+        ]}
+        actions={
+          <div className="flex items-center gap-2">
+            <Button
+              variant="outline"
+              size="sm"
+              onClick={loadHistory}
+              disabled={isLoading}
+              leftIcon={<RefreshCw size={13} strokeWidth={1.75} className={isLoading ? 'animate-spin' : ''} />}
             >
-              Hapus Semua
-            </button>
-          )}
-        </div>
-      </div>
+              Segarkan
+            </Button>
+            {items.length > 0 && (
+              <Button
+                variant="destructive"
+                size="sm"
+                onClick={handleClear}
+                leftIcon={<Trash2 size={13} strokeWidth={1.75} />}
+              >
+                Hapus Semua
+              </Button>
+            )}
+          </div>
+        }
+      />
 
       {/* ── Filter & Search Bar ── */}
       <div className="flex flex-col sm:flex-row gap-3">
-        <div className="relative flex-1">
-          <input
-            type="search"
+        <div className="flex-1">
+          <Input
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            placeholder="Cari nama obat, indikasi..."
-            className="w-full px-4 py-2.5 text-xs rounded-xl border border-[var(--color-border)] bg-white dark:bg-[#161922] text-[var(--color-text-primary)] placeholder-[var(--color-text-muted)] focus:outline-none focus:border-[#0284c7] dark:focus:border-[#10b981] focus:ring-1 focus:ring-[#0284c7] dark:focus:ring-[#10b981] transition-all"
+            placeholder="Cari berdasarkan nama obat atau indikasi..."
+            leftIcon={<Search size={15} strokeWidth={1.75} />}
           />
         </div>
 
-        <div className="flex items-center gap-2 overflow-x-auto pb-1 sm:pb-0 max-w-full">
+        <div className="flex items-center gap-1.5 overflow-x-auto pb-1 sm:pb-0">
           {[
-            { id: 'all', label: 'Semua' },
-            { id: 'green', label: '🟢 Aman' },
-            { id: 'yellow', label: '🟡 Perhatian' },
-            { id: 'red', label: '🔴 Peringatan' },
+            { id: 'all', label: 'Semua Status' },
+            { id: 'green', label: 'Layak Konsumsi' },
+            { id: 'yellow', label: 'Perhatian Khusus' },
+            { id: 'red', label: 'Kontraindikasi' },
           ].map(({ id, label }) => (
             <button
               key={id}
+              type="button"
               onClick={() => setStatusFilter(id)}
-              className={`px-3 py-2 text-xs font-bold rounded-xl border whitespace-nowrap transition-all ${
+              className={`px-3 py-2 text-xs font-medium rounded-md border whitespace-nowrap transition-colors min-h-[44px] ${
                 statusFilter === id
-                  ? 'bg-[#0284c7] text-white border-[#0284c7] shadow-md shadow-[#0284c7]/20 dark:bg-[#10b981] dark:text-[#0f172a] dark:border-[#10b981] dark:shadow-[#10b981]/20 font-extrabold'
-                  : 'bg-white dark:bg-[#161922] text-slate-600 dark:text-neutral-400 border-[var(--color-border)] hover:text-slate-900 dark:hover:text-white'
+                  ? 'bg-[var(--surface-card)] text-[var(--brand-clinical)] border-[var(--brand-clinical)] font-semibold shadow-xs'
+                  : 'bg-[var(--surface-subtle)] text-[var(--text-secondary)] border-[var(--border-hairline)] hover:text-[var(--text-primary)]'
               }`}
             >
               {label}
@@ -146,7 +146,7 @@ export default function HistoryPage() {
 
       {/* Error alert */}
       {error && (
-        <div className="rounded-xl border border-rose-500/30 bg-rose-500/10 p-4 text-xs text-rose-300">
+        <div className="rounded-md border border-[var(--status-risk-border)] bg-[var(--status-risk-bg)] p-3.5 text-xs text-[var(--status-risk)]">
           {error}
         </div>
       )}

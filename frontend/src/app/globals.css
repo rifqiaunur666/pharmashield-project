@@ -2,74 +2,111 @@
 @tailwind components;
 @tailwind utilities;
 
-/* ─── CSS Variables (Dark Neon Green Dashboard Theme) ─────────────────────── */
+/* ═══════════════════════════════════════════════════════════════════════════
+   MEDIKAGUARD ID — CLINICAL EDITORIAL DESIGN SYSTEM TOKENS
+   ═══════════════════════════════════════════════════════════════════════════ */
+
 :root {
   --sidebar-width: 260px;
   --sidebar-collapsed-width: 72px;
-  --header-height: 64px;
-  
-  /* Primary Accent (Softened Emerald — WCAG AAA on dark surfaces) */
-  --color-primary: #10b981;
-  --color-primary-hover: #059669;
-  --color-primary-text: #0f172a;
-  --color-primary-glow: rgba(16, 185, 129, 0.2);
-  
-  /* Status Colors (Dark Mode Defaults) */
-  --color-success: #10b981;
-  --color-warning: #f59e0b;
-  --color-danger: #ef4444;
-  --color-info: #38bdf8;
-  
-  /* Dark Surfaces (Default / Hitam) */
-  --color-body-bg: #0c0e12;
-  --color-sidebar-bg: #11141a;
-  --color-header-bg: #11141a;
-  --color-card-bg: #161922;
-  --color-card-hover: #1c202c;
-  --color-border: #232735;
-  --color-border-subtle: rgba(255, 255, 255, 0.07);
-  
-  /* Text (High-Contrast for Dark Surfaces) */
-  --color-text-primary: #f8fafc;
-  --color-text-secondary: #cbd5e1;
-  --color-text-muted: #94a3b8;
-  
-  --font-main: var(--font-manrope, 'Manrope', system-ui, sans-serif);
-}
+  --header-height: 60px;
 
-/* ─── Light Theme Variables (Putih / Ocean Blue Design System) ───────────── */
-html.light, .light {
-  color-scheme: light;
-  
-  /* Light Surfaces (Off-White & White) */
-  --color-body-bg: #f8fafc;
-  --color-sidebar-bg: #ffffff;
-  --color-header-bg: #ffffff;
-  --color-card-bg: #ffffff;
-  --color-card-hover: #f1f5f9;
-  --color-border: #e2e8f0;
-  --color-border-subtle: rgba(0, 0, 0, 0.05);
-  
-  /* Typography & Text Contrast (Slate 900 / 700 / 500) */
-  --color-text-primary: #0f172a;
-  --color-text-secondary: #334155;
-  --color-text-muted: #64748b;
-  
-  /* Primary / Brand Accent (Deep Ocean Blue) */
-  --color-primary: #0284c7;
-  --color-primary-hover: #075985;
+  /* ─── Neutral Canvas & Surfaces (Light / Default) ─────────────────────── */
+  --canvas-bg: #f8fafc;           /* Slate 50 */
+  --surface-card: #ffffff;        /* Pure White */
+  --surface-subtle: #f1f5f9;      /* Slate 100 */
+  --surface-hover: #f8fafc;       /* Slate 50 */
+  --border-hairline: #e2e8f0;     /* Slate 200 */
+  --border-focus: #0f766e;        /* Deep Teal */
+
+  /* ─── Typography & Contrast ───────────────────────────────────────────── */
+  --text-primary: #0f172a;        /* Slate 900 */
+  --text-secondary: #475569;      /* Slate 600 */
+  --text-muted: #64748b;          /* Slate 500 */
+
+  /* ─── Single Brand Accent (Clinical Deep Teal) ────────────────────────── */
+  --brand-clinical: #0f766e;
+  --brand-clinical-hover: #115e59;
+  --brand-clinical-subtle: #f0fdfa;
+  --brand-clinical-border: #ccfbf1;
+  --brand-clinical-text: #ffffff;
+
+  /* ─── Status Semantics (WCAG AA Compliant) ────────────────────────────── */
+  --status-safe: #047857;         /* Emerald 700 */
+  --status-safe-bg: #ecfdf5;      /* Emerald 50 */
+  --status-safe-border: #a7f3d0;  /* Emerald 200 */
+
+  --status-caution: #b45309;      /* Amber 700 */
+  --status-caution-bg: #fffbeb;   /* Amber 50 */
+  --status-caution-border: #fde68a; /* Amber 200 */
+
+  --status-risk: #b91c1c;         /* Rose 700 */
+  --status-risk-bg: #fef2f2;      /* Rose 50 */
+  --status-risk-border: #fecaca;  /* Rose 200 */
+
+  /* ─── Legacy variable mappings for backward compatibility ─────────────── */
+  --color-primary: var(--brand-clinical);
+  --color-primary-hover: var(--brand-clinical-hover);
   --color-primary-text: #ffffff;
-  --color-primary-glow: rgba(2, 132, 199, 0.2);
-  --color-primary-tint: #f0f9ff;
-  
-  /* Status Colors in Light Mode */
-  --color-success: #15803d;
-  --color-warning: #b45309;
-  --color-danger: #b91c1c;
-  --color-info: #0284c7;
+  --color-body-bg: var(--canvas-bg);
+  --color-sidebar-bg: var(--surface-card);
+  --color-header-bg: var(--surface-card);
+  --color-card-bg: var(--surface-card);
+  --color-card-hover: var(--surface-subtle);
+  --color-border: var(--border-hairline);
+  --color-text-primary: var(--text-primary);
+  --color-text-secondary: var(--text-secondary);
+  --color-text-muted: var(--text-muted);
 }
 
-/* ─── Base Reset ─────────────────────────────────────────────────────────── */
+/* ─── Structured Dark Mode Tokens ────────────────────────────────────────── */
+html.dark, .dark {
+  color-scheme: dark;
+
+  --canvas-bg: #0b0f17;           /* Deep Obsidian */
+  --surface-card: #111622;        /* Surface Slate */
+  --surface-subtle: #161f2e;      /* Subtle Slate */
+  --surface-hover: #1c273a;       /* Active Hover */
+  --border-hairline: #1e293b;     /* Slate 800 */
+  --border-focus: #2dd4bf;        /* Teal 400 */
+
+  --text-primary: #f8fafc;        /* Slate 50 */
+  --text-secondary: #94a3b8;      /* Slate 400 */
+  --text-muted: #64748b;          /* Slate 500 */
+
+  --brand-clinical: #14b8a6;      /* Teal 500 */
+  --brand-clinical-hover: #2dd4bf;/* Teal 400 */
+  --brand-clinical-subtle: rgba(20, 184, 166, 0.12);
+  --brand-clinical-border: rgba(20, 184, 166, 0.25);
+  --brand-clinical-text: #0b0f17;
+
+  --status-safe: #34d399;         /* Emerald 400 */
+  --status-safe-bg: rgba(52, 211, 153, 0.12);
+  --status-safe-border: rgba(52, 211, 153, 0.28);
+
+  --status-caution: #fbbf24;      /* Amber 400 */
+  --status-caution-bg: rgba(251, 191, 36, 0.12);
+  --status-caution-border: rgba(251, 191, 36, 0.28);
+
+  --status-risk: #f87171;         /* Rose 400 */
+  --status-risk-bg: rgba(248, 113, 113, 0.12);
+  --status-risk-border: rgba(248, 113, 113, 0.28);
+
+  --color-primary: var(--brand-clinical);
+  --color-primary-hover: var(--brand-clinical-hover);
+  --color-primary-text: var(--brand-clinical-text);
+  --color-body-bg: var(--canvas-bg);
+  --color-sidebar-bg: var(--surface-card);
+  --color-header-bg: var(--surface-card);
+  --color-card-bg: var(--surface-card);
+  --color-card-hover: var(--surface-subtle);
+  --color-border: var(--border-hairline);
+  --color-text-primary: var(--text-primary);
+  --color-text-secondary: var(--text-secondary);
+  --color-text-muted: var(--text-muted);
+}
+
+/* ─── Global Reset & Accessibility Base ──────────────────────────────────── */
 *, *::before, *::after {
   box-sizing: border-box;
 }
@@ -79,1605 +116,117 @@ html {
   -webkit-text-size-adjust: 100%;
 }
 
-html.dark {
-  color-scheme: dark;
-}
-
 body {
-  font-family: var(--font-main);
-  background-color: var(--color-body-bg);
-  color: var(--color-text-primary);
+  font-family: var(--font-sans), var(--font-manrope), system-ui, -apple-system, sans-serif;
+  background-color: var(--canvas-bg);
+  color: var(--text-primary);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  transition: background-color 0.25s ease, color 0.25s ease;
+  line-height: 1.5;
 }
 
-/* Light mode overrides for text & cards */
-html.light body {
-  background-color: #f8fafc;
-  color: #0f172a;
-}
-html.light .admin-layout {
-  background-color: #f8fafc;
-  color: #0f172a;
-}
-html.light .sidebar {
-  background-color: #ffffff;
-  border-color: #e2e8f0;
-}
-html.light .main-content {
-  background-color: #f8fafc;
-}
-html.light header {
-  background-color: rgba(255, 255, 255, 0.95);
-  border-color: #e2e8f0;
-}
-html.light footer {
-  background-color: #ffffff;
-  border-color: #e2e8f0;
-  color: #64748b;
-}
-html.light .admin-card {
-  background-color: #ffffff;
-  border-color: #e2e8f0;
-  box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.05), 0 1px 2px -1px rgba(0, 0, 0, 0.05);
-}
-html.light .admin-card:hover {
-  border-color: #cbd5e1;
-}
-html.light .admin-table thead th {
-  background: #f1f5f9;
-  color: #475569;
-  border-color: #e2e8f0;
-}
-html.light .admin-table tbody tr {
-  border-color: #f1f5f9;
-}
-html.light .admin-table tbody tr:hover {
-  background-color: #f8fafc;
-}
-html.light .admin-table tbody td {
-  color: #1e293b;
-}
-html.light ::-webkit-scrollbar-track {
-  background: #f1f5f9;
-}
-html.light ::-webkit-scrollbar-thumb {
-  background: #cbd5e1;
+/* ─── Tabular Numbers for Data Integrity ─────────────────────────────────── */
+.tabular-nums,
+table,
+.metric-value,
+.font-mono {
+  font-variant-numeric: tabular-nums;
+  -webkit-font-feature-settings: "tnum";
+  font-feature-settings: "tnum";
 }
 
-/* ═══════════════════════════════════════════════════════════════════════════
-   WHITE-DOMINANT THEME ENFORCEMENT
-   Ensures every page is predominantly white/light — no dark card leakage.
-   ═══════════════════════════════════════════════════════════════════════════ */
-
-/* All pages: white bg as universal base */
-html.light main,
-html.light section,
-html.light article {
-  background-color: transparent;
-  color: #0f172a;
-}
-
-/* Backdrop blur dark overlays → transparent/white in light mode */
-html.light .backdrop-blur-xl,
-html.light .backdrop-blur-md,
-html.light .backdrop-blur-sm {
-  backdrop-filter: blur(4px);
-  -webkit-backdrop-filter: blur(4px);
-}
-
-/* Shadow-2xl on dark cards → clean box-shadow in light */
-html.light [class*="shadow-2xl"],
-html.light [class*="shadow-xl"] {
-  box-shadow: 0 4px 24px -4px rgba(0, 0, 0, 0.08), 0 1px 4px -1px rgba(0, 0, 0, 0.04) !important;
-}
-
-/* ─── High-Contrast White Text on Solid Primary / Action Buttons Only ─── */
-html.light button.bg-\[\#0284c7\],
-html.light a.bg-\[\#0284c7\],
-html.light button[class*="bg-[#0284c7]"],
-html.light a[class*="bg-[#0284c7]"],
-html.light button.bg-blue-600,
-html.light a.bg-blue-600,
-html.light button.bg-sky-600,
-html.light a.bg-sky-600,
-html.light button.bg-emerald-600,
-html.light a.bg-emerald-600,
-html.light button.bg-rose-600,
-html.light a.bg-rose-600,
-html.light .btn-primary,
-html.light .btn-primary-action {
-  color: #ffffff !important;
-}
-html.light button.bg-\[\#0284c7\] *,
-html.light a.bg-\[\#0284c7\] *,
-html.light button[class*="bg-[#0284c7]"] *,
-html.light a[class*="bg-[#0284c7]"] *,
-html.light button.bg-blue-600 *,
-html.light a.bg-blue-600 *,
-html.light button.bg-sky-600 *,
-html.light a.bg-sky-600 *,
-html.light button.bg-emerald-600 *,
-html.light a.bg-emerald-600 *,
-html.light button.bg-rose-600 *,
-html.light a.bg-rose-600 *,
-html.light .btn-primary *,
-html.light .btn-primary-action * {
-  color: #ffffff !important;
-}
-
-/* Standalone headings/paragraphs with text-white on light mode become dark slate */
-html.light h1.text-white,
-html.light h2.text-white,
-html.light h3.text-white,
-html.light h4.text-white,
-html.light p.text-white,
-html.light label.text-white,
-html.light table.text-white,
-html.light th.text-white,
-html.light span.text-white:not([class*="bg-"]):not(button *):not(a *):not([class*="badge"]),
-html.light div.text-white:not([class*="bg-"]):not(button *):not(a *) {
-  color: #0f172a !important;
-}
-
-/* ─── Font-mono numbers in metric cards ─── */
-html.light .font-black.text-white,
-html.light .text-3xl.text-white,
-html.light .text-4xl.text-white,
-html.light .text-2xl.text-white,
-html.light .text-xl.text-white {
-  color: #0f172a !important;
-}
-
-/* ─── Colored border reminders "step" cards → soft colors ─── */
-html.light [class*="bg-emerald-500\/15"],
-html.light [class*="bg-emerald-500\/10"],
-html.light [class*="bg-emerald-500\/5"] {
-  background-color: #f0fdf4 !important;
-}
-html.light [class*="bg-sky-500\/15"],
-html.light [class*="bg-sky-500\/10"],
-html.light [class*="bg-sky-500\/5"] {
-  background-color: #f0f9ff !important;
-}
-html.light [class*="bg-violet-500\/15"],
-html.light [class*="bg-violet-500\/10"],
-html.light [class*="bg-violet-500\/5"] {
-  background-color: #faf5ff !important;
-}
-html.light [class*="bg-amber-500\/15"],
-html.light [class*="bg-amber-500\/10"],
-html.light [class*="bg-amber-500\/5"] {
-  background-color: #fffbeb !important;
-}
-html.light [class*="bg-rose-500\/15"],
-html.light [class*="bg-rose-500\/10"],
-html.light [class*="bg-rose-500\/5"] {
-  background-color: #fff1f2 !important;
-}
-
-/* ─── bg-white/5, bg-white/10 dark overlays → transparent ─── */
-html.light [class*="bg-white\/"] {
-  background-color: transparent !important;
-}
-/* Exception: keep clearly visible bg-white elements white */
-html.light .bg-white {
-  background-color: #ffffff !important;
-  color: #0f172a !important;
-}
-
-/* ─── Ring/glow effects: remove neon glows in light mode ─── */
-html.light [class*="shadow-\[#c8f93a\]"],
-html.light [class*="shadow-lime"] {
-  box-shadow: none !important;
-}
-
-/* Light Mode Primary Action & Button Overrides (Ocean Blue) */
-html.light button.bg-\[\#c8f93a\],
-html.light a.bg-\[\#c8f93a\],
-html.light .btn-primary-action {
-  background-color: #0284c7 !important;
-  color: #ffffff !important;
-  box-shadow: 0 4px 14px 0 rgba(2, 132, 199, 0.3) !important;
-}
-html.light button.bg-\[\#c8f93a\]:hover,
-html.light a.bg-\[\#c8f93a\]:hover,
-html.light .btn-primary-action:hover {
-  background-color: #075985 !important;
-  color: #ffffff !important;
-}
-
-/* ─── Light Mode Sidebar - High Contrast & Crystal Clear Readability ─── */
-html.light .sidebar {
-  background-color: #ffffff !important;
-  border-right: 1px solid #e2e8f0 !important;
-}
-html.light .sidebar a[aria-current="page"] {
-  background-color: #0284c7 !important;
-  color: #ffffff !important;
-  box-shadow: 0 4px 14px 0 rgba(2, 132, 199, 0.35) !important;
-  border: 1px solid #0284c7 !important;
-}
-html.light .sidebar a[aria-current="page"] * {
-  color: #ffffff !important;
-}
-html.light .sidebar a[aria-current="page"] svg {
-  color: #ffffff !important;
-  stroke: #ffffff !important;
-}
-html.light .sidebar a[aria-current="page"] span {
-  color: #ffffff !important;
-}
-/* Inactive links in Sidebar: High contrast dark slate 800 */
-html.light .sidebar a:not([aria-current="page"]) {
-  color: #1e293b !important;
-  background-color: transparent !important;
-}
-html.light .sidebar a:not([aria-current="page"]) * {
-  color: #1e293b !important;
-}
-html.light .sidebar a:not([aria-current="page"]) svg {
-  color: #475569 !important;
-  stroke: #475569 !important;
-}
-html.light .sidebar a:not([aria-current="page"]):hover {
-  background-color: #f1f5f9 !important;
-  color: #0f172a !important;
-}
-html.light .sidebar a:not([aria-current="page"]):hover * {
-  color: #0f172a !important;
-}
-html.light .sidebar a:not([aria-current="page"]):hover svg {
-  color: #0f172a !important;
-  stroke: #0f172a !important;
-}
-
-/* ═══════════════════════════════════════════════════════════════════════════
-   LIGHT MODE CONTRAST & ACCESSIBILITY ENHANCEMENTS (WCAG 2.1 AAA)
-   ═══════════════════════════════════════════════════════════════════════════ */
-/* Secondary Typography Boost: Elevate faint gray text to dark charcoal */
-html.light .text-slate-400,
-html.light .text-slate-500,
-html.light .text-gray-400,
-html.light .text-gray-500,
-html.light .text-neutral-400 {
-  color: #334155 !important;
-}
-html.light .text-slate-600,
-html.light .text-gray-600,
-html.light .text-neutral-500 {
-  color: #1e293b !important;
-}
-html.light .text-neutral-300 {
-  color: #334155 !important;
-}
-
-/* Card Separation & Borders: crisp light borders & subtle drop-shadows */
-html.light .admin-card,
-html.light [class*="rounded-2xl"][class*="border"],
-html.light [class*="rounded-xl"][class*="border"],
-html.light [class*="rounded-3xl"][class*="border"] {
-  border-color: #e2e8f0;
-  box-shadow: 0 1px 3px 0 rgba(15, 23, 42, 0.05), 0 1px 2px -1px rgba(15, 23, 42, 0.04);
-}
-
-/* ═══════════════════════════════════════════════════════════════════════════
-   DARK MODE CONTRAST & ACCESSIBILITY ENHANCEMENTS (WCAG 2.1 AAA)
-   ═══════════════════════════════════════════════════════════════════════════ */
-/* Primary action buttons in Dark Mode:
-   Softened emerald (#10B981) background with Dark Slate (#0F172A) text
-   Eliminates glare, passing WCAG AAA > 7:1 contrast ratio */
-html.dark:not(.a11y-cb-low-vision):not([data-colorblind="low-vision"]) .btn-primary-action,
-html.dark:not(.a11y-cb-low-vision):not([data-colorblind="low-vision"]) button.bg-\[\#c8f93a\],
-html.dark:not(.a11y-cb-low-vision):not([data-colorblind="low-vision"]) a.bg-\[\#c8f93a\],
-html.dark:not(.a11y-cb-low-vision):not([data-colorblind="low-vision"]) button.bg-\[\#10b981\],
-html.dark:not(.a11y-cb-low-vision):not([data-colorblind="low-vision"]) a.bg-\[\#10b981\],
-html.dark:not(.a11y-cb-low-vision):not([data-colorblind="low-vision"]) button[class*="bg-[#10b981]"],
-html.dark:not(.a11y-cb-low-vision):not([data-colorblind="low-vision"]) a[class*="bg-[#10b981]"],
-html.dark:not(.a11y-cb-low-vision):not([data-colorblind="low-vision"]) button[class*="bg-[#c8f93a]"],
-html.dark:not(.a11y-cb-low-vision):not([data-colorblind="low-vision"]) a[class*="bg-[#c8f93a]"] {
-  background-color: #10B981 !important;
-  color: #0F172A !important;
-  box-shadow: 0 4px 14px 0 rgba(16, 185, 129, 0.25) !important;
-}
-
-html.dark:not(.a11y-cb-low-vision):not([data-colorblind="low-vision"]) .btn-primary-action *,
-html.dark:not(.a11y-cb-low-vision):not([data-colorblind="low-vision"]) button.bg-\[\#c8f93a\] *,
-html.dark:not(.a11y-cb-low-vision):not([data-colorblind="low-vision"]) a.bg-\[\#c8f93a\] *,
-html.dark:not(.a11y-cb-low-vision):not([data-colorblind="low-vision"]) button.bg-\[\#10b981\] *,
-html.dark:not(.a11y-cb-low-vision):not([data-colorblind="low-vision"]) a.bg-\[\#10b981\] *,
-html.dark:not(.a11y-cb-low-vision):not([data-colorblind="low-vision"]) button[class*="bg-[#10b981]"] *,
-html.dark:not(.a11y-cb-low-vision):not([data-colorblind="low-vision"]) a[class*="bg-[#10b981]"] *,
-html.dark:not(.a11y-cb-low-vision):not([data-colorblind="low-vision"]) button[class*="bg-[#c8f93a]"] *,
-html.dark:not(.a11y-cb-low-vision):not([data-colorblind="low-vision"]) a[class*="bg-[#c8f93a]"] * {
-  color: #0F172A !important;
-}
-
-html.dark:not(.a11y-cb-low-vision):not([data-colorblind="low-vision"]) .btn-primary-action:hover,
-html.dark:not(.a11y-cb-low-vision):not([data-colorblind="low-vision"]) button.bg-\[\#c8f93a\]:hover,
-html.dark:not(.a11y-cb-low-vision):not([data-colorblind="low-vision"]) a.bg-\[\#c8f93a\]:hover,
-html.dark:not(.a11y-cb-low-vision):not([data-colorblind="low-vision"]) button.bg-\[\#10b981\]:hover,
-html.dark:not(.a11y-cb-low-vision):not([data-colorblind="low-vision"]) a.bg-\[\#10b981\]:hover {
-  background-color: #059669 !important;
-  color: #0F172A !important;
-}
-
-/* Sidebar active link in dark mode */
-html.dark .sidebar a[aria-current="page"] {
-  background-color: #10B981 !important;
-  color: #0F172A !important;
-  box-shadow: 0 4px 14px 0 rgba(16, 185, 129, 0.25) !important;
-}
-html.dark .sidebar a[aria-current="page"] * {
-  color: #0F172A !important;
-}
-html.dark .sidebar a[aria-current="page"] svg {
-  color: #0F172A !important;
-  stroke: #0F172A !important;
-}
-html.light .bg-[#161922] {
-  background-color: #f1f5f9 !important;
-  color: #0f172a !important;
-}
-html.light .bg-[#11141b],
-html.light .bg-[#12151d],
-html.light .bg-[#12151e],
-html.light .bg-[#101726],
-html.light .bg-[#0b1320] {
-  background-color: #f8fafc !important;
-  color: #0f172a !important;
-}
-html.light .bg-zinc-950,
-html.light .bg-zinc-900 {
-  background-color: #ffffff !important;
-  color: #0f172a !important;
-}
-/* Opacity variants — named classes */
-html.light .bg-zinc-950\/90,
-html.light .bg-zinc-950\/80,
-html.light .bg-zinc-950\/70,
-html.light .bg-zinc-950\/60,
-html.light .bg-zinc-950\/50,
-html.light .bg-zinc-950\/40,
-html.light .bg-zinc-950\/30,
-html.light .bg-zinc-900\/90,
-html.light .bg-zinc-900\/80,
-html.light .bg-zinc-900\/70 {
-  background-color: #f8fafc !important;
-  color: #0f172a !important;
-}
-html.light .bg-zinc-900\/50,
-html.light .bg-zinc-900\/40,
-html.light .bg-zinc-900\/30,
-html.light .bg-zinc-900\/20,
-html.light .bg-zinc-800\/80,
-html.light .bg-zinc-800\/60,
-html.light .bg-zinc-800\/40,
-html.light .bg-zinc-800 {
-  background-color: #f1f5f9 !important;
-  color: #0f172a !important;
-}
-/* Broad attribute-selector sweep — catches bg-zinc-950/* and bg-zinc-900/* with any slash fraction */
-html.light [class*="bg-zinc-950\/"],
-html.light [class*="bg-zinc-900\/"] {
-  background-color: #f8fafc !important;
-  color: #0f172a !important;
-}
-html.light .border-zinc-800,
-html.light .border-zinc-800\/80,
-html.light .border-zinc-700,
-html.light .border-zinc-600 {
-  border-color: #e2e8f0 !important;
-}
-/* Divide (table rows) */
-html.light .divide-zinc-800\/80 > * + *,
-html.light .divide-zinc-800\/60 > * + *,
-html.light .divide-zinc-800 > * + * {
-  border-color: #e2e8f0 !important;
-}
-html.light .text-zinc-100,
-html.light .text-zinc-200 {
-  color: #0f172a !important;
-}
-html.light .text-zinc-300,
-html.light .text-zinc-400 {
-  color: #475569 !important;
-}
-html.light .text-zinc-500,
-html.light .text-zinc-600 {
-  color: #64748b !important;
-}
-/* Hover variants */
-html.light button:hover.hover\:bg-zinc-900,
-html.light .hover\:bg-zinc-900:hover,
-html.light .hover\:bg-zinc-800:hover,
-html.light .hover\:bg-zinc-700:hover {
-  background-color: #e2e8f0 !important;
-  color: #0f172a !important;
-}
-html.light .bg-black\/40, html.light .bg-black\/30, html.light .bg-black\/20 {
-  background-color: #f1f5f9 !important;
-}
-html.light .border-white\/5, html.light .border-white\/10 {
-  border-color: #e2e8f0 !important;
-}
-
-/* ─── Input fields in modals & reminders ─── */
-html.light input[class*="bg-zinc-900"],
-html.light textarea[class*="bg-zinc-900"],
-html.light select[class*="bg-zinc-900"] {
-  background-color: #f8fafc !important;
-  color: #0f172a !important;
-  border-color: #cbd5e1 !important;
-}
-html.light input[class*="bg-\[#161922\]"],
-html.light textarea[class*="bg-\[#161922\]"],
-html.light select[class*="bg-\[#161922\]"] {
-  background-color: #f8fafc !important;
-  color: #0f172a !important;
-  border-color: #cbd5e1 !important;
-}
-html.light input::placeholder,
-html.light textarea::placeholder {
-  color: #94a3b8 !important;
-}
-html.light input:focus,
-html.light textarea:focus,
-html.light select:focus {
-  border-color: #0284c7 !important;
-}
-
-/* ─── Button text enforcement ─── */
-/* All lime buttons (converted to blue in light) MUST show white text */
-html.light button.bg-\[\#c8f93a\],
-html.light a.bg-\[\#c8f93a\],
-html.light .btn-primary-action {
-  background-color: #0284c7 !important;
-  color: #ffffff !important;
-  box-shadow: 0 4px 14px 0 rgba(2, 132, 199, 0.3) !important;
-}
-html.light button.bg-\[\#c8f93a\]:hover,
-html.light a.bg-\[\#c8f93a\]:hover,
-html.light .btn-primary-action:hover {
-  background-color: #075985 !important;
-  color: #ffffff !important;
-}
-/* Ensure all blue-bg / dark-bg elements keep white text */
-html.light .btn-primary-action,
-html.light button.bg-\[\#0284c7\],
-html.light .bg-\[\#0284c7\],
-html.light .bg-emerald-600,
-html.light .bg-rose-600,
-html.light .bg-slate-900,
-html.light .bg-neutral-900,
-html.light .bg-black,
-html.light .bg-black\/70,
-html.light .bg-black\/80,
-html.light .bg-black\/90 {
-  color: #ffffff !important;
-}
-/* zinc-800 secondary buttons → light gray with dark text */
-html.light button.bg-zinc-800,
-html.light a.bg-zinc-800 {
-  background-color: #e2e8f0 !important;
-  color: #1e293b !important;
-  border-color: #cbd5e1 !important;
-}
-html.light button.bg-zinc-800:hover,
-html.light a.bg-zinc-800:hover {
-  background-color: #cbd5e1 !important;
-}
-/* Active/selected zinc-800 filter chips → blue */
-html.light button[class*="bg-zinc-800"][class*="text-white"],
-html.light button[class*="bg-zinc-800"][class*="text-\[#c8f93a\]"] {
-  background-color: #0284c7 !important;
-  color: #ffffff !important;
-  border-color: #0284c7 !important;
-}
-
-/* ─── Reminders Page: zinc-950 modals (Patient / Med / Token modals) ─── */
-/* Modal containers in reminders use rounded-3xl bg-zinc-950 */
-html.light .rounded-3xl.bg-zinc-950,
-html.light [class*="rounded-3xl"][class*="bg-zinc-950"],
-html.light [class*="rounded-3xl"][class*="bg-zinc-950\/"] {
-  background-color: #ffffff !important;
-  color: #0f172a !important;
-  border-color: #e2e8f0 !important;
-}
-/* Metric cards in reminders */
-html.light [class*="rounded-3xl"][class*="bg-zinc-950\/80"],
-html.light [class*="rounded-2xl"][class*="bg-zinc-900\/70"],
-html.light [class*="rounded-2xl"][class*="bg-zinc-900\/"] {
-  background-color: #ffffff !important;
-  color: #0f172a !important;
-}
-/* Neon lime text in reminders (time display #c8f93a) → sky blue */
-html.light [class*="text-\[#c8f93a\]"]:not(button):not(a) {
-  color: #0284c7 !important;
-}
-/* Neon lime border in reminders → sky blue */
-html.light [class*="border-\[#c8f93a\]"] {
-  border-color: #bae6fd !important;
-}
-html.light [class*="bg-\[#c8f93a\]\/"] {
-  background-color: rgba(2, 132, 199, 0.1) !important;
-}
-/* px badge inside neon bg */
-html.light [class*="bg-zinc-800"][class*="text-\[#c8f93a\]"] {
-  background-color: #eff6ff !important;
-  color: #0284c7 !important;
-  border-color: #bfdbfe !important;
-}
-/* Icon containers in metric cards */
-html.light [class*="bg-zinc-900"][class*="text-zinc-300"],
-html.light [class*="p-2"][class*="rounded-2xl"][class*="bg-zinc-900"] {
-  background-color: #f1f5f9 !important;
-  color: #475569 !important;
-  border-color: #e2e8f0 !important;
-}
-/* Table rows in schedules */
-html.light [class*="hover:bg-zinc-900\/50"]:hover {
-  background-color: #f8fafc !important;
-}
-/* Table header row */
-html.light [class*="bg-zinc-900\/80"][class*="text-zinc-400"] {
-  background-color: #f1f5f9 !important;
-  color: #64748b !important;
-}
-/* Empty state box */
-html.light [class*="bg-zinc-900\/40"][class*="border-dashed"] {
-  background-color: #f8fafc !important;
-  border-color: #cbd5e1 !important;
-}
-/* Instructions / info boxes */
-html.light [class*="bg-zinc-900\/80"][class*="text-zinc-400"],
-html.light [class*="bg-zinc-900\/80"][class*="text-zinc-300"],
-html.light .rounded-2xl[class*="bg-zinc-900\/80"] {
-  background-color: #f1f5f9 !important;
-  color: #475569 !important;
-  border-color: #e2e8f0 !important;
-}
-/* Activity log list */
-html.light [class*="divide-y"][class*="divide-zinc-800"],
-html.light [class*="bg-zinc-900\/50"][class*="max-h"] {
-  background-color: #ffffff !important;
-  border-color: #e2e8f0 !important;
-}
-html.light [class*="hover:bg-zinc-900"][class*="p-3"] {
-  background-color: #ffffff !important;
-}
-html.light [class*="hover:bg-zinc-900"][class*="p-3"]:hover {
-  background-color: #f8fafc !important;
-}
-/* Lime border overlay on QR drop zone */
-html.light [class*="border-\[#c8f93a\]\/"],
-html.light [class*="border-dashed"][class*="border-zinc-800"] {
-  border-color: #cbd5e1 !important;
-}
-
-/* ─── Light-mode: neon-lime accent → sky blue (non-interactive) ─── */
-html.light [class*="text-\[#c8f93a\]"]:not(button):not(a):not(span[class*="bg-"]) {
-  color: #0284c7 !important;
-}
-
-/* ─── Light-mode: standalone text-white → dark text (non-button/non-anchor) ─── */
-/* Prevents white text on white backgrounds */
-html.light h1.text-white,
-html.light h2.text-white,
-html.light h3.text-white,
-html.light h4.text-white,
-html.light p.text-white,
-html.light span.text-white:not([class*="bg-"]):not([class*="btn"]):not(button *):not(a *),
-html.light div.text-white:not([class*="bg-"]):not(button *):not(a *) {
-  color: #0f172a !important;
-}
-
-/* ─── Light-mode: gradient hero banners (from-zinc-950 / via-zinc-900) ─── */
-html.light [class*="from-zinc-950"],
-html.light [class*="via-zinc-900"][class*="to-zinc-950"],
-html.light [class*="from-zinc-900"],
-html.light [class*="via-zinc-950"] {
-  background-image: none !important;
-  background-color: #ffffff !important;
-}
-
-/* ─── Light-mode: all bare inputs get light styling ─── */
-html.light input:not([type="checkbox"]):not([type="radio"]),
-html.light textarea,
-html.light select {
-  background-color: #f8fafc !important;
-  color: #0f172a !important;
-  border-color: #cbd5e1 !important;
-}
-html.light input:not([type="checkbox"]):not([type="radio"]):focus,
-html.light textarea:focus,
-html.light select:focus {
-  border-color: #0284c7 !important;
-  box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.15) !important;
-}
-
-html.light .status-green,
-html.light [data-status="green"] {
-  background-color: #dcfce7 !important;
-  color: #15803d !important;
-  border-color: #86efac !important;
-}
-html.light .status-yellow,
-html.light [data-status="yellow"] {
-  background-color: #fef3c7 !important;
-  color: #b45309 !important;
-  border-color: #fcd34d !important;
-}
-html.light .status-red,
-html.light [data-status="red"] {
-  background-color: #fee2e2 !important;
-  color: #b91c1c !important;
-  border-color: #fca5a5 !important;
-}
-
-/* Focus Visible with clear high contrast ring */
+/* ─── Focus Visibility System ────────────────────────────────────────────── */
 :focus-visible {
-  outline: 2px solid #0284c7;
+  outline: 2px solid var(--border-focus);
   outline-offset: 2px;
-  border-radius: 6px;
 }
 
-/* ─── Custom Scrollbar ───────────────────────────────────────────────────── */
+/* ─── Respect prefers-reduced-motion ─────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ─── Clinical Layout Helper Classes ─────────────────────────────────────── */
+.admin-layout {
+  display: flex;
+  min-height: 100vh;
+  background-color: var(--canvas-bg);
+}
+
+.main-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  transition: margin-left 0.2s ease-out;
+}
+
+@media (min-width: 1024px) {
+  .main-content {
+    margin-left: var(--sidebar-width);
+  }
+  .main-content.sidebar-collapsed {
+    margin-left: var(--sidebar-collapsed-width);
+  }
+}
+
+/* Clean Hairline Cards */
+.clinical-card {
+  background-color: var(--surface-card);
+  border: 1px solid var(--border-hairline);
+  border-radius: 8px;
+  box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.03);
+  transition: border-color 0.15s ease-out;
+}
+
+.clinical-card:hover {
+  border-color: rgba(15, 118, 110, 0.3);
+}
+
+/* Clean Data Table */
+.clinical-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.8125rem;
+}
+
+.clinical-table th {
+  background-color: var(--surface-subtle);
+  color: var(--text-secondary);
+  font-weight: 600;
+  text-align: left;
+  padding: 0.625rem 0.875rem;
+  border-bottom: 1px solid var(--border-hairline);
+  letter-spacing: 0.02em;
+}
+
+.clinical-table td {
+  padding: 0.75rem 0.875rem;
+  border-bottom: 1px solid var(--border-hairline);
+  color: var(--text-primary);
+}
+
+.clinical-table tbody tr:hover {
+  background-color: var(--surface-subtle);
+}
+
+/* Scrollbar Minimalist */
 ::-webkit-scrollbar {
   width: 6px;
   height: 6px;
 }
 ::-webkit-scrollbar-track {
-  background: #0c0e12;
+  background: var(--canvas-bg);
 }
 ::-webkit-scrollbar-thumb {
-  background: #232735;
-  border-radius: 9999px;
+  background: var(--border-hairline);
+  border-radius: 4px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #363c4f;
-}
-
-/* ─── Animations ──────────────────────────────────────────────────────────── */
-@keyframes fade-in {
-  from { opacity: 0; transform: translateY(10px); }
-  to   { opacity: 1; transform: translateY(0); }
-}
-@keyframes pulse-dot {
-  0%, 100% { opacity: 1; transform: scale(1); }
-  50%       { opacity: 0.4; transform: scale(0.9); }
-}
-@keyframes neon-pulse {
-  0%, 100% {
-    box-shadow: 0 0 14px rgba(16, 185, 129, 0.3);
-  }
-  50% {
-    box-shadow: 0 0 6px rgba(16, 185, 129, 0.12);
-  }
-}
-
-.animate-fade-in    { animation: fade-in 0.3s cubic-bezier(0.22, 1, 0.36, 1) both; }
-.animate-pulse-dot  { animation: pulse-dot 1.8s ease-in-out infinite; }
-.animate-neon-pulse { animation: neon-pulse 2.2s ease-in-out infinite; }
-
-/* ─── Admin Layout ───────────────────────────────────────────────────────── */
-.admin-layout {
-  display: flex;
-  min-height: 100vh;
-  background: var(--color-body-bg);
-}
-
-/* ─── Sidebar ────────────────────────────────────────────────────────────── */
-.sidebar {
-  width: var(--sidebar-width);
-  min-height: 100vh;
-  background: var(--color-sidebar-bg);
-  border-right: 1px solid var(--color-border);
-  position: fixed;
-  top: 0;
-  left: 0;
-  z-index: 40;
-  display: flex;
-  flex-direction: column;
-  transition: width 0.25s ease, transform 0.25s ease;
-  overflow: hidden;
-}
-
-.sidebar.collapsed {
-  width: var(--sidebar-collapsed-width);
-}
-
-@media (max-width: 1024px) {
-  .sidebar {
-    transform: translateX(-100%);
-  }
-  .sidebar.mobile-open {
-    transform: translateX(0);
-    width: var(--sidebar-width);
-  }
-}
-
-/* ─── Main Content Area ──────────────────────────────────────────────────── */
-.main-content {
-  margin-left: var(--sidebar-width);
-  flex: 1;
-  min-width: 0;
-  transition: margin-left 0.25s ease;
-}
-
-.main-content.sidebar-collapsed {
-  margin-left: var(--sidebar-collapsed-width);
-}
-
-@media (max-width: 1024px) {
-  .main-content { margin-left: 0; }
-}
-
-/* ─── Cards & Containers ─────────────────────────────────────────────────── */
-.admin-card {
-  background: var(--color-card-bg);
-  border-radius: 16px;
-  border: 1px solid var(--color-border);
-  box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.4);
-  transition: border-color 0.2s ease, background-color 0.2s ease;
-}
-.admin-card:hover {
-  border-color: rgba(16, 185, 129, 0.2);
-}
-
-/* ─── Neon Accent Button ─────────────────────────────────────────────────── */
-.btn-neon {
-  background-color: var(--color-primary);
-  color: var(--color-primary-text);
-  font-weight: 700;
-  border-radius: 12px;
-  transition: all 0.18s ease;
-  box-shadow: 0 2px 14px var(--color-primary-glow);
-}
-.btn-neon:hover {
-  background-color: var(--color-primary-hover);
-  box-shadow: 0 4px 20px rgba(16, 185, 129, 0.35);
-  transform: translateY(-1px);
-}
-.btn-neon:active {
-  transform: translateY(0);
-}
-
-/* ─── Status Pills ───────────────────────────────────────────────────────── */
-.pill-neon {
-  background: rgba(16, 185, 129, 0.12);
-  color: #34d399;
-  border: 1px solid rgba(16, 185, 129, 0.3);
-}
-.pill-yellow {
-  background: rgba(245, 158, 11, 0.12);
-  color: #fbbf24;
-  border: 1px solid rgba(245, 158, 11, 0.25);
-}
-.pill-red {
-  background: rgba(239, 68, 68, 0.12);
-  color: #fca5a5;
-  border: 1px solid rgba(239, 68, 68, 0.25);
-}
-.pill-blue {
-  background: rgba(56, 189, 248, 0.12);
-  color: #7dd3fc;
-  border: 1px solid rgba(56, 189, 248, 0.25);
-}
-
-/* ─── Scan Frame Reticle ─────────────────────────────────────────────────── */
-.scan-corner::before,
-.scan-corner::after {
-  content: '';
-  position: absolute;
-  width: 22px;
-  height: 22px;
-  border-color: #10b981;
-  border-style: solid;
-}
-
-/* ─── Dark Mode Tables ───────────────────────────────────────────────────── */
-table { border-collapse: collapse; }
-
-.admin-table thead th {
-  background: #11141b;
-  color: #cbd5e1;
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  padding: 14px 16px;
-  border-bottom: 1px solid var(--color-border);
-}
-
-.admin-table tbody tr {
-  border-bottom: 1px solid rgba(255, 255, 255, 0.04);
-  transition: background-color 0.15s ease;
-}
-
-.admin-table tbody tr:hover {
-  background-color: rgba(255, 255, 255, 0.03);
-}
-
-.admin-table tbody td {
-  padding: 13px 16px;
-  font-size: 13px;
-  color: #e2e8f0;
-  vertical-align: middle;
-}
-
-/* ─── Glowing Curve & Chart Utilities ────────────────────────────────────── */
-.chart-glow {
-  filter: drop-shadow(0 0 8px rgba(16, 185, 129, 0.35));
-}
-
-
-/* ─────────────────────────────────────────────────────────────────────────────
-   AKSESIBILITAS — CSS Accessibility Layer (PharmaShield)
-   Applied via <html> class names from AccessibilityContext.jsx
-   ───────────────────────────────────────────────────────────────────────────── */
-
-/* ── 1. Teks Lebih Besar ─────────────────────────────────────────────────── */
-html.a11y-large-text { font-size: 118% !important; }
-html.a11y-large-text * { font-weight: 600 !important; line-height: 1.7 !important; }
-
-/* ── 4. Ramah Disleksia ──────────────────────────────────────────────────── */
-html.a11y-dyslexia, html.a11y-dyslexia * { font-family: 'Comic Sans MS', 'Arial', system-ui, sans-serif !important; letter-spacing: 0.06em !important; word-spacing: 0.18em !important; line-height: 1.8 !important; }
-
-/* ── 5. Jeda Animasi ─────────────────────────────────────────────────────── */
-html.a11y-pause-animation *, html.a11y-pause-animation *::before, html.a11y-pause-animation *::after { animation: none !important; transition: none !important; }
-
-/* ── 6. Kursor Besar ─────────────────────────────────────────────────────── */
-html.a11y-large-cursor, html.a11y-large-cursor * { cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40'%3E%3Cpath d='M8 5l24 15-12 3L16 36z' fill='white' stroke='black' stroke-width='2'/%3E%3C/svg%3E") 0 0, default !important; }
-
-/* ── 7a. Protanopia & Deuteranopia: Buta Warna Merah-Hijau (Dark & Light Optimized) ──
-   Red-Green Blindness Protocol (WCAG 2.1 AAA Compliant):
-   - Brand / Primary Accent: Royal Sky / Cyan (#38BDF8 / #0284C7)
-   - Safe / Normal State: Deep Royal Blue / Cyan (#2563EB / #0284C7) + [✓] icon
-   - Warning / Risk State: Bold Orange / Amber (#EA580C / #D97706) + [⚠] icon
-   - Zero Glare: Dark surfaces (#0F172A / #1E293B) preserved in Dark Mode (no bright pink/white card floods)
-   - High-Luminance Buttons: Text color forced to Solid Black (#000000) for maximum contrast (> 10:1)
-   - Dual Encoding: Explicit [✓], [!], [⚠] glyphs and labels
-   ───────────────────────────────────────────────────────────────────────────── */
-
-/* CSS Variables for Protanopia & Deuteranopia */
-html.a11y-cb-protanopia,
-html[data-colorblind="protanopia"],
-html.a11y-cb-deuteranopia,
-html[data-colorblind="deuteranopia"] {
-  --color-primary: #0284c7 !important;
-  --color-primary-hover: #0369a1 !important;
-  --color-primary-text: #000000 !important;
-  --color-primary-glow: rgba(2, 132, 199, 0.25) !important;
-  --color-success: #0284c7 !important;
-  --color-warning: #ea580c !important;
-  --color-danger:  #ea580c !important;
-}
-
-/* Light Mode overrides */
-html.light.a11y-cb-protanopia,
-html.light[data-colorblind="protanopia"],
-html.light.a11y-cb-deuteranopia,
-html.light[data-colorblind="deuteranopia"] {
-  --color-primary: #0284c7 !important;
-  --color-primary-hover: #0369a1 !important;
-  --color-primary-text: #ffffff !important;
-}
-
-/* ════ DARK MODE: PROTANOPIA & DEUTERANOPIA ══════════════════════════════════ */
-html.dark.a11y-cb-protanopia,
-html.dark[data-colorblind="protanopia"],
-html.dark.a11y-cb-deuteranopia,
-html.dark[data-colorblind="deuteranopia"] {
-  --color-primary: #38bdf8 !important;
-  --color-primary-hover: #0284c7 !important;
-  --color-primary-text: #000000 !important;
-  --color-primary-glow: rgba(56, 189, 248, 0.25) !important;
-  --color-success: #38bdf8 !important;
-  --color-warning: #ea580c !important;
-  --color-danger:  #ea580c !important;
-}
-
-/* ── 1. Button Typography Contrast: Solid Black (#000000) on High-Luminance Buttons ── */
-html.a11y-cb-protanopia .btn-primary-action,
-html.a11y-cb-protanopia .sidebar a[aria-current="page"],
-html.a11y-cb-protanopia button.bg-\[\#10b981\],
-html.a11y-cb-protanopia button.bg-\[\#0284c7\],
-html.a11y-cb-protanopia button.bg-\[\#c8f93a\],
-html.a11y-cb-protanopia button.bg-\[\#2563eb\],
-html.a11y-cb-protanopia .btn-neon,
-html.a11y-cb-protanopia .btn-profile-shortcut,
-html[data-colorblind="protanopia"] .btn-primary-action,
-html[data-colorblind="protanopia"] .sidebar a[aria-current="page"],
-html[data-colorblind="protanopia"] button.bg-\[\#10b981\],
-html[data-colorblind="protanopia"] button.bg-\[\#0284c7\],
-html[data-colorblind="protanopia"] button.bg-\[\#c8f93a\],
-html[data-colorblind="protanopia"] button.bg-\[\#2563eb\],
-html[data-colorblind="protanopia"] .btn-neon,
-html[data-colorblind="protanopia"] .btn-profile-shortcut,
-html.a11y-cb-deuteranopia .btn-primary-action,
-html.a11y-cb-deuteranopia .sidebar a[aria-current="page"],
-html.a11y-cb-deuteranopia button.bg-\[\#10b981\],
-html.a11y-cb-deuteranopia button.bg-\[\#0284c7\],
-html.a11y-cb-deuteranopia button.bg-\[\#c8f93a\],
-html.a11y-cb-deuteranopia button.bg-\[\#2563eb\],
-html.a11y-cb-deuteranopia .btn-neon,
-html.a11y-cb-deuteranopia .btn-profile-shortcut,
-html[data-colorblind="deuteranopia"] .btn-primary-action,
-html[data-colorblind="deuteranopia"] .sidebar a[aria-current="page"],
-html[data-colorblind="deuteranopia"] button.bg-\[\#10b981\],
-html[data-colorblind="deuteranopia"] button.bg-\[\#0284c7\],
-html[data-colorblind="deuteranopia"] button.bg-\[\#c8f93a\],
-html[data-colorblind="deuteranopia"] button.bg-\[\#2563eb\],
-html[data-colorblind="deuteranopia"] .btn-neon,
-html[data-colorblind="deuteranopia"] .btn-profile-shortcut {
-  background-color: #38bdf8 !important;
-  color: #000000 !important;
-  border-color: #0284c7 !important;
-  box-shadow: 0 4px 14px 0 rgba(56, 189, 248, 0.35) !important;
-}
-
-html.a11y-cb-protanopia .btn-primary-action *,
-html.a11y-cb-protanopia .sidebar a[aria-current="page"] *,
-html.a11y-cb-protanopia button.bg-\[\#10b981\] *,
-html.a11y-cb-protanopia button.bg-\[\#0284c7\] *,
-html.a11y-cb-protanopia button.bg-\[\#c8f93a\] *,
-html.a11y-cb-protanopia button.bg-\[\#2563eb\] *,
-html.a11y-cb-protanopia .btn-profile-shortcut *,
-html[data-colorblind="protanopia"] .btn-primary-action *,
-html[data-colorblind="protanopia"] .sidebar a[aria-current="page"] *,
-html[data-colorblind="protanopia"] button.bg-\[\#10b981\] *,
-html[data-colorblind="protanopia"] button.bg-\[\#0284c7\] *,
-html[data-colorblind="protanopia"] button.bg-\[\#c8f93a\] *,
-html[data-colorblind="protanopia"] button.bg-\[\#2563eb\] *,
-html[data-colorblind="protanopia"] .btn-profile-shortcut *,
-html.a11y-cb-deuteranopia .btn-primary-action *,
-html.a11y-cb-deuteranopia .sidebar a[aria-current="page"] *,
-html.a11y-cb-deuteranopia button.bg-\[\#10b981\] *,
-html.a11y-cb-deuteranopia button.bg-\[\#0284c7\] *,
-html.a11y-cb-deuteranopia button.bg-\[\#c8f93a\] *,
-html.a11y-cb-deuteranopia button.bg-\[\#2563eb\] *,
-html.a11y-cb-deuteranopia .btn-profile-shortcut *,
-html[data-colorblind="deuteranopia"] .btn-primary-action *,
-html[data-colorblind="deuteranopia"] .sidebar a[aria-current="page"] *,
-html[data-colorblind="deuteranopia"] button.bg-\[\#10b981\] *,
-html[data-colorblind="deuteranopia"] button.bg-\[\#0284c7\] *,
-html[data-colorblind="deuteranopia"] button.bg-\[\#c8f93a\] *,
-html[data-colorblind="deuteranopia"] button.bg-\[\#2563eb\] *,
-html[data-colorblind="deuteranopia"] .btn-profile-shortcut * {
-  color: #000000 !important;
-}
-
-html.a11y-cb-protanopia .btn-primary-action:hover,
-html.a11y-cb-protanopia .sidebar a[aria-current="page"]:hover,
-html.a11y-cb-protanopia button.bg-\[\#10b981\]:hover,
-html.a11y-cb-protanopia button.bg-\[\#0284c7\]:hover,
-html.a11y-cb-protanopia .btn-profile-shortcut:hover,
-html[data-colorblind="protanopia"] .btn-primary-action:hover,
-html[data-colorblind="protanopia"] .sidebar a[aria-current="page"]:hover,
-html[data-colorblind="protanopia"] button.bg-\[\#10b981\]:hover,
-html[data-colorblind="protanopia"] button.bg-\[\#0284c7\]:hover,
-html[data-colorblind="protanopia"] .btn-profile-shortcut:hover,
-html.a11y-cb-deuteranopia .btn-primary-action:hover,
-html.a11y-cb-deuteranopia .sidebar a[aria-current="page"]:hover,
-html[data-colorblind="deuteranopia"] .btn-primary-action:hover,
-html[data-colorblind="deuteranopia"] .sidebar a[aria-current="page"]:hover {
-  background-color: #0ea5e9 !important;
-  color: #000000 !important;
-}
-
-/* ── 2. Fix High-Luminance Card Glare & Contrast (Dark Mode Risk Card) ────────
-   Keep card background dark (#0F172A / #1E293B), solid 2px Amber/Orange border (#EA580C)
-   No pure red outlines, no pure red text, no bright pink card fills! */
-html.dark.a11y-cb-protanopia .metric-card-risk,
-html.dark.a11y-cb-protanopia [data-status="red"].rounded-2xl,
-html.dark.a11y-cb-protanopia div[data-status="red"],
-html.dark.a11y-cb-protanopia .status-red.rounded-2xl,
-html.dark[data-colorblind="protanopia"] .metric-card-risk,
-html.dark[data-colorblind="protanopia"] [data-status="red"].rounded-2xl,
-html.dark[data-colorblind="protanopia"] div[data-status="red"],
-html.dark[data-colorblind="protanopia"] .status-red.rounded-2xl,
-html.dark.a11y-cb-deuteranopia .metric-card-risk,
-html.dark.a11y-cb-deuteranopia [data-status="red"].rounded-2xl,
-html.dark.a11y-cb-deuteranopia div[data-status="red"],
-html.dark.a11y-cb-deuteranopia .status-red.rounded-2xl,
-html.dark[data-colorblind="deuteranopia"] .metric-card-risk,
-html.dark[data-colorblind="deuteranopia"] [data-status="red"].rounded-2xl,
-html.dark[data-colorblind="deuteranopia"] div[data-status="red"],
-html.dark[data-colorblind="deuteranopia"] .status-red.rounded-2xl {
-  background-color: #0f172a !important;
-  border: 2px solid #ea580c !important;
-  color: #f8fafc !important;
-  box-shadow: 0 4px 16px rgba(234, 88, 12, 0.15) !important;
-}
-
-/* Hover state for risk card */
-html.dark.a11y-cb-protanopia .metric-card-risk:hover,
-html.dark.a11y-cb-protanopia div[data-status="red"]:hover,
-html.dark[data-colorblind="protanopia"] .metric-card-risk:hover,
-html.dark[data-colorblind="protanopia"] div[data-status="red"]:hover,
-html.dark.a11y-cb-deuteranopia .metric-card-risk:hover,
-html.dark.a11y-cb-deuteranopia div[data-status="red"]:hover,
-html.dark[data-colorblind="deuteranopia"] .metric-card-risk:hover,
-html.dark[data-colorblind="deuteranopia"] div[data-status="red"]:hover {
-  border-color: #f97316 !important;
-}
-
-/* Metric numbers inside risk card: Bold Amber/Orange (#FB923C / #EA580C) */
-html.dark.a11y-cb-protanopia .metric-card-risk .text-3xl,
-html.dark.a11y-cb-protanopia [data-status="red"] .text-3xl,
-html.dark.a11y-cb-protanopia [class*="text-\[\#ef4444\]"],
-html.dark.a11y-cb-protanopia [class*="text-red-"],
-html.dark.a11y-cb-protanopia [class*="text-rose-"],
-html.dark[data-colorblind="protanopia"] .metric-card-risk .text-3xl,
-html.dark[data-colorblind="protanopia"] [data-status="red"] .text-3xl,
-html.dark[data-colorblind="protanopia"] [class*="text-\[\#ef4444\]"],
-html.dark[data-colorblind="protanopia"] [class*="text-red-"],
-html.dark[data-colorblind="protanopia"] [class*="text-rose-"],
-html.dark.a11y-cb-deuteranopia .metric-card-risk .text-3xl,
-html.dark.a11y-cb-deuteranopia [data-status="red"] .text-3xl,
-html.dark.a11y-cb-deuteranopia [class*="text-\[\#ef4444\]"],
-html.dark.a11y-cb-deuteranopia [class*="text-red-"],
-html.dark.a11y-cb-deuteranopia [class*="text-rose-"],
-html.dark[data-colorblind="deuteranopia"] .metric-card-risk .text-3xl,
-html.dark[data-colorblind="deuteranopia"] [data-status="red"] .text-3xl,
-html.dark[data-colorblind="deuteranopia"] [class*="text-\[\#ef4444\]"],
-html.dark[data-colorblind="deuteranopia"] [class*="text-red-"],
-html.dark[data-colorblind="deuteranopia"] [class*="text-rose-"] {
-  color: #fb923c !important;
-}
-
-/* Amber-tinted badge pill inside risk card: [⚠] Risiko Terdeteksi */
-html.dark.a11y-cb-protanopia [data-status="red"] span[class*="rounded-md"],
-html.dark.a11y-cb-protanopia [data-status="red"] span[class*="rounded-full"],
-html.dark.a11y-cb-protanopia .metric-card-risk span[class*="rounded-md"],
-html.dark.a11y-cb-protanopia span[class*="bg-red-950"],
-html.dark.a11y-cb-protanopia span[class*="bg-rose-"],
-html.dark[data-colorblind="protanopia"] [data-status="red"] span[class*="rounded-md"],
-html.dark[data-colorblind="protanopia"] [data-status="red"] span[class*="rounded-full"],
-html.dark[data-colorblind="protanopia"] .metric-card-risk span[class*="rounded-md"],
-html.dark[data-colorblind="protanopia"] span[class*="bg-red-950"],
-html.dark[data-colorblind="protanopia"] span[class*="bg-rose-"],
-html.dark.a11y-cb-deuteranopia [data-status="red"] span[class*="rounded-md"],
-html.dark.a11y-cb-deuteranopia [data-status="red"] span[class*="rounded-full"],
-html.dark.a11y-cb-deuteranopia .metric-card-risk span[class*="rounded-md"],
-html.dark.a11y-cb-deuteranopia span[class*="bg-red-950"],
-html.dark.a11y-cb-deuteranopia span[class*="bg-rose-"],
-html.dark[data-colorblind="deuteranopia"] [data-status="red"] span[class*="rounded-md"],
-html.dark[data-colorblind="deuteranopia"] [data-status="red"] span[class*="rounded-full"],
-html.dark[data-colorblind="deuteranopia"] .metric-card-risk span[class*="rounded-md"],
-html.dark[data-colorblind="deuteranopia"] span[class*="bg-red-950"],
-html.dark[data-colorblind="deuteranopia"] span[class*="bg-rose-"] {
-  background-color: rgba(234, 88, 12, 0.25) !important;
-  border: 1px solid #ea580c !important;
-  color: #fed7aa !important;
-}
-
-/* Standalone Status Badges (Tables & Lists): Danger/Risk -> Amber/Orange (#EA580C) + [⚠] */
-html.dark.a11y-cb-protanopia span.status-red,
-html.dark[data-colorblind="protanopia"] span.status-red,
-html.dark.a11y-cb-deuteranopia span.status-red,
-html.dark[data-colorblind="deuteranopia"] span.status-red {
-  background-color: rgba(234, 88, 12, 0.25) !important;
-  border: 1px solid #ea580c !important;
-  color: #fdba74 !important;
-}
-html.dark.a11y-cb-protanopia span.status-red *,
-html.dark[data-colorblind="protanopia"] span.status-red *,
-html.dark.a11y-cb-deuteranopia span.status-red *,
-html.dark[data-colorblind="deuteranopia"] span.status-red * {
-  color: #fdba74 !important;
-}
-html.dark.a11y-cb-protanopia span.status-red [class*="bg-"],
-html.dark[data-colorblind="protanopia"] span.status-red [class*="bg-"],
-html.dark.a11y-cb-deuteranopia span.status-red [class*="bg-"],
-html.dark[data-colorblind="deuteranopia"] span.status-red [class*="bg-"] {
-  background-color: #ea580c !important;
-}
-
-/* ── 3. Safe / Normal State: Deep Royal Blue / Cyan (#2563EB / #0284C7) + [✓] ── */
-html.dark.a11y-cb-protanopia .status-green,
-html.dark.a11y-cb-protanopia [data-status="green"],
-html.dark[data-colorblind="protanopia"] .status-green,
-html.dark[data-colorblind="protanopia"] [data-status="green"],
-html.dark.a11y-cb-deuteranopia .status-green,
-html.dark.a11y-cb-deuteranopia [data-status="green"],
-html.dark[data-colorblind="deuteranopia"] .status-green,
-html.dark[data-colorblind="deuteranopia"] [data-status="green"] {
-  background-color: rgba(2, 132, 199, 0.2) !important;
-  border-color: #0284c7 !important;
-  color: #38bdf8 !important;
-}
-html.dark.a11y-cb-protanopia .status-green *,
-html.dark[data-colorblind="protanopia"] .status-green *,
-html.dark.a11y-cb-deuteranopia .status-green *,
-html.dark[data-colorblind="deuteranopia"] .status-green * {
-  color: #38bdf8 !important;
-}
-html.dark.a11y-cb-protanopia span.status-green [class*="bg-"],
-html.dark[data-colorblind="protanopia"] span.status-green [class*="bg-"],
-html.dark.a11y-cb-deuteranopia span.status-green [class*="bg-"],
-html.dark[data-colorblind="deuteranopia"] span.status-green [class*="bg-"] {
-  background-color: #0284c7 !important;
-}
-
-/* Safe metric number & text: Deep Royal Blue / Cyan (#38BDF8 / #0284C7) */
-html.dark.a11y-cb-protanopia [class*="text-emerald-"],
-html.dark.a11y-cb-protanopia [class*="text-\[\#10b981\]"],
-html.dark.a11y-cb-protanopia [class*="text-\[\#15803d\]"],
-html.dark[data-colorblind="protanopia"] [class*="text-emerald-"],
-html.dark[data-colorblind="protanopia"] [class*="text-\[\#10b981\]"],
-html.dark[data-colorblind="protanopia"] [class*="text-\[\#15803d\]"],
-html.dark.a11y-cb-deuteranopia [class*="text-emerald-"],
-html.dark.a11y-cb-deuteranopia [class*="text-\[\#10b981\]"],
-html.dark.a11y-cb-deuteranopia [class*="text-\[\#15803d\]"],
-html.dark[data-colorblind="deuteranopia"] [class*="text-emerald-"],
-html.dark[data-colorblind="deuteranopia"] [class*="text-\[\#10b981\]"],
-html.dark[data-colorblind="deuteranopia"] [class*="text-\[\#15803d\]"] {
-  color: #38bdf8 !important;
-}
-
-/* Safe badge pill inside safe metric card */
-html.dark.a11y-cb-protanopia span[class*="bg-emerald-"],
-html.dark.a11y-cb-protanopia span[class*="bg-\[\#dcfce7\]"],
-html.dark[data-colorblind="protanopia"] span[class*="bg-emerald-"],
-html.dark[data-colorblind="protanopia"] span[class*="bg-\[\#dcfce7\]"],
-html.dark.a11y-cb-deuteranopia span[class*="bg-emerald-"],
-html.dark.a11y-cb-deuteranopia span[class*="bg-\[\#dcfce7\]"],
-html.dark[data-colorblind="deuteranopia"] span[class*="bg-emerald-"],
-html.dark[data-colorblind="deuteranopia"] span[class*="bg-\[\#dcfce7\]"] {
-  background-color: rgba(2, 132, 199, 0.25) !important;
-  border-color: #0284c7 !important;
-  color: #7dd3fc !important;
-}
-
-/* Ring chart stroke in Protanopia/Deuteranopia */
-html.a11y-cb-protanopia circle.text-\[\#10b981\],
-html.a11y-cb-protanopia circle.text-\[\#0284c7\],
-html[data-colorblind="protanopia"] circle.text-\[\#10b981\],
-html[data-colorblind="protanopia"] circle.text-\[\#0284c7\],
-html.a11y-cb-deuteranopia circle.text-\[\#10b981\],
-html[data-colorblind="deuteranopia"] circle.text-\[\#10b981\] {
-  stroke: #38bdf8 !important;
-}
-
-/* ── 4. Warning / Moderate State: Amber / Orange (#D97706 / #EA580C) + [!] ── */
-html.dark.a11y-cb-protanopia .status-yellow,
-html.dark.a11y-cb-protanopia [data-status="yellow"],
-html.dark[data-colorblind="protanopia"] .status-yellow,
-html.dark[data-colorblind="protanopia"] [data-status="yellow"],
-html.dark.a11y-cb-deuteranopia .status-yellow,
-html.dark.a11y-cb-deuteranopia [data-status="yellow"],
-html.dark[data-colorblind="deuteranopia"] .status-yellow,
-html.dark[data-colorblind="deuteranopia"] [data-status="yellow"] {
-  background-color: rgba(217, 119, 6, 0.2) !important;
-  border: 1px solid #d97706 !important;
-  color: #fde047 !important;
-}
-
-/* ── 5. Light Mode Status Indicators ───────────────────────────────────────── */
-html.light.a11y-cb-protanopia .status-green,
-html.light.a11y-cb-protanopia [data-status="green"],
-html.light[data-colorblind="protanopia"] .status-green,
-html.light[data-colorblind="protanopia"] [data-status="green"],
-html.light.a11y-cb-deuteranopia .status-green,
-html.light.a11y-cb-deuteranopia [data-status="green"],
-html.light[data-colorblind="deuteranopia"] .status-green,
-html.light[data-colorblind="deuteranopia"] [data-status="green"] {
-  background-color: #e0f2fe !important;
-  color: #0369a1 !important;
-  border-color: #38bdf8 !important;
-}
-
-html.light.a11y-cb-protanopia .status-yellow,
-html.light.a11y-cb-protanopia [data-status="yellow"],
-html.light[data-colorblind="protanopia"] .status-yellow,
-html.light[data-colorblind="protanopia"] [data-status="yellow"],
-html.light.a11y-cb-deuteranopia .status-yellow,
-html.light.a11y-cb-deuteranopia [data-status="yellow"],
-html.light[data-colorblind="deuteranopia"] .status-yellow,
-html.light[data-colorblind="deuteranopia"] [data-status="yellow"] {
-  background-color: #ffedd5 !important;
-  color: #c2410c !important;
-  border-color: #fb923c !important;
-}
-
-html.light.a11y-cb-protanopia .status-red,
-html.light.a11y-cb-protanopia [data-status="red"],
-html.light[data-colorblind="protanopia"] .status-red,
-html.light[data-colorblind="protanopia"] [data-status="red"],
-html.light.a11y-cb-deuteranopia .status-red,
-html.light.a11y-cb-deuteranopia [data-status="red"],
-html.light[data-colorblind="deuteranopia"] .status-red,
-html.light[data-colorblind="deuteranopia"] [data-status="red"] {
-  background-color: #fff7ed !important;
-  color: #9a3412 !important;
-  border-color: #ea580c !important;
-}
-html.light.a11y-cb-protanopia [class*="text-red-"],
-html.light.a11y-cb-protanopia [class*="text-\[\#ef4444\]"],
-html.light[data-colorblind="protanopia"] [class*="text-red-"],
-html.light[data-colorblind="protanopia"] [class*="text-\[\#ef4444\]"],
-html.light.a11y-cb-deuteranopia [class*="text-red-"],
-html.light.a11y-cb-deuteranopia [class*="text-\[\#ef4444\]"],
-html.light[data-colorblind="deuteranopia"] [class*="text-red-"],
-html.light[data-colorblind="deuteranopia"] [class*="text-\[\#ef4444\]"] {
-  color: #c2410c !important;
-}
-
-/* ── 7b. Tritanopia: Buta Warna Biru-Kuning (Dark & Light Optimized) ──────────
-   Brand & Active Nav Tabs: Deep Sharp Teal / Dark Cyan (#0F766E / #115E59)
-   Aman / Normal State: Deep Teal / Emerald (#0F766E + [✓] symbol)
-   Peringatan / Moderate State: Vivid Violet / Magenta (#7E22CE / #9333EA + [!] symbol)
-   Bahaya / High Risk State: Deep Crimson Red (#B91C1C / #DC2626 + [⚠] symbol)
-   Dual Encoding: explicit symbols [✓], [!], [⚠] alongside high-contrast badges
-   ───────────────────────────────────────────────────────────────────────────── */
-html.a11y-cb-tritanopia,
-html[data-colorblind="tritanopia"] {
-  --color-primary: #0f766e !important;
-  --color-primary-hover: #115e59 !important;
-  --color-primary-text: #ffffff !important;
-  --color-primary-glow: rgba(15, 118, 110, 0.25) !important;
-  --color-success: #0f766e !important;
-  --color-warning: #7e22ce !important;
-  --color-danger:  #b91c1c !important;
-}
-
-html.light.a11y-cb-tritanopia,
-html.light[data-colorblind="tritanopia"] {
-  --color-primary: #0f766e !important;
-  --color-primary-hover: #115e59 !important;
-  --color-primary-text: #ffffff !important;
-}
-
-/* Eliminate cyan glare: deep sharp teal on active navigation tabs & action buttons */
-html.a11y-cb-tritanopia .sidebar a[aria-current="page"],
-html[data-colorblind="tritanopia"] .sidebar a[aria-current="page"],
-html.a11y-cb-tritanopia .btn-primary-action,
-html[data-colorblind="tritanopia"] .btn-primary-action {
-  background-color: #0f766e !important;
-  color: #ffffff !important;
-  border-color: #115e59 !important;
-  box-shadow: 0 4px 14px 0 rgba(15, 118, 110, 0.35) !important;
-}
-
-html.a11y-cb-tritanopia .sidebar a[aria-current="page"] *,
-html[data-colorblind="tritanopia"] .sidebar a[aria-current="page"] * {
-  color: #ffffff !important;
-}
-
-/* Status Safe / Normal: Deep Teal / Emerald (#0F766E) with [✓] */
-html.a11y-cb-tritanopia .status-green,
-html[data-colorblind="tritanopia"] .status-green,
-html.a11y-cb-tritanopia [data-status="green"],
-html[data-colorblind="tritanopia"] [data-status="green"] {
-  background-color: #ccfbf1 !important;
-  color: #0f766e !important;
-  border-color: #0f766e !important;
-}
-html.dark.a11y-cb-tritanopia .status-green,
-html.dark[data-colorblind="tritanopia"] .status-green {
-  background-color: rgba(15, 118, 110, 0.25) !important;
-  color: #2dd4bf !important;
-  border-color: #0f766e !important;
-}
-
-/* Status Warning / Moderate: Vivid Violet / Magenta (#7E22CE) with [!] */
-html.a11y-cb-tritanopia .status-yellow,
-html[data-colorblind="tritanopia"] .status-yellow,
-html.a11y-cb-tritanopia [data-status="yellow"],
-html[data-colorblind="tritanopia"] [data-status="yellow"] {
-  background-color: #f3e8ff !important;
-  color: #7e22ce !important;
-  border-color: #9333ea !important;
-}
-html.dark.a11y-cb-tritanopia .status-yellow,
-html.dark[data-colorblind="tritanopia"] .status-yellow {
-  background-color: rgba(126, 34, 206, 0.25) !important;
-  color: #d8b4fe !important;
-  border-color: #7e22ce !important;
-}
-
-/* Status High Risk / Danger: Deep Crimson Red (#B91C1C) with [⚠] */
-html.a11y-cb-tritanopia .status-red,
-html[data-colorblind="tritanopia"] .status-red,
-html.a11y-cb-tritanopia [data-status="red"],
-html[data-colorblind="tritanopia"] [data-status="red"] {
-  background-color: #fee2e2 !important;
-  color: #b91c1c !important;
-  border-color: #dc2626 !important;
-}
-html.dark.a11y-cb-tritanopia .status-red,
-html.dark[data-colorblind="tritanopia"] .status-red {
-  background-color: rgba(185, 28, 28, 0.3) !important;
-  color: #fca5a5 !important;
-  border-color: #b91c1c !important;
-}
-
-/* General button & text overrides for Tritanopia */
-html.a11y-cb-tritanopia button.bg-\[\#c8f93a\],
-html.a11y-cb-tritanopia button.bg-\[\#10b981\],
-html.a11y-cb-tritanopia button.bg-\[\#0284c7\],
-html.a11y-cb-tritanopia .bg-\[\#c8f93a\],
-html.a11y-cb-tritanopia .bg-\[\#10b981\],
-html[data-colorblind="tritanopia"] button.bg-\[\#c8f93a\],
-html[data-colorblind="tritanopia"] button.bg-\[\#10b981\],
-html[data-colorblind="tritanopia"] button.bg-\[\#0284c7\],
-html[data-colorblind="tritanopia"] .bg-\[\#c8f93a\],
-html[data-colorblind="tritanopia"] .bg-\[\#10b981\] {
-  background-color: #0f766e !important;
-  color: #ffffff !important;
-}
-
-html.a11y-cb-tritanopia [class*='text-\[\#c8f93a\]'],
-html.a11y-cb-tritanopia [class*='text-\[\#10b981\]'],
-html[data-colorblind="tritanopia"] [class*='text-\[\#c8f93a\]'],
-html[data-colorblind="tritanopia"] [class*='text-\[\#10b981\]'] {
-  color: #0f766e !important;
-}
-
-/* ── 7c. Low Vision / Mata Minus: Kontras Ekstrem WCAG AAA ─────────────────
-   Function-Based High-Contrast Outlines:
-   - Default Cards & Nav: Pure White (#FFFFFF) on true black (#000000)
-   - Safe Status Cards: Solid Green (#22C55E)
-   - Risk & Warning Cards: Solid Crimson Red (#EF4444)
-   Typography: All text boosted to font-semibold (600) minimum
-   Focus Ring: 4px solid yellow on all interactive elements
-   ───────────────────────────────────────────────────────────────────────────── */
-
-/* -- Common: Typography Weight Boost -- */
-html.a11y-cb-low-vision p,
-html.a11y-cb-low-vision span,
-html.a11y-cb-low-vision label,
-html.a11y-cb-low-vision h1,
-html.a11y-cb-low-vision h2,
-html.a11y-cb-low-vision h3,
-html.a11y-cb-low-vision h4,
-html.a11y-cb-low-vision td,
-html.a11y-cb-low-vision th,
-html.a11y-cb-low-vision a,
-html.a11y-cb-low-vision button,
-html.a11y-cb-low-vision li,
-html[data-colorblind="low-vision"] p,
-html[data-colorblind="low-vision"] span,
-html[data-colorblind="low-vision"] label,
-html[data-colorblind="low-vision"] h1,
-html[data-colorblind="low-vision"] h2,
-html[data-colorblind="low-vision"] h3,
-html[data-colorblind="low-vision"] h4,
-html[data-colorblind="low-vision"] td,
-html[data-colorblind="low-vision"] th,
-html[data-colorblind="low-vision"] a,
-html[data-colorblind="low-vision"] button,
-html[data-colorblind="low-vision"] li {
-  font-weight: 600 !important;
-}
-
-/* -- Common: Focus Ring 4px solid yellow -- */
-html.a11y-cb-low-vision button:focus,
-html.a11y-cb-low-vision a:focus,
-html.a11y-cb-low-vision input:focus,
-html.a11y-cb-low-vision select:focus,
-html.a11y-cb-low-vision textarea:focus,
-html.a11y-cb-low-vision [tabindex]:focus,
-html[data-colorblind="low-vision"] button:focus,
-html[data-colorblind="low-vision"] a:focus,
-html[data-colorblind="low-vision"] input:focus,
-html[data-colorblind="low-vision"] select:focus,
-html[data-colorblind="low-vision"] textarea:focus,
-html[data-colorblind="low-vision"] [tabindex]:focus {
-  outline: 4px solid #facc15 !important;
-  outline-offset: 3px !important;
-  box-shadow: 0 0 0 6px rgba(250, 204, 21, 0.45) !important;
-}
-
-/* ═══ LIGHT MODE — LOW VISION ═══════════════════════════════════════════════ */
-html.light.a11y-cb-low-vision,
-html.light[data-colorblind="low-vision"] {
-  --color-body-bg: #ffffff !important;
-  --color-card-bg: #ffffff !important;
-  --color-sidebar-bg: #ffffff !important;
-  --color-header-bg: #ffffff !important;
-  --color-text-primary: #000000 !important;
-  --color-text-secondary: #000000 !important;
-  --color-text-muted: #1e293b !important;
-  --color-border: #000000 !important;
-}
-
-html.light.a11y-cb-low-vision body,
-html.light[data-colorblind="low-vision"] body {
-  color: #000000 !important;
-}
-
-/* Light: 2px solid dark borders on all cards */
-html.light.a11y-cb-low-vision .admin-card,
-html.light.a11y-cb-low-vision table,
-html.light.a11y-cb-low-vision th,
-html.light.a11y-cb-low-vision td,
-html.light.a11y-cb-low-vision [class*='rounded-3xl']:not(button):not(a),
-html.light.a11y-cb-low-vision [class*='rounded-2xl']:not(button):not(a),
-html.light.a11y-cb-low-vision [class*='rounded-xl']:not(button):not(a),
-html.light[data-colorblind="low-vision"] .admin-card,
-html.light[data-colorblind="low-vision"] table,
-html.light[data-colorblind="low-vision"] th,
-html.light[data-colorblind="low-vision"] td,
-html.light[data-colorblind="low-vision"] [class*='rounded-3xl']:not(button):not(a),
-html.light[data-colorblind="low-vision"] [class*='rounded-2xl']:not(button):not(a),
-html.light[data-colorblind="low-vision"] [class*='rounded-xl']:not(button):not(a) {
-  border: 2px solid #0f172a !important;
-}
-
-/* ═══ DARK MODE — LOW VISION (Function-Based Outlines) ═════════════════════ */
-html.dark.a11y-cb-low-vision,
-html.dark[data-colorblind="low-vision"] {
-  --color-body-bg: #000000 !important;
-  --color-card-bg: #000000 !important;
-  --color-sidebar-bg: #000000 !important;
-  --color-header-bg: #000000 !important;
-  --color-text-primary: #ffffff !important;
-  --color-text-secondary: #ffffff !important;
-  --color-text-muted: #e5e5e5 !important;
-  --color-border: #ffffff !important;
-}
-
-html.dark.a11y-cb-low-vision body,
-html.dark[data-colorblind="low-vision"] body {
-  color: #ffffff !important;
-}
-
-/* Dark Low Vision: Default cards & nav — 3px solid white on true black */
-html.dark.a11y-cb-low-vision .admin-card,
-html.dark.a11y-cb-low-vision .sidebar,
-html.dark.a11y-cb-low-vision .sidebar a,
-html.dark.a11y-cb-low-vision header,
-html.dark.a11y-cb-low-vision table,
-html.dark.a11y-cb-low-vision th,
-html.dark.a11y-cb-low-vision td,
-html.dark.a11y-cb-low-vision [class*='rounded-3xl']:not(button):not(a),
-html.dark.a11y-cb-low-vision [class*='rounded-2xl']:not(button):not(a),
-html.dark.a11y-cb-low-vision [class*='rounded-xl']:not(button):not(a),
-html.dark[data-colorblind="low-vision"] .admin-card,
-html.dark[data-colorblind="low-vision"] .sidebar,
-html.dark[data-colorblind="low-vision"] .sidebar a,
-html.dark[data-colorblind="low-vision"] header,
-html.dark[data-colorblind="low-vision"] table,
-html.dark[data-colorblind="low-vision"] th,
-html.dark[data-colorblind="low-vision"] td,
-html.dark[data-colorblind="low-vision"] [class*='rounded-3xl']:not(button):not(a),
-html.dark[data-colorblind="low-vision"] [class*='rounded-2xl']:not(button):not(a),
-html.dark[data-colorblind="low-vision"] [class*='rounded-xl']:not(button):not(a) {
-  border: 3px solid #ffffff !important;
-  background-color: #000000 !important;
-  color: #ffffff !important;
-}
-
-/* Dark Low Vision: Safe status cards — solid green (#22C55E) outline */
-html.dark.a11y-cb-low-vision .status-green,
-html.dark.a11y-cb-low-vision [data-status="green"],
-html.dark[data-colorblind="low-vision"] .status-green,
-html.dark[data-colorblind="low-vision"] [data-status="green"] {
-  border: 3px solid #22c55e !important;
-  background-color: rgba(34, 197, 94, 0.1) !important;
-  color: #4ade80 !important;
-}
-
-/* Dark Low Vision: Warning status cards — solid amber (#F59E0B) outline */
-html.dark.a11y-cb-low-vision .status-yellow,
-html.dark.a11y-cb-low-vision [data-status="yellow"],
-html.dark[data-colorblind="low-vision"] .status-yellow,
-html.dark[data-colorblind="low-vision"] [data-status="yellow"] {
-  border: 3px solid #f59e0b !important;
-  background-color: rgba(245, 158, 11, 0.1) !important;
-  color: #fbbf24 !important;
-}
-
-/* Dark Low Vision: Danger status cards — solid crimson (#EF4444) outline */
-html.dark.a11y-cb-low-vision .status-red,
-html.dark.a11y-cb-low-vision [data-status="red"],
-html.dark[data-colorblind="low-vision"] .status-red,
-html.dark[data-colorblind="low-vision"] [data-status="red"] {
-  border: 3px solid #ef4444 !important;
-  background-color: rgba(239, 68, 68, 0.1) !important;
-  color: #fca5a5 !important;
-}
-
-/* Dark Low Vision: Accessibility modal overlay — high-contrast border */
-html.dark.a11y-cb-low-vision .a11y-modal-panel,
-html.dark[data-colorblind="low-vision"] .a11y-modal-panel {
-  border: 2px solid #ffffff !important;
-  background-color: #000000 !important;
-  color: #ffffff !important;
-}
-
-/* Dark Low Vision: Buttons — 2px solid white border + true black bg + pure white text */
-html.dark.a11y-cb-low-vision button,
-html.dark.a11y-cb-low-vision a[role="button"],
-html.dark.a11y-cb-low-vision a[class*="rounded"],
-html.dark[data-colorblind="low-vision"] button,
-html.dark[data-colorblind="low-vision"] a[role="button"],
-html.dark[data-colorblind="low-vision"] a[class*="rounded"] {
-  border: 2px solid #ffffff !important;
-  background-color: #000000 !important;
-  color: #ffffff !important;
-}
-
-/* Enforce pure white text and stroke/fill on ALL button children in Low Vision mode */
-html.dark.a11y-cb-low-vision button *,
-html.dark.a11y-cb-low-vision button span,
-html.dark.a11y-cb-low-vision button svg,
-html.dark.a11y-cb-low-vision button p,
-html.dark.a11y-cb-low-vision button div,
-html.dark.a11y-cb-low-vision a[role="button"] *,
-html.dark.a11y-cb-low-vision a[class*="rounded"] *,
-html.dark[data-colorblind="low-vision"] button *,
-html.dark[data-colorblind="low-vision"] button span,
-html.dark[data-colorblind="low-vision"] button svg,
-html.dark[data-colorblind="low-vision"] button p,
-html.dark[data-colorblind="low-vision"] button div,
-html.dark[data-colorblind="low-vision"] a[role="button"] *,
-html.dark[data-colorblind="low-vision"] a[class*="rounded"] * {
-  color: #ffffff !important;
-  fill: currentColor !important;
-  stroke: currentColor !important;
-}
-
-/* Disabled buttons in Low Vision mode: prominent outline and clearly legible white text */
-html.dark.a11y-cb-low-vision button:disabled,
-html.dark.a11y-cb-low-vision button[disabled],
-html.dark[data-colorblind="low-vision"] button:disabled,
-html.dark[data-colorblind="low-vision"] button[disabled] {
-  border: 2px dashed #ffffff !important;
-  background-color: #18181b !important;
-  color: #ffffff !important;
-  opacity: 0.95 !important;
-  cursor: not-allowed !important;
-}
-html.dark.a11y-cb-low-vision button:disabled *,
-html.dark.a11y-cb-low-vision button[disabled] *,
-html.dark.a11y-cb-low-vision button:disabled span,
-html.dark.a11y-cb-low-vision button[disabled] span,
-html.dark.a11y-cb-low-vision button:disabled svg,
-html.dark.a11y-cb-low-vision button[disabled] svg,
-html.dark[data-colorblind="low-vision"] button:disabled *,
-html.dark[data-colorblind="low-vision"] button[disabled] *,
-html.dark[data-colorblind="low-vision"] button:disabled span,
-html.dark[data-colorblind="low-vision"] button[disabled] span,
-html.dark[data-colorblind="low-vision"] button:disabled svg,
-html.dark[data-colorblind="low-vision"] button[disabled] svg {
-  color: #ffffff !important;
-  fill: currentColor !important;
-  stroke: currentColor !important;
-}
-
-/* Dark Low Vision: Active sidebar link — keep green highlight visible */
-html.dark.a11y-cb-low-vision .sidebar a[aria-current="page"],
-html.dark[data-colorblind="low-vision"] .sidebar a[aria-current="page"] {
-  border: 3px solid #22c55e !important;
-  background-color: #10b981 !important;
-  color: #000000 !important;
-}
-html.dark.a11y-cb-low-vision .sidebar a[aria-current="page"] *,
-html.dark[data-colorblind="low-vision"] .sidebar a[aria-current="page"] * {
-  color: #000000 !important;
-}
-
-/* ── 8. Saturation filter (applied via body CSS var set by JS) ─────────────── */
-body { filter: var(--a11y-filter, none); }
-html { --a11y-filter: none; }
-
-/* ── 9. Accessibility Modal Isolation ─────────────────────────────────────── */
-[data-a11y-modal="true"],
-.a11y-modal-panel {
-  filter: none !important;
-}
-html.light .a11y-modal-panel {
-  background-color: #ffffff !important;
-  border-color: #e2e8f0 !important;
-  color: #0f172a !important;
-}
-html.dark .a11y-modal-panel {
-  background-color: #05080e !important;
-  border-color: #1e2d42 !important;
-  color: #ffffff !important;
+  background: var(--text-muted);
 }

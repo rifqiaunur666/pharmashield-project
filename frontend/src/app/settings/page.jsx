@@ -1,11 +1,13 @@
 /**
  * src/app/settings/page.jsx
- * PharmaShield — Dark Neon Green Settings & System Configuration.
+ * MedikaGuard ID — Precision System & Integration Configuration.
  */
 'use client';
 
-import { useState } from 'react';
+import React, { useState } from 'react';
+import { Settings, Server, Cpu, MessageSquare, CheckCircle2, AlertTriangle } from 'lucide-react';
 import { API_BASE } from '@/lib/api';
+import { PageHeader, Input, Button } from '@/components/ui';
 
 export default function SettingsPage() {
   const [apiUrl, setApiUrl] = useState(API_BASE);
@@ -19,7 +21,10 @@ export default function SettingsPage() {
       const res = await fetch(API_BASE.replace(/\/api$/, '') + '/', { cache: 'no-store' });
       if (res.ok) {
         const data = await res.json();
-        setStatusMsg({ type: 'success', text: `Terhubung ke ${data.service} (v${data.version}) di ${API_BASE}` });
+        setStatusMsg({
+          type: 'success',
+          text: `Koneksi berhasil: Terhubung ke ${data.service || 'Backend'} (v${data.version || '1.0'}) di ${API_BASE}`,
+        });
       } else {
         setStatusMsg({ type: 'error', text: `Server merespons dengan HTTP ${res.status}` });
       }
@@ -32,60 +37,87 @@ export default function SettingsPage() {
 
   return (
     <div className="space-y-6 max-w-4xl animate-fade-in">
-      <div>
-        <h1 className="text-3xl font-black tracking-tight text-[var(--color-text-primary)]">
-          ⚙️ Pengaturan Sistem
-        </h1>
-        <p className="mt-1 text-sm text-[var(--color-text-secondary)]">
-          Konfigurasi endpoint FastAPI, status OCR Tesseract, dan integrasi WhatsApp Fonnte.
-        </p>
-      </div>
+      <PageHeader
+        title="Pengaturan Sistem &amp; Konektivitas"
+        description="Konfigurasi parameter komunikasi endpoint FastAPI, status mesin OCR, dan integrasi gateway notifikasi."
+        breadcrumbs={[
+          { label: 'Konsol', href: '/app' },
+          { label: 'Pengaturan Sistem' },
+        ]}
+      />
 
-      <div className="rounded-2xl border border-[var(--color-border)] bg-[var(--color-card-bg)] p-6 shadow-sm space-y-6">
-        <div>
-          <h2 className="text-base font-bold text-[var(--color-text-primary)]">Koneksi Backend FastAPI</h2>
-          <p className="text-xs text-[var(--color-text-secondary)] mt-0.5">
-            Endpoint API utama yang digunakan frontend (dikonfigurasi melalui <code className="font-mono text-[#0284c7] dark:text-[#10b981] bg-slate-100 dark:bg-black/40 px-1 py-0.5 rounded border border-slate-200 dark:border-white/5">NEXT_PUBLIC_API_URL</code>).
-          </p>
-          <div className="mt-3 flex flex-col sm:flex-row gap-3">
-            <input
-              type="text"
-              readOnly
-              value={apiUrl}
-              className="flex-1 px-4 py-2.5 text-xs rounded-xl border border-[var(--color-border)] bg-slate-50 dark:bg-[#11141b] text-slate-800 dark:text-neutral-300 font-mono"
-            />
-            <button
-              onClick={testConnection}
-              disabled={isTesting}
-              className="px-5 py-2.5 text-xs font-black rounded-xl bg-[#0284c7] hover:bg-[#0369a1] text-white dark:bg-[#10b981] dark:text-[#0f172a] dark:hover:bg-[#059669] transition-all shadow-sm"
-            >
-              {isTesting ? 'Menguji…' : 'Uji Koneksi Backend'}
-            </button>
+      <div className="rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] p-5 sm:p-6 space-y-6">
+        {/* Backend Connection */}
+        <div className="space-y-3">
+          <div className="flex items-center gap-2">
+            <Server size={16} strokeWidth={1.75} className="text-[var(--brand-clinical)]" />
+            <h2 className="text-sm font-bold text-[var(--text-primary)]">
+              Koneksi Endpoint FastAPI
+            </h2>
           </div>
+          <p className="text-xs text-[var(--text-secondary)]">
+            URL antarmuka pemrograman aplikasi (API) yang digunakan klien frontend untuk inferensi data.
+          </p>
+
+          <div className="flex flex-col sm:flex-row gap-3 pt-1">
+            <div className="flex-1">
+              <Input
+                readOnly
+                value={apiUrl}
+                className="font-mono text-xs bg-[var(--surface-subtle)]"
+              />
+            </div>
+            <Button
+              variant="primary"
+              size="md"
+              onClick={testConnection}
+              isLoading={isTesting}
+            >
+              Uji Koneksi Backend
+            </Button>
+          </div>
+
           {statusMsg && (
-            <p className={`mt-2 text-xs font-semibold ${statusMsg.type === 'success' ? 'text-emerald-700 dark:text-[#10b981]' : 'text-rose-600 dark:text-rose-400'}`}>
-              {statusMsg.text}
-            </p>
+            <div
+              className={`p-3 rounded-md text-xs flex items-center gap-2 ${
+                statusMsg.type === 'success'
+                  ? 'border border-[var(--status-safe-border)] bg-[var(--status-safe-bg)] text-[var(--status-safe)]'
+                  : 'border border-[var(--status-risk-border)] bg-[var(--status-risk-bg)] text-[var(--status-risk)]'
+              }`}
+            >
+              {statusMsg.type === 'success' ? (
+                <CheckCircle2 size={15} strokeWidth={2} className="shrink-0" />
+              ) : (
+                <AlertTriangle size={15} strokeWidth={2} className="shrink-0" />
+              )}
+              <span>{statusMsg.text}</span>
+            </div>
           )}
         </div>
 
-        <div className="border-t border-slate-200 dark:border-white/5 pt-5 space-y-2">
-          <h2 className="text-base font-bold text-[var(--color-text-primary)]">Konfigurasi Tesseract OCR</h2>
-          <p className="text-xs text-slate-600 dark:text-neutral-400">
-            Jalur binary Windows Tesseract OCR: <code className="font-mono text-slate-800 dark:text-neutral-300 bg-slate-100 dark:bg-black/40 px-1 py-0.5 rounded border border-slate-200 dark:border-white/5">C:\Program Files\Tesseract-OCR\tesseract.exe</code>.
-          </p>
-          <p className="text-xs text-slate-600 dark:text-neutral-400">
-            Sistem OCR mengekstrak teks nama obat, dosis, dan petunjuk penggunaan pada kemasan obat secara otomatis.
+        {/* Tesseract OCR info */}
+        <div className="border-t border-[var(--border-hairline)] pt-5 space-y-2">
+          <div className="flex items-center gap-2">
+            <Cpu size={16} strokeWidth={1.75} className="text-[var(--brand-clinical)]" />
+            <h2 className="text-sm font-bold text-[var(--text-primary)]">
+              Konfigurasi Ekstraksi Optik (Tesseract OCR)
+            </h2>
+          </div>
+          <p className="text-xs text-[var(--text-secondary)] leading-relaxed">
+            Sistem menggunakan model optical character recognition untuk mengekstrak teks nama sediaan, nomor batch, takaran dosis, dan etiket dari kemasan sediaan fisik.
           </p>
         </div>
 
-        <div className="border-t border-slate-200 dark:border-white/5 pt-5 space-y-2">
-          <h2 className="text-base font-bold text-[var(--color-text-primary)]">Integrasi WhatsApp Fonnte API</h2>
-          <p className="text-xs text-slate-600 dark:text-neutral-400">
-            Endpoint WhatsApp Fonnte: <code className="font-mono text-slate-800 dark:text-neutral-300 bg-slate-100 dark:bg-black/40 px-1 py-0.5 rounded border border-slate-200 dark:border-white/5">https://api.fonnte.com/send</code>.
-          </p>
-          <p className="text-xs text-slate-600 dark:text-neutral-400">
-            Notifikasi rekapitulasi nama obat dan evaluasi keamanan dikirimkan secara otomatis di latar belakang melalui background task server.
+        {/* Gateway info */}
+        <div className="border-t border-[var(--border-hairline)] pt-5 space-y-2">
+          <div className="flex items-center gap-2">
+            <MessageSquare size={16} strokeWidth={1.75} className="text-[var(--brand-clinical)]" />
+            <h2 className="text-sm font-bold text-[var(--text-primary)]">
+              Integrasi Pesan Jadwal &amp; Pengingat
+            </h2>
+          </div>
+          <p className="text-xs text-[var(--text-secondary)] leading-relaxed">
+            Pengiriman ringkasan evaluasi sediaan dan pengingat waktu konsumsi obat dikirimkan secara otomatis melalui gateway notifikasi terenkripsi.
           </p>
         </div>
       </div>
