@@ -12,6 +12,7 @@
 'use client';
 
 import { useEffect, useRef } from 'react';
+import { Check } from 'lucide-react';
 import { useAccessibility } from '@/lib/AccessibilityContext';
 
 // ─── Icon helpers ─────────────────────────────────────────────────────────────
@@ -220,7 +221,7 @@ export default function AccessibilityModal() {
               }`}
             >
               <div className="flex gap-1 mt-0.5 shrink-0">
-                <span className="w-5 h-5 rounded-full bg-[#2563eb] flex items-center justify-center text-white text-[8px] font-black">✓</span>
+                <span className="w-5 h-5 rounded-full bg-[#2563eb] flex items-center justify-center text-white"><Check size={11} strokeWidth={3} /></span>
                 <span className="w-5 h-5 rounded-full bg-[#f97316] flex items-center justify-center text-white text-[8px] font-black">!</span>
                 <span className="w-5 h-5 rounded-full bg-[#7e22ce] flex items-center justify-center text-white text-[8px] font-black">×</span>
               </div>
@@ -249,7 +250,7 @@ export default function AccessibilityModal() {
               }`}
             >
               <div className="flex gap-1 mt-0.5 shrink-0">
-                <span className="w-5 h-5 rounded-full bg-[#0f766e] flex items-center justify-center text-white text-[8px] font-black">✓</span>
+                <span className="w-5 h-5 rounded-full bg-[#0f766e] flex items-center justify-center text-white"><Check size={11} strokeWidth={3} /></span>
                 <span className="w-5 h-5 rounded-full bg-[#6b21a8] flex items-center justify-center text-white text-[8px] font-black">!</span>
                 <span className="w-5 h-5 rounded-full bg-[#9f1239] flex items-center justify-center text-white text-[8px] font-black">×</span>
               </div>
@@ -278,7 +279,7 @@ export default function AccessibilityModal() {
               }`}
             >
               <div className="flex gap-1 mt-0.5 shrink-0">
-                <span className="w-5 h-5 rounded border-2 border-slate-900 bg-white flex items-center justify-center text-slate-900 text-[8px] font-black">✓</span>
+                <span className="w-5 h-5 rounded border-2 border-slate-900 bg-white flex items-center justify-center text-slate-900"><Check size={11} strokeWidth={3} /></span>
                 <span className="w-5 h-5 rounded border-2 border-slate-900 bg-white flex items-center justify-center text-slate-900 text-[8px] font-black">!</span>
                 <span className="w-5 h-5 rounded border-2 border-slate-900 bg-white flex items-center justify-center text-slate-900 text-[8px] font-black">×</span>
               </div>

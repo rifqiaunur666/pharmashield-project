@@ -1,31 +1,34 @@
 /**
  * src/components/AuthModal.jsx
- * PharmaShield — Authentication Flow (Sign In, Sign Up, Password Recovery).
- * - Frontend validation: email format, min 8-char alphanumeric password, confirm match
- * - Post-login: window.location.href (avoids Next.js RSC cookie race condition)
- * - Duplicate email: shows "Email sudah terdaftar. Silakan login."
+ * MedikaGuard ID — Clinical Authentication Flow (Sign In, Sign Up, Password Recovery).
+ *
+ * Strict Compliance:
+ * - Design tokens: deep teal accent, surface-card, hairline borders, focus rings
+ * - Accessible form controls with min-h-[44px] touch targets
+ * - Form validation and error states
+ * - Zero emojis, uniform SVG icons
  */
 'use client';
 
-import { useState, useEffect } from 'react';
+import React, { useState, useEffect } from 'react';
 import { createPortal } from 'react-dom';
-import { X, AlertTriangle, CheckCircle2 } from 'lucide-react';
+import { X, AlertTriangle, CheckCircle2, Lock, Mail, User, Shield } from 'lucide-react';
 import { useAuth } from '@/lib/AuthContext';
 import { requestPasswordReset } from '@/lib/api';
+import { Button, Input } from '@/components/ui';
 
-// ─── Validation helpers ───────────────────────────────────────────────────────
+// ── Validation Helpers ─────────────────────────────────────────────────────────
 function validateEmail(email) {
   return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim());
 }
 
 function validatePassword(password) {
-  if (password.length < 8) return 'Password minimal 8 karakter.';
-  if (!/[A-Za-z]/.test(password)) return 'Password harus mengandung huruf dan angka.';
-  if (!/\d/.test(password)) return 'Password harus mengandung huruf dan angka.';
+  if (password.length < 8) return 'Kata sandi minimal 8 karakter.';
+  if (!/[A-Za-z]/.test(password)) return 'Kata sandi harus mengandung kombinasi huruf dan angka.';
+  if (!/\d/.test(password)) return 'Kata sandi harus mengandung kombinasi huruf dan angka.';
   return null;
 }
 
-// ─── Component ────────────────────────────────────────────────────────────────
 export default function AuthModal({ isOpen, onClose, initialMode = 'login', onSuccess }) {
   const [mounted, setMounted] = useState(false);
   const { login, register } = useAuth();
@@ -40,22 +43,24 @@ export default function AuthModal({ isOpen, onClose, initialMode = 'login', onSu
   const [error, setError] = useState(null);
   const [successMsg, setSuccessMsg] = useState(null);
 
-  useEffect(() => { setMounted(true); }, []);
+  useEffect(() => {
+    setMounted(true);
+  }, []);
 
   useEffect(() => {
     if (isOpen) {
       document.body.style.overflow = 'hidden';
-      // Reset state when modal opens
       setError(null);
       setSuccessMsg(null);
       setLoading(false);
     } else {
       document.body.style.overflow = '';
     }
-    return () => { document.body.style.overflow = ''; };
+    return () => {
+      document.body.style.overflow = '';
+    };
   }, [isOpen]);
 
-  // Reset form when switching modes
   const switchMode = (newMode) => {
     setMode(newMode);
     setError(null);
@@ -71,21 +76,23 @@ export default function AuthModal({ isOpen, onClose, initialMode = 'login', onSu
     setError(null);
     setSuccessMsg(null);
 
-    // ── Frontend validation ──────────────────────────────────────────────────
     if (!validateEmail(email)) {
-      setError('Format email tidak valid (contoh: user@domain.com).');
+      setError('Format email tidak valid (contoh: klinisi@rumah-sakit.id).');
       return;
     }
 
     if (mode === 'register') {
       const pwdErr = validatePassword(password);
-      if (pwdErr) { setError(pwdErr); return; }
+      if (pwdErr) {
+        setError(pwdErr);
+        return;
+      }
       if (password !== passwordConfirm) {
         setError('Konfirmasi kata sandi tidak cocok.');
         return;
       }
       if (!acceptTerms) {
-        setError('Anda harus menyetujui syarat & kebijakan privasi.');
+        setError('Anda harus menyetujui kebijakan privasi dan kepatuhan medis.');
         return;
       }
     }
@@ -96,23 +103,18 @@ export default function AuthModal({ isOpen, onClose, initialMode = 'login', onSu
         await login(email, password);
         if (onSuccess) onSuccess('login');
         onClose();
-        // Use hard navigation to avoid Next.js middleware cookie race condition
-        window.location.href = '/';
-
+        window.location.href = '/app';
       } else if (mode === 'register') {
         await register(fullName, email, password);
         if (onSuccess) onSuccess('register');
         onClose();
-        // Redirect to dashboard after successful registration
-        window.location.href = '/';
-
+        window.location.href = '/app';
       } else if (mode === 'forgot') {
         const res = await requestPasswordReset(email);
-        setSuccessMsg(res.message || 'Tautan pemulihan akun telah diproses. Cek email Anda.');
+        setSuccessMsg(res.message || 'Tautan pemulihan akun telah dikirim ke email terdaftar Anda.');
       }
     } catch (err) {
-      // Surface backend error messages directly (already user-friendly)
-      setError(err.message || 'Terjadi kesalahan. Silakan coba lagi.');
+      setError(err.message || 'Terjadi kendala autentikasi. Silakan periksa kembali kredensial Anda.');
     } finally {
       setLoading(false);
     }
@@ -122,75 +124,89 @@ export default function AuthModal({ isOpen, onClose, initialMode = 'login', onSu
     <div
       role="dialog"
       aria-modal="true"
-      className="fixed inset-0 z-[999] flex items-center justify-center p-4 bg-black/70 backdrop-blur-md overflow-y-auto animate-fade-in"
-      onClick={(e) => { if (e.target === e.currentTarget) onClose(); }}
+      aria-labelledby="auth-modal-title"
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs overflow-y-auto animate-fade-in"
+      onClick={(e) => {
+        if (e.target === e.currentTarget) onClose();
+      }}
     >
-      <div className="relative w-full max-w-md my-auto max-h-[90vh] overflow-y-auto rounded-2xl border border-slate-200 dark:border-[var(--color-border)] bg-white dark:bg-[#11141b] p-6 shadow-2xl space-y-5">
-
+      <div className="relative w-full max-w-md my-auto max-h-[90vh] overflow-y-auto rounded-xl border border-[var(--border-hairline)] bg-[var(--surface-card)] p-6 shadow-2xl space-y-5 text-left">
         {/* Header */}
-        <div className="flex items-center justify-between border-b border-slate-200 dark:border-white/5 pb-3">
-          <div className="flex items-center gap-2">
-            <span className="w-2 h-2 rounded-full bg-[#0284c7] dark:bg-[#10b981] animate-pulse" />
-            <h3 className="text-lg font-black text-slate-900 dark:text-white">
-              {mode === 'login' && 'Masuk ke MedikaGuard ID'}
-              {mode === 'register' && 'Daftar Akun Baru'}
-              {mode === 'forgot' && 'Pemulihan Kata Sandi'}
-            </h3>
+        <div className="flex items-center justify-between border-b border-[var(--border-hairline)] pb-3.5">
+          <div className="flex items-center gap-2.5">
+            <div className="w-8 h-8 rounded-md bg-[var(--brand-clinical)] text-white flex items-center justify-center shrink-0">
+              <Shield size={16} strokeWidth={2} />
+            </div>
+            <div>
+              <h3 id="auth-modal-title" className="text-base font-bold text-[var(--text-primary)]">
+                {mode === 'login' && 'Masuk ke MedikaGuard ID'}
+                {mode === 'register' && 'Registrasi Akun Klinis'}
+                {mode === 'forgot' && 'Pemulihan Kata Sandi'}
+              </h3>
+              <p className="text-[11px] text-[var(--text-muted)]">
+                Platform Verifikasi &amp; Keamanan Sediaan Obat
+              </p>
+            </div>
           </div>
+
           <button
             onClick={onClose}
-            className="p-1 text-slate-400 hover:text-slate-900 dark:text-neutral-400 dark:hover:text-white rounded-lg hover:bg-slate-100 dark:hover:bg-white/5"
-            aria-label="Tutup"
+            className="p-1.5 text-[var(--text-muted)] hover:text-[var(--text-primary)] hover:bg-[var(--surface-subtle)] rounded-md transition-colors"
+            aria-label="Tutup jendela autentikasi"
           >
             <X size={18} strokeWidth={2} />
           </button>
         </div>
 
-        {/* Error banner */}
+        {/* Error Alert */}
         {error && (
-          <div className="rounded-xl border border-rose-200 dark:border-rose-500/30 bg-rose-50 dark:bg-rose-500/10 p-3 text-xs text-rose-800 dark:text-rose-300 flex items-start gap-2">
+          <div className="rounded-md border border-[var(--status-risk-border)] bg-[var(--status-risk-bg)] p-3 text-xs text-[var(--status-risk)] flex items-start gap-2">
             <AlertTriangle size={15} strokeWidth={2} className="mt-0.5 shrink-0" />
             <span>{error}</span>
           </div>
         )}
 
-        {/* Success banner */}
+        {/* Success Alert */}
         {successMsg && (
-          <div className="rounded-xl border border-emerald-200 dark:border-emerald-500/30 bg-emerald-50 dark:bg-emerald-500/10 p-3 text-xs text-emerald-800 dark:text-emerald-300 flex items-start gap-2">
+          <div className="rounded-md border border-[var(--status-safe-border)] bg-[var(--status-safe-bg)] p-3 text-xs text-[var(--status-safe)] flex items-start gap-2">
             <CheckCircle2 size={15} strokeWidth={2} className="mt-0.5 shrink-0" />
             <span>{successMsg}</span>
           </div>
         )}
 
-        <form onSubmit={handleSubmit} className="space-y-3.5 text-xs" noValidate>
-
-          {/* Full Name — Register only */}
+        {/* Form */}
+        <form onSubmit={handleSubmit} className="space-y-4 text-xs" noValidate>
+          {/* Full Name (Register Only) */}
           {mode === 'register' && (
             <div className="space-y-1">
-              <label className="font-bold text-slate-700 dark:text-neutral-300">Nama Lengkap</label>
-              <input
+              <label className="font-semibold text-[var(--text-primary)]">
+                Nama Lengkap / Tenaga Kesehatan
+              </label>
+              <Input
                 type="text"
                 required
                 autoComplete="name"
                 value={fullName}
                 onChange={(e) => setFullName(e.target.value)}
                 placeholder="Nama Lengkap Anda"
-                className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-[#161922] text-slate-900 dark:text-white focus:outline-none focus:border-[#0284c7] dark:focus:border-[#10b981] placeholder-slate-400"
+                leftIcon={<User size={15} strokeWidth={1.75} />}
               />
             </div>
           )}
 
           {/* Email */}
           <div className="space-y-1">
-            <label className="font-bold text-slate-700 dark:text-neutral-300">Alamat Email</label>
-            <input
+            <label className="font-semibold text-[var(--text-primary)]">
+              Alamat Email Terdaftar
+            </label>
+            <Input
               type="email"
               required
               autoComplete="email"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              placeholder="nama@email.com"
-              className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-[#161922] text-slate-900 dark:text-white focus:outline-none focus:border-[#0284c7] dark:focus:border-[#10b981] placeholder-slate-400"
+              placeholder="nama@domain.com"
+              leftIcon={<Mail size={15} strokeWidth={1.75} />}
             />
           </div>
 
@@ -198,103 +214,114 @@ export default function AuthModal({ isOpen, onClose, initialMode = 'login', onSu
           {mode !== 'forgot' && (
             <div className="space-y-1">
               <div className="flex justify-between items-center">
-                <label className="font-bold text-slate-700 dark:text-neutral-300">Kata Sandi</label>
+                <label className="font-semibold text-[var(--text-primary)]">
+                  Kata Sandi
+                </label>
                 <button
                   type="button"
                   onClick={() => setShowPassword(!showPassword)}
-                  className="text-[10px] text-slate-500 dark:text-neutral-400 hover:text-slate-800 dark:hover:text-neutral-200"
+                  className="text-[11px] text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
                 >
                   {showPassword ? 'Sembunyikan' : 'Tampilkan'}
                 </button>
               </div>
-              <input
+              <Input
                 type={showPassword ? 'text' : 'password'}
                 required
                 autoComplete={mode === 'login' ? 'current-password' : 'new-password'}
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder={mode === 'register' ? 'Min. 8 karakter (huruf & angka)' : 'Masukkan kata sandi'}
-                className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-[#161922] text-slate-900 dark:text-white focus:outline-none focus:border-[#0284c7] dark:focus:border-[#10b981] placeholder-slate-400"
+                leftIcon={<Lock size={15} strokeWidth={1.75} />}
               />
             </div>
           )}
 
-          {/* Confirm Password + Terms — Register only */}
+          {/* Confirm Password & Terms (Register Only) */}
           {mode === 'register' && (
             <>
               <div className="space-y-1">
-                <label className="font-bold text-slate-700 dark:text-neutral-300">Konfirmasi Kata Sandi</label>
-                <input
+                <label className="font-semibold text-[var(--text-primary)]">
+                  Konfirmasi Kata Sandi
+                </label>
+                <Input
                   type={showPassword ? 'text' : 'password'}
                   required
                   autoComplete="new-password"
                   value={passwordConfirm}
                   onChange={(e) => setPasswordConfirm(e.target.value)}
                   placeholder="Ulangi kata sandi"
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-[#161922] text-slate-900 dark:text-white focus:outline-none focus:border-[#0284c7] dark:focus:border-[#10b981] placeholder-slate-400"
+                  leftIcon={<Lock size={15} strokeWidth={1.75} />}
                 />
               </div>
-              <label className="flex items-center gap-2 cursor-pointer pt-1 text-slate-500 dark:text-neutral-400 text-[11px]">
+
+              <label className="flex items-center gap-2 cursor-pointer pt-1 text-[var(--text-secondary)] text-[11px]">
                 <input
                   type="checkbox"
                   checked={acceptTerms}
                   onChange={(e) => setAcceptTerms(e.target.checked)}
-                  className="rounded border-slate-300 dark:border-white/20 text-[#0284c7] dark:text-[#10b981] focus:ring-0"
+                  className="rounded border-[var(--border-hairline)] text-[var(--brand-clinical)] focus:ring-[var(--border-focus)]"
                 />
-                <span>Saya menyetujui Kebijakan Privasi &amp; Syarat Layanan Medis.</span>
+                <span>Saya menyetujui Kebijakan Privasi &amp; Standar Evaluasi MedikaGuard ID.</span>
               </label>
             </>
           )}
 
-          {/* Forgot password link — Login only */}
+          {/* Forgot Password Link (Login Only) */}
           {mode === 'login' && (
             <div className="flex justify-end">
               <button
                 type="button"
                 onClick={() => switchMode('forgot')}
-                className="text-[11px] text-[#0284c7] dark:text-[#10b981] hover:underline"
+                className="text-[11px] text-[var(--brand-clinical)] hover:underline font-medium"
               >
                 Lupa kata sandi?
               </button>
             </div>
           )}
 
-          {/* Submit button */}
-          <button
-            type="submit"
-            disabled={loading}
-            className="w-full py-2.5 rounded-xl bg-[#0284c7] dark:bg-[#10b981] text-white dark:text-[#0f172a] font-black hover:bg-[#0369a1] dark:hover:bg-[#059669] transition-all disabled:opacity-50 mt-2 flex items-center justify-center gap-2"
-          >
-            {loading && (
-              <svg className="animate-spin h-4 w-4" viewBox="0 0 24 24" fill="none">
-                <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" />
-                <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8H4z" />
-              </svg>
-            )}
-            {loading
-              ? 'Memproses...'
-              : mode === 'login'
-              ? 'Masuk'
-              : mode === 'register'
-              ? 'Daftar Akun'
-              : 'Kirim Pemulihan'}
-          </button>
+          {/* Submit Button */}
+          <div className="pt-1">
+            <Button
+              type="submit"
+              variant="primary"
+              size="md"
+              className="w-full"
+              isLoading={loading}
+            >
+              {loading
+                ? 'Memproses...'
+                : mode === 'login'
+                ? 'Masuk ke Konsol'
+                : mode === 'register'
+                ? 'Daftar Akun'
+                : 'Kirim Tautan Pemulihan'}
+            </Button>
+          </div>
         </form>
 
-        {/* Footer links */}
-        <div className="border-t border-slate-200 dark:border-white/5 pt-3 text-center text-xs text-slate-500 dark:text-neutral-400">
+        {/* Footer Navigation */}
+        <div className="border-t border-[var(--border-hairline)] pt-3 text-center text-xs text-[var(--text-secondary)]">
           {mode === 'login' && (
             <p>
               Belum memiliki akun?{' '}
-              <button type="button" onClick={() => switchMode('register')} className="text-[#0284c7] dark:text-[#10b981] font-bold hover:underline">
-                Daftar Sekarang
+              <button
+                type="button"
+                onClick={() => switchMode('register')}
+                className="text-[var(--brand-clinical)] font-semibold hover:underline"
+              >
+                Daftar Akun Baru
               </button>
             </p>
           )}
           {mode === 'register' && (
             <p>
               Sudah memiliki akun?{' '}
-              <button type="button" onClick={() => switchMode('login')} className="text-[#0284c7] dark:text-[#10b981] font-bold hover:underline">
+              <button
+                type="button"
+                onClick={() => switchMode('login')}
+                className="text-[var(--brand-clinical)] font-semibold hover:underline"
+              >
                 Masuk di Sini
               </button>
             </p>
@@ -302,7 +329,11 @@ export default function AuthModal({ isOpen, onClose, initialMode = 'login', onSu
           {mode === 'forgot' && (
             <p>
               Kembali ke{' '}
-              <button type="button" onClick={() => switchMode('login')} className="text-[#0284c7] dark:text-[#10b981] font-bold hover:underline">
+              <button
+                type="button"
+                onClick={() => switchMode('login')}
+                className="text-[var(--brand-clinical)] font-semibold hover:underline"
+              >
                 Halaman Masuk
               </button>
             </p>

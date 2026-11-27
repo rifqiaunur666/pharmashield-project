@@ -198,7 +198,7 @@ export default function RemindersPage() {
       setTestSending(true);
       const res = await testSendWhatsApp(
         targetPhone,
-        `👋 *Halo dari Bot MedikaGuard!*\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━\nIni adalah pesan uji coba bot pengingat obat.\nKoneksi WhatsApp Gateway Anda telah berhasil aktif dan terhubung secara otomatis ke HP Anda! 🌿`
+        `[Pemberitahuan MedikaGuard ID]\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━\nIni adalah pesan uji coba sistem pengingat sediaan obat.\nKoneksi WhatsApp Gateway Anda terverifikasi aktif.`
       );
       if (res.success) {
         setFeedback({
@@ -372,21 +372,21 @@ export default function RemindersPage() {
       const patientName = patient?.name || createdRes?.patient_name || 'Bapak/Ibu';
       const patientPhone = patient?.whatsapp_no || createdRes?.patient_phone || '';
       const timesStr = (times.length > 0 ? times : ['08:00']).join(', ');
-      const instNote = medForm.instructions ? `\n📝 *Aturan Minum:* ${medForm.instructions}` : '';
+      const instNote = medForm.instructions ? `\n*Aturan Minum:* ${medForm.instructions}` : '';
 
       const welcomeText = 
-        `👋 *Halo ${patientName}, Selamat Datang di MedikaGuard!*\n` +
+        `*[Pemberitahuan Jadwal MedikaGuard ID]*\n` +
         `━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n` +
-        `Data pengingat obat Anda telah berhasil didaftarkan:\n\n` +
-        `💊 *Nama Obat:* ${medForm.name.trim()}\n` +
-        `⚖️ *Dosis:* ${medForm.dosage.trim()}${instNote}\n` +
-        `⏰ *Jadwal Minum:* ${timesStr} WIB\n\n` +
-        `Pengingat otomatis akan dikirim ke WhatsApp ini:\n` +
-        `1️⃣ Pengingat persiapan 10 menit sebelum jam minum obat.\n` +
-        `2️⃣ Pengingat saat tiba waktunya minum obat.\n\n` +
-        `Semoga lekas sembuh dan sehat selalu ya! 🌿\n` +
+        `Yth. ${patientName},\n\n` +
+        `Data jadwal pengingat sediaan obat Anda telah terdaftar:\n\n` +
+        `*Nama Obat:* ${medForm.name.trim()}\n` +
+        `*Dosis:* ${medForm.dosage.trim()}${instNote}\n` +
+        `*Waktu Konsumsi:* ${timesStr} WIB\n\n` +
+        `Notifikasi akan dikirimkan secara otomatis:\n` +
+        `1. Pengingat persiapan (H-10 menit sebelum konsumsi).\n` +
+        `2. Pengingat interaktif saat tiba waktu konsumsi.\n\n` +
         `━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n` +
-        `_Layanan Pengingat Pasien MedikaGuard_`;
+        `_Layanan Otomasi MedikaGuard ID_`;
 
       setShowMedModal(false);
       setMedForm({
@@ -490,17 +490,17 @@ export default function RemindersPage() {
         if (actionType === 'BTN_ONTIME_TAKEN') {
           setFeedback({
             type: 'success',
-            message: '🎉 Pasien menekan [Ya, Sudah Minum] tepat waktu! Status diperbarui menjadi COMPLETED.',
+            message: 'Konfirmasi Tepat Waktu: Pasien memilih [Ya, Sudah Minum]. Status diperbarui menjadi COMPLETED.',
           });
         } else if (actionType === 'BTN_ONTIME_NOT') {
           setFeedback({
             type: 'warning',
-            message: '⚠️ Pasien menekan [Belum]. Status berubah menjadi DELAYED dan memicu Dynamic Rescheduling.',
+            message: 'Dosis Tertunda: Pasien memilih [Belum Minum]. Sistem mengaktifkan Dynamic Rescheduling.',
           });
         } else if (actionType === 'BTN_LATE_TAKEN') {
           setFeedback({
             type: 'info',
-            message: '🔄 Dynamic Rescheduling Aktif: Jadwal dosis berikutnya digeser secara aman medis.',
+            message: 'Dynamic Rescheduling Aktif: Jadwal dosis berikutnya disesuaikan secara adaptif menjaga jeda terapeutik.',
           });
         }
         await loadData();
@@ -829,9 +829,9 @@ export default function RemindersPage() {
             <p className="text-[11px] text-slate-600 dark:text-zinc-400 leading-relaxed">
               Tepat pada jam minum obat, pasien menerima pesan WhatsApp konfirmasi:
               <br />
-              <strong className="text-emerald-700 dark:text-emerald-400">[Sudah Minum]</strong> ➔ Selesai Tepat Waktu
+              <strong className="text-emerald-700 dark:text-emerald-400">[Sudah Minum]</strong>: Selesai Tepat Waktu
               <br />
-              <strong className="text-rose-700 dark:text-rose-400">[Belum]</strong> ➔ Jadwal Diingatkan Kembali
+              <strong className="text-rose-700 dark:text-rose-400">[Belum]</strong>: Jadwal Diingatkan Kembali
             </p>
             <div className="pt-2 text-[10px] text-[#0284c7] dark:text-[#10b981] font-mono font-bold flex items-center gap-1">
               <Zap className="w-3 h-3" /> Waktu: Tepat Jam Minum
@@ -1090,7 +1090,7 @@ export default function RemindersPage() {
                       const dateStr = schedDate.toLocaleDateString('id-ID', { day: 'numeric', month: 'short' });
                       const cleanPhone = patient.whatsapp_no && !patient.whatsapp_no.startsWith('QR_') ? patient.whatsapp_no : '';
                       const directWaUrl = cleanPhone
-                        ? `https://wa.me/${cleanPhone}?text=${encodeURIComponent(`Halo ${patient.name}, mengingatkan untuk minum obat ${medication.name} (${medication.dosage}) sekarang ya! 💊`)}`
+                        ? `https://wa.me/${cleanPhone}?text=${encodeURIComponent(`Halo ${patient.name}, mengingatkan jadwal minum sediaan obat ${medication.name} (${medication.dosage}) saat ini. Silakan konfirmasi setelah diminum.`)}`
                         : null;
 
                       return (
@@ -1182,7 +1182,7 @@ export default function RemindersPage() {
                                 <button
                                   onClick={() => handleSimulateButton(`BTN_LATE_TAKEN:${log.id}`)}
                                   className="px-2.5 py-1 rounded-lg text-[10px] font-bold bg-violet-600 hover:bg-violet-500 text-white shadow-sm"
-                                  title="Pasien baru minum sekarang ➔ Jadwal berikutnya disesuaikan"
+                                  title="Pasien baru minum sekarang: Jadwal berikutnya disesuaikan"
                                 >
                                   Sudah Minum Sekarang
                                 </button>
@@ -1368,7 +1368,7 @@ export default function RemindersPage() {
                   }}
                   className="px-5 py-2.5 rounded-xl text-xs font-bold bg-[#0284c7] hover:bg-[#0369a1] text-white dark:bg-[#10b981] dark:text-[#0f172a] dark:hover:bg-[#059669] transition shadow-md"
                 >
-                  Lanjut Simpan Pasien ➔
+                  Lanjut Simpan Pasien &rarr;
                 </button>
               )}
             </div>
@@ -1687,7 +1687,7 @@ export default function RemindersPage() {
                 const totalDoses = timesCount * (Number(medForm.duration_days) || 1);
                 return (
                   <div className="p-3 rounded-xl bg-slate-50 border border-slate-200 dark:bg-zinc-900/80 dark:border-zinc-800 text-xs text-slate-700 dark:text-zinc-300 flex items-center justify-between">
-                    <span>💡 <strong>Total Jadwal Dibuat:</strong></span>
+                    <span><strong>Total Jadwal Dibuat:</strong></span>
                     <span className="font-mono font-bold text-[#0284c7] dark:text-[#10b981]">
                       {timesCount}x sehari × {medForm.duration_days} hari = {totalDoses} dosis
                     </span>
