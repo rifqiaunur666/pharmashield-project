@@ -12,15 +12,21 @@ const getBaseUrl = () => {
   if (process.env.NEXT_PUBLIC_API_URL) {
     return process.env.NEXT_PUBLIC_API_URL.replace(/\/+$/, '');
   }
-  // When accessed from Vercel or any non-local client, target Railway production backend
-  if (typeof window !== 'undefined') {
-    const host = window.location.hostname;
-    if (host !== 'localhost' && host !== '127.0.0.1' && !host.startsWith('192.168.')) {
-      return 'https://pharmashield-project-production.up.railway.app';
-    }
-  }
+  // Local dev only — no Railway fallback (service is not running)
   return 'http://127.0.0.1:8000';
 };
+
+/** Human-readable error when the backend server cannot be reached */
+function handleNetworkError(err, context = '') {
+  if (err instanceof TypeError && err.message.toLowerCase().includes('fetch')) {
+    throw new Error(
+      'Server backend tidak dapat dijangkau. ' +
+      (context ? `(${context}) ` : '') +
+      'Pastikan server lokal sedang berjalan, atau hubungi administrator sistem.'
+    );
+  }
+  throw err;
+}
 
 const BASE_URL = getBaseUrl();
 
@@ -153,16 +159,21 @@ export function normalizeResult(raw = {}) {
 // ─── Authentication API Calls ────────────────────────────────────────────────
 
 export async function registerUser({ fullName, email, password }) {
-  const res = await fetch(`${API_BASE}/auth/register`, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({
-      full_name: fullName,
-      email,
-      password,
-      accept_terms: true,
-    }),
-  });
+  let res;
+  try {
+    res = await fetch(`${API_BASE}/auth/register`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        full_name: fullName,
+        email,
+        password,
+        accept_terms: true,
+      }),
+    });
+  } catch (err) {
+    handleNetworkError(err, 'register');
+  }
 
   const data = await res.json();
   if (!res.ok) {
@@ -177,11 +188,16 @@ export async function registerUser({ fullName, email, password }) {
 }
 
 export async function loginUser({ email, password }) {
-  const res = await fetch(`${API_BASE}/auth/login`, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ email, password }),
-  });
+  let res;
+  try {
+    res = await fetch(`${API_BASE}/auth/login`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email, password }),
+    });
+  } catch (err) {
+    handleNetworkError(err, 'login');
+  }
 
   const data = await res.json();
   if (!res.ok) {
@@ -241,12 +257,16 @@ export async function updateMedicalProfile(profileData) {
 }
 
 export async function requestPasswordReset(email) {
-  const res = await fetch(`${API_BASE}/auth/forgot-password`, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ email }),
-  });
-  return await res.json();
+  try {
+    const res = await fetch(`${API_BASE}/auth/forgot-password`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email }),
+    });
+    return await res.json();
+  } catch (err) {
+    handleNetworkError(err, 'forgot-password');
+  }
 }
 
 export async function confirmPasswordReset(resetToken, newPassword) {
@@ -327,14 +347,19 @@ export async function searchMedicines(query = '') {
 }
 
 export async function checkDrugInteractions(drugs = []) {
-  const res = await fetch(`${API_BASE}/interactions`, {
-    method: 'POST',
-    headers: {
-      'Content-Type': 'application/json',
-      ...getAuthHeaders(),
-    },
-    body: JSON.stringify({ drugs }),
-  });
+  let res;
+  try {
+    res = await fetch(`${API_BASE}/interactions`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        ...getAuthHeaders(),
+      },
+      body: JSON.stringify({ drugs }),
+    });
+  } catch (err) {
+    handleNetworkError(err, 'interactions');
+  }
 
   const data = await res.json();
   if (!res.ok) {
@@ -414,10 +439,43 @@ export async function clearAllHistory() {
   }
 }
 
+// ─── Generic safe-fetch wrapper ─────────────────────────────────────────────
+// Wraps fetch with network-error handling so every API call gets a human-readable
+// Indonesian error instead of the raw "Failed to fetch" TypeError.
+
+async function safeFetch(url, options = {}) {
+  try {
+    return await fetch(url, options);
+  } catch (err) {
+    if (err instanceof TypeError && err.message.toLowerCase().includes('fetch')) {
+      throw new Error(
+        'Server backend tidak dapat dijangkau. ' +
+        'Pastikan server lokal sedang berjalan atau hubungi administrator sistem.'
+      );
+    }
+    throw err;
+  }
+}
+
+// ─── Backend Health Check ─────────────────────────────────────────────────────
+export async function checkBackendHealth() {
+  try {
+    const ctrl = new AbortController();
+    const t = setTimeout(() => ctrl.abort(), 5000);
+    const res = await fetch(`${BASE_URL}/api/health`, { signal: ctrl.signal });
+    clearTimeout(t);
+    if (!res.ok) return { ok: false, status: res.status, url: BASE_URL };
+    const data = await res.json();
+    return { ok: true, ...data, url: BASE_URL };
+  } catch {
+    return { ok: false, url: BASE_URL };
+  }
+}
+
 // ─── WhatsApp Reminders API ──────────────────────────────────────────────────
 
 export async function createReminderPatient(data) {
-  const res = await fetch(`${API_BASE}/reminders/patients`, {
+  const res = await safeFetch(`${API_BASE}/reminders/patients`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json', ...getAuthHeaders() },
     body: JSON.stringify(data),
@@ -427,7 +485,7 @@ export async function createReminderPatient(data) {
 }
 
 export async function fetchReminderPatients() {
-  const res = await fetch(`${API_BASE}/reminders/patients`, {
+  const res = await safeFetch(`${API_BASE}/reminders/patients`, {
     headers: getAuthHeaders(),
     cache: 'no-store',
   });
@@ -436,7 +494,7 @@ export async function fetchReminderPatients() {
 }
 
 export async function createReminderMedication(data) {
-  const res = await fetch(`${API_BASE}/reminders/medications`, {
+  const res = await safeFetch(`${API_BASE}/reminders/medications`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json', ...getAuthHeaders() },
     body: JSON.stringify(data),
@@ -452,7 +510,7 @@ export async function fetchReminderMedications(patientId = null) {
   const url = patientId
     ? `${API_BASE}/reminders/medications?patient_id=${encodeURIComponent(patientId)}`
     : `${API_BASE}/reminders/medications`;
-  const res = await fetch(url, { headers: getAuthHeaders(), cache: 'no-store' });
+  const res = await safeFetch(url, { headers: getAuthHeaders(), cache: 'no-store' });
   if (!res.ok) throw new Error('Gagal memuat jadwal obat');
   return await res.json();
 }
@@ -461,13 +519,13 @@ export async function fetchReminderLogs(patientId = null) {
   const url = patientId
     ? `${API_BASE}/reminders/logs?patient_id=${encodeURIComponent(patientId)}`
     : `${API_BASE}/reminders/logs`;
-  const res = await fetch(url, { headers: getAuthHeaders(), cache: 'no-store' });
+  const res = await safeFetch(url, { headers: getAuthHeaders(), cache: 'no-store' });
   if (!res.ok) throw new Error('Gagal memuat log pengingat');
   return await res.json();
 }
 
 export async function simulateReminderTick() {
-  const res = await fetch(`${API_BASE}/reminders/simulate-tick`, {
+  const res = await safeFetch(`${API_BASE}/reminders/simulate-tick`, {
     method: 'POST',
     headers: getAuthHeaders(),
   });
@@ -475,7 +533,7 @@ export async function simulateReminderTick() {
 }
 
 export async function simulateButtonInteraction(buttonId) {
-  const res = await fetch(`${API_BASE}/reminders/simulate-interaction`, {
+  const res = await safeFetch(`${API_BASE}/reminders/simulate-interaction`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json', ...getAuthHeaders() },
     body: JSON.stringify({ button_id: buttonId }),
@@ -485,7 +543,7 @@ export async function simulateButtonInteraction(buttonId) {
 
 export async function testSendWhatsApp(phone, text) {
   const url = `${API_BASE}/reminders/test-send?phone=${encodeURIComponent(phone)}&text=${encodeURIComponent(text)}`;
-  const res = await fetch(url, {
+  const res = await safeFetch(url, {
     method: 'POST',
     headers: getAuthHeaders(),
   });
@@ -493,47 +551,57 @@ export async function testSendWhatsApp(phone, text) {
 }
 
 export async function deleteReminderPatient(patientId) {
-  const res = await fetch(`${API_BASE}/reminders/patients/${encodeURIComponent(patientId)}`, {
-    method: 'DELETE',
-    headers: getAuthHeaders(),
-  });
-  return res.ok;
+  try {
+    const res = await safeFetch(`${API_BASE}/reminders/patients/${encodeURIComponent(patientId)}`, {
+      method: 'DELETE',
+      headers: getAuthHeaders(),
+    });
+    return res.ok;
+  } catch { return false; }
 }
 
 export async function deleteReminderMedication(medicationId) {
-  const res = await fetch(`${API_BASE}/reminders/medications/${encodeURIComponent(medicationId)}`, {
-    method: 'DELETE',
-    headers: getAuthHeaders(),
-  });
-  return res.ok;
+  try {
+    const res = await safeFetch(`${API_BASE}/reminders/medications/${encodeURIComponent(medicationId)}`, {
+      method: 'DELETE',
+      headers: getAuthHeaders(),
+    });
+    return res.ok;
+  } catch { return false; }
 }
 
 export async function deleteReminderLog(logId) {
-  const res = await fetch(`${API_BASE}/reminders/logs/${encodeURIComponent(logId)}`, {
-    method: 'DELETE',
-    headers: getAuthHeaders(),
-  });
-  return res.ok;
+  try {
+    const res = await safeFetch(`${API_BASE}/reminders/logs/${encodeURIComponent(logId)}`, {
+      method: 'DELETE',
+      headers: getAuthHeaders(),
+    });
+    return res.ok;
+  } catch { return false; }
 }
 
 export async function clearAllRemindersData() {
-  const res = await fetch(`${API_BASE}/reminders/clear-all`, {
-    method: 'DELETE',
-    headers: getAuthHeaders(),
-  });
-  return res.ok;
+  try {
+    const res = await safeFetch(`${API_BASE}/reminders/clear-all`, {
+      method: 'DELETE',
+      headers: getAuthHeaders(),
+    });
+    return res.ok;
+  } catch { return false; }
 }
 
 export async function fetchGatewayStatus() {
-  const res = await fetch(`${API_BASE}/reminders/gateway-status`, {
-    headers: getAuthHeaders(),
-    cache: 'no-store',
-  });
-  return await res.json();
+  try {
+    const res = await safeFetch(`${API_BASE}/reminders/gateway-status`, {
+      headers: getAuthHeaders(),
+      cache: 'no-store',
+    });
+    return await res.json();
+  } catch { return { error: 'Server tidak dapat dijangkau' }; }
 }
 
 export async function updateGatewayCredentials(data) {
-  const res = await fetch(`${API_BASE}/reminders/update-gateway`, {
+  const res = await safeFetch(`${API_BASE}/reminders/update-gateway`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json', ...getAuthHeaders() },
     body: JSON.stringify(data),
@@ -542,7 +610,7 @@ export async function updateGatewayCredentials(data) {
 }
 
 export async function triggerDueReminder(logId) {
-  const res = await fetch(`${API_BASE}/reminders/trigger-due/${encodeURIComponent(logId)}`, {
+  const res = await safeFetch(`${API_BASE}/reminders/trigger-due/${encodeURIComponent(logId)}`, {
     method: 'POST',
     headers: getAuthHeaders(),
   });
@@ -550,15 +618,17 @@ export async function triggerDueReminder(logId) {
 }
 
 export async function fetchActivityLogs() {
-  const res = await fetch(`${API_BASE}/reminders/activity-logs?limit=30`, {
-    headers: getAuthHeaders(),
-    cache: 'no-store',
-  });
-  return await res.json();
+  try {
+    const res = await safeFetch(`${API_BASE}/reminders/activity-logs?limit=30`, {
+      headers: getAuthHeaders(),
+      cache: 'no-store',
+    });
+    return await res.json();
+  } catch { return []; }
 }
 
 export async function sendWelcomeNotification(data) {
-  const res = await fetch(`${API_BASE}/reminders/send-welcome`, {
+  const res = await safeFetch(`${API_BASE}/reminders/send-welcome`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json', ...getAuthHeaders() },
     body: JSON.stringify(data),
@@ -569,7 +639,7 @@ export async function sendWelcomeNotification(data) {
 export async function scanWhatsAppQRCode(file) {
   const formData = new FormData();
   formData.append('file', file);
-  const res = await fetch(`${API_BASE}/reminders/scan-qr-contact`, {
+  const res = await safeFetch(`${API_BASE}/reminders/scan-qr-contact`, {
     method: 'POST',
     headers: getAuthHeaders(),
     body: formData,

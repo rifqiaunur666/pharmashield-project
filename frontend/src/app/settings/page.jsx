@@ -26,7 +26,7 @@ import {
   Zap,
   Info,
 } from 'lucide-react';
-import { API_BASE } from '@/lib/api';
+import { API_BASE, checkBackendHealth } from '@/lib/api';
 import { useTheme } from '@/lib/ThemeContext';
 import { PageHeader, Input, Button, StatusPill } from '@/components/ui';
 
@@ -48,18 +48,22 @@ export default function SettingsPage() {
     setIsTesting(true);
     setStatusMsg(null);
     try {
-      const res = await fetch(API_BASE.replace(/\/api$/, '') + '/', { cache: 'no-store' });
-      if (res.ok) {
-        const data = await res.json();
+      const result = await checkBackendHealth();
+      if (result.ok) {
         setStatusMsg({
           type: 'success',
-          text: `Koneksi berhasil: Terhubung ke ${data.service || 'Backend FastAPI'} (v${data.version || '1.0'}) di ${API_BASE}`,
+          text: `Koneksi berhasil: Terhubung ke ${result.service || 'MedikaGuard API'} (v${result.version || '2.0'}) di ${result.url}`,
         });
       } else {
-        setStatusMsg({ type: 'error', text: `Server merespons dengan kode status HTTP ${res.status}` });
+        setStatusMsg({
+          type: 'error',
+          text: result.status
+            ? `Server merespons dengan kode HTTP ${result.status} — backend aktif tapi ada masalah.`
+            : `Server backend tidak dapat dijangkau di ${result.url}. Pastikan server lokal sedang berjalan.`,
+        });
       }
     } catch (err) {
-      setStatusMsg({ type: 'error', text: `Gagal terhubung ke endpoint backend: ${err.message}` });
+      setStatusMsg({ type: 'error', text: err.message });
     } finally {
       setIsTesting(false);
     }

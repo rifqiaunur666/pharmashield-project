@@ -12,9 +12,9 @@
 
 import React, { useState, useEffect } from 'react';
 import { createPortal } from 'react-dom';
-import { X, AlertTriangle, CheckCircle2, Lock, Mail, User, Shield } from 'lucide-react';
+import { X, AlertTriangle, CheckCircle2, Lock, Mail, User, Shield, WifiOff } from 'lucide-react';
 import { useAuth } from '@/lib/AuthContext';
-import { requestPasswordReset } from '@/lib/api';
+import { requestPasswordReset, checkBackendHealth } from '@/lib/api';
 import { Button, Input } from '@/components/ui';
 
 // ── Validation Helpers ─────────────────────────────────────────────────────────
@@ -42,6 +42,14 @@ export default function AuthModal({ isOpen, onClose, initialMode = 'login', onSu
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
   const [successMsg, setSuccessMsg] = useState(null);
+  const [backendOffline, setBackendOffline] = useState(false);
+
+  // Ping backend when modal opens to give early feedback
+  useEffect(() => {
+    if (isOpen) {
+      checkBackendHealth().then((r) => setBackendOffline(!r.ok));
+    }
+  }, [isOpen]);
 
   useEffect(() => {
     setMounted(true);
@@ -157,6 +165,17 @@ export default function AuthModal({ isOpen, onClose, initialMode = 'login', onSu
             <X size={18} strokeWidth={2} />
           </button>
         </div>
+
+        {/* Backend Offline Warning */}
+        {backendOffline && (
+          <div className="rounded-md border border-amber-200 bg-amber-50 dark:border-amber-800 dark:bg-amber-950/40 p-3 text-xs text-amber-700 dark:text-amber-300 flex items-start gap-2">
+            <WifiOff size={15} strokeWidth={2} className="mt-0.5 shrink-0" />
+            <span>
+              Server backend tidak aktif saat ini. Autentikasi memerlukan server lokal yang berjalan.
+              Jalankan <code className="font-mono bg-amber-100 dark:bg-amber-900 px-1 rounded">.\start-all.ps1</code> pada mesin lokal terlebih dahulu.
+            </span>
+          </div>
+        )}
 
         {/* Error Alert */}
         {error && (
