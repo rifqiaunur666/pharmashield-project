@@ -16,6 +16,7 @@ import {
   X,
   FlipHorizontal,
   ArrowRight,
+  Cpu,
 } from 'lucide-react';
 import { Button, StatusPill } from '@/components/ui';
 
@@ -300,13 +301,49 @@ export default function CameraScanner({
               <img
                 src={previewUrl}
                 alt="Pratinjau Kemasan Obat"
-                className="w-full h-full object-contain"
+                className={`w-full h-full object-contain transition-opacity duration-300 ${
+                  isLoading ? 'opacity-30' : 'opacity-100'
+                }`}
               />
             )}
             <div className="absolute top-3 left-3 bg-slate-900/80 px-2.5 py-1 rounded text-[11px] font-mono text-slate-200 border border-slate-700 flex items-center gap-1.5">
               <CheckCircle2 size={13} strokeWidth={2} className="text-emerald-400" />
               <span>1 Foto Kemasan Siap Dievaluasi</span>
             </div>
+
+            {/* Clinical Evaluation Loading Skeleton Overlay */}
+            {isLoading && (
+              <div className="absolute inset-0 bg-slate-950/85 backdrop-blur-xs flex flex-col items-center justify-center p-6 text-center space-y-4 animate-fade-in">
+                <div className="w-12 h-12 rounded-full border-2 border-t-teal-400 border-teal-900 animate-spin flex items-center justify-center text-teal-400">
+                  <Cpu size={20} strokeWidth={2} />
+                </div>
+
+                <div className="space-y-1 max-w-sm">
+                  <h3 className="text-sm font-bold text-slate-100">
+                    Menjalankan Evaluasi Keamanan Sediaan
+                  </h3>
+                  <p className="text-xs text-slate-400">
+                    Mengekstrak karakter optik (OCR) kemasan dan memvalidasi izin edar BPOM RI...
+                  </p>
+                </div>
+
+                {/* Staged checklist skeleton */}
+                <div className="w-full max-w-xs space-y-2 text-left bg-slate-900/90 p-3 rounded-md border border-slate-800 text-[11px] font-mono">
+                  <div className="flex items-center gap-2 text-teal-300">
+                    <span className="w-1.5 h-1.5 rounded-full bg-teal-400 animate-ping" />
+                    <span>01. Ekstraksi Teks Etiket &amp; NIE BPOM</span>
+                  </div>
+                  <div className="flex items-center gap-2 text-slate-400">
+                    <span className="w-1.5 h-1.5 rounded-full bg-slate-600" />
+                    <span>02. Validasi Silang Registri DOEN</span>
+                  </div>
+                  <div className="flex items-center gap-2 text-slate-400">
+                    <span className="w-1.5 h-1.5 rounded-full bg-slate-600" />
+                    <span>03. Skrining Interaksi &amp; Alergi Pasien</span>
+                  </div>
+                </div>
+              </div>
+            )}
           </div>
           <p className="text-[11px] text-[var(--text-muted)] text-center">
             Periksa kejelasan teks pada pratinjau di atas. Bila buram atau terpotong, silakan klik tombol <strong>Ambil Ulang</strong>.
