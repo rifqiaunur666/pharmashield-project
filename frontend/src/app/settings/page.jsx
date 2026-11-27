@@ -72,10 +72,10 @@ export default function SettingsPage() {
   return (
     <div className="space-y-8 max-w-4xl animate-fade-in">
       <PageHeader
-        title="Pengaturan Sistem &amp; Aksesibilitas"
-        description="Konfigurasi preferensi tampilan, kepatuhan aksesibilitas WCAG AA, parameter endpoint FastAPI, dan integrasi notifikasi."
+        title="Pengaturan"
+        description="Atur tampilan, periksa koneksi server, dan lihat informasi teknis aplikasi."
         breadcrumbs={[
-          { label: 'Konsol', href: '/app' },
+          { label: 'Beranda', href: '/app' },
           { label: 'Pengaturan' },
         ]}
       />
@@ -84,10 +84,10 @@ export default function SettingsPage() {
       <div className="rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] p-5 sm:p-6 space-y-5">
         <div className="space-y-1 border-b border-[var(--border-hairline)] pb-3.5">
           <h2 className="text-base font-bold text-[var(--text-primary)]">
-            Preferensi Tema &amp; Tampilan Visual
+            Tampilan
           </h2>
           <p className="text-xs text-[var(--text-secondary)]">
-            Pilih mode visual yang nyaman untuk lingkungan kerja klinis Anda.
+            Pilih mode tampilan yang paling nyaman untuk Anda.
           </p>
         </div>
 
@@ -107,14 +107,14 @@ export default function SettingsPage() {
             <div className="space-y-1">
               <div className="flex items-center gap-2">
                 <span className="font-bold text-xs text-[var(--text-primary)]">
-                  Mode Terang (Light Editorial)
+                  Mode Terang
                 </span>
                 {theme === 'light' && (
                   <StatusPill status="safe" label="Aktif" size="sm" />
                 )}
               </div>
               <p className="text-[11px] text-[var(--text-secondary)] leading-relaxed">
-                Latar hangat slate bersih (#f8fafc) dengan kontras teks tajam untuk ruangan berpencahayaan standar.
+                Latar terang yang bersih dan nyaman untuk penggunaan di siang hari atau ruangan dengan pencahayaan baik.
               </p>
             </div>
           </div>
@@ -134,14 +134,14 @@ export default function SettingsPage() {
             <div className="space-y-1">
               <div className="flex items-center gap-2">
                 <span className="font-bold text-xs text-[var(--text-primary)]">
-                  Mode Gelap (Clinical Dark)
+                  Mode Gelap
                 </span>
                 {theme === 'dark' && (
                   <StatusPill status="safe" label="Aktif" size="sm" />
                 )}
               </div>
               <p className="text-[11px] text-[var(--text-secondary)] leading-relaxed">
-                Latar deep midnight navy (#0b0f17) yang dirancang khusus untuk mengurangi kelelahan mata di ruangan redup tanpa raw invert.
+                Latar gelap yang dirancang khusus untuk mengurangi kelelahan mata di ruangan redup atau penggunaan malam hari.
               </p>
             </div>
           </div>
@@ -154,11 +154,11 @@ export default function SettingsPage() {
           <div className="flex items-center gap-2">
             <Eye size={18} strokeWidth={1.75} className="text-[var(--brand-clinical)]" />
             <h2 className="text-base font-bold text-[var(--text-primary)]">
-              Kepatuhan Aksesibilitas Web (WCAG AA)
+              Kemudahan Akses
             </h2>
           </div>
           <p className="text-xs text-[var(--text-secondary)]">
-            Standar antarmuka untuk memastikan keterbacaan, operabilitas keyboard, dan ramah pengguna disleksia atau sensitivitas gerak.
+            Fitur yang memastikan aplikasi ini mudah dibaca, mudah digunakan dengan keyboard, dan nyaman untuk semua pengguna.
           </p>
         </div>
 
@@ -167,12 +167,12 @@ export default function SettingsPage() {
           <div className="p-3.5 rounded-md border border-[var(--border-hairline)] bg-[var(--surface-subtle)] flex items-center justify-between">
             <div>
               <span className="font-semibold text-[var(--text-primary)] block">
-                Prefers-Reduced-Motion (Sensitivitas Vestibular)
+                Pengurangan Animasi
               </span>
               <span className="text-[11px] text-[var(--text-secondary)]">
                 {reducedMotion
-                  ? 'Sistem mendeteksi preferensi pengurangan animasi dari sistem operasi Anda (animasi disederhanakan otomatis).'
-                  : 'Animasi transisi beroperasi secara tenang dan halus (150–250ms ease-out).'}
+                  ? 'Perangkat Anda mengaktifkan mode pengurangan animasi. Aplikasi otomatis menyesuaikan.'
+                  : 'Animasi berjalan halus dan ringan. Jika Anda sensitif terhadap gerakan, aktifkan "Kurangi gerakan" di pengaturan perangkat Anda.'}
               </span>
             </div>
             <StatusPill
@@ -188,10 +188,10 @@ export default function SettingsPage() {
               <CheckCircle2 size={16} className="text-[var(--status-safe)] shrink-0 mt-0.5" />
               <div>
                 <span className="font-semibold text-[var(--text-primary)] block">
-                  Kontras Rasio Minimum 4.5:1
+                  Kontras Warna yang Jelas
                 </span>
                 <span className="text-[11px] text-[var(--text-muted)]">
-                  Lulus audit kontras WCAG AA pada seluruh kombinasi teks dan latar belakang.
+                  Semua teks dan latar belakang memenuhi standar keterbacaan minimum agar mudah dibaca oleh siapa saja.
                 </span>
               </div>
             </div>
@@ -200,10 +200,10 @@ export default function SettingsPage() {
               <CheckCircle2 size={16} className="text-[var(--status-safe)] shrink-0 mt-0.5" />
               <div>
                 <span className="font-semibold text-[var(--text-primary)] block">
-                  Target Sentuh Minimal 44px
+                  Tombol Mudah Disentuh
                 </span>
                 <span className="text-[11px] text-[var(--text-muted)]">
-                  Seluruh tombol, navigasi, dan input memenuhi ukuran sentuh minimum ergonomis mobile.
+                  Semua tombol dan input berukuran cukup besar untuk disentuh dengan nyaman di layar ponsel.
                 </span>
               </div>
             </div>
@@ -212,10 +212,10 @@ export default function SettingsPage() {
               <CheckCircle2 size={16} className="text-[var(--status-safe)] shrink-0 mt-0.5" />
               <div>
                 <span className="font-semibold text-[var(--text-primary)] block">
-                  Navigasi Keyboard Penuh
+                  Bisa Digunakan dengan Keyboard
                 </span>
                 <span className="text-[11px] text-[var(--text-muted)]">
-                  Indikator fokus keyboard (:focus-visible) terdefinisi jelas di seluruh elemen interaktif.
+                  Seluruh fitur dapat diakses menggunakan keyboard saja, dengan tanda fokus yang terlihat jelas.
                 </span>
               </div>
             </div>
@@ -224,10 +224,10 @@ export default function SettingsPage() {
               <CheckCircle2 size={16} className="text-[var(--status-safe)] shrink-0 mt-0.5" />
               <div>
                 <span className="font-semibold text-[var(--text-primary)] block">
-                  Tabular Numbers (font-mono)
+                  Angka yang Rapi dan Rata
                 </span>
                 <span className="text-[11px] text-[var(--text-muted)]">
-                  Nomor registrasi BPOM, dosis, waktu, dan statistik menggunakan angka tabular tanpa pergeseran layout.
+                  Nomor izin BPOM, dosis, waktu, dan angka statistik ditampilkan dengan format rapi agar mudah dibandingkan.
                 </span>
               </div>
             </div>
@@ -241,11 +241,11 @@ export default function SettingsPage() {
           <div className="flex items-center gap-2">
             <Server size={18} strokeWidth={1.75} className="text-[var(--brand-clinical)]" />
             <h2 className="text-base font-bold text-[var(--text-primary)]">
-              Koneksi Endpoint FastAPI
+              Koneksi Server
             </h2>
           </div>
           <p className="text-xs text-[var(--text-secondary)]">
-            URL antarmuka pemrograman aplikasi (API) yang digunakan klien frontend untuk inferensi data dan validasi rekam medis.
+            Alamat server yang digunakan aplikasi ini untuk memproses data obat dan menyimpan riwayat Anda.
           </p>
         </div>
 
@@ -264,7 +264,7 @@ export default function SettingsPage() {
               onClick={testConnection}
               isLoading={isTesting}
             >
-              Uji Koneksi Backend
+              Cek Sambungan Server
             </Button>
           </div>
 
@@ -291,11 +291,11 @@ export default function SettingsPage() {
           <div className="flex items-center gap-2">
             <Cpu size={16} strokeWidth={1.75} className="text-[var(--brand-clinical)]" />
             <h3 className="text-sm font-bold text-[var(--text-primary)]">
-              Mesin Ekstraksi Optik (Tesseract OCR + AI Classifier)
+              Teknologi Pembaca Foto Obat (OCR &amp; AI)
             </h3>
           </div>
           <p className="text-xs text-[var(--text-secondary)] leading-relaxed">
-            Sistem menggunakan model ekstraksi karakter optik deterministik untuk memproses nama sediaan obat, nomor batch, dosis, dan etiket izin edar BPOM langsung dari kemasan sediaan fisik.
+            Sistem secara otomatis membaca tulisan pada kemasan obat Anda (seperti nama obat, nomor izin BPOM, dan dosis), lalu mencocokkannya dengan database resmi pemerintah.
           </p>
         </div>
 
@@ -304,11 +304,11 @@ export default function SettingsPage() {
           <div className="flex items-center gap-2">
             <MessageSquare size={16} strokeWidth={1.75} className="text-[var(--brand-clinical)]" />
             <h3 className="text-sm font-bold text-[var(--text-primary)]">
-              Gateway Notifikasi &amp; Penjadwalan Dosis (WhatsApp / Meta API)
+              Pengingat Minum Obat via WhatsApp
             </h3>
           </div>
           <p className="text-xs text-[var(--text-secondary)] leading-relaxed">
-            Pengiriman ringkasan evaluasi sediaan dan pengingat waktu konsumsi obat beroperasi melalui gateway WhatsApp resmi terenkripsi dengan mesin penyesuaian jeda adaptif saat dosis tertunda.
+            Pesan pengingat akan dikirim langsung ke WhatsApp Anda atau keluarga saat tiba waktu minum obat, sehingga tidak ada dosis yang terlewat.
           </p>
         </div>
       </div>

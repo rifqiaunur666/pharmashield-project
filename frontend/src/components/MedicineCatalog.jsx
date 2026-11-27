@@ -264,9 +264,9 @@ export default function MedicineCatalog({ initialSearch = '', onSelectMedicine }
       {/* ── Catalog Content (Table vs Cards) ── */}
       {filteredMedicines.length === 0 ? (
         <EmptyState
-          title="Sediaan Obat Tidak Ditemukan"
-          description={`Tidak ada data sediaan yang cocok dengan kata kunci "${searchQuery}". Silakan coba kata kunci lain atau bersihkan filter pencarian.`}
-          actionLabel="Tampilkan Semua 1.223 Sediaan"
+          title="Obat Tidak Ditemukan"
+          description={`Tidak ada obat yang cocok dengan kata kunci "${searchQuery}". Silakan coba cari dengan nama obat atau kandungan lainnya.`}
+          actionLabel="Tampilkan Semua 1.223 Obat"
           onAction={() => {
             handleQueryChange('');
             handleCategoryChange('all');
@@ -281,12 +281,12 @@ export default function MedicineCatalog({ initialSearch = '', onSelectMedicine }
               <TableHeader>
                 <TableRow>
                   <TableHead className="w-14 text-center">BPOM</TableHead>
-                  <TableHead>Nama Sediaan &amp; Merk</TableHead>
-                  <TableHead>Zat Aktif</TableHead>
-                  <TableHead>Bentuk &amp; Dosis</TableHead>
-                  <TableHead className="w-40">Nomor Registrasi (NIE)</TableHead>
-                  <TableHead className="hidden lg:table-cell">Indikasi Terapi</TableHead>
-                  <TableHead align="right" className="w-24">Monograf</TableHead>
+                  <TableHead>Nama Obat &amp; Merek</TableHead>
+                  <TableHead>Kandungan Aktif</TableHead>
+                  <TableHead>Bentuk &amp; Kekuatan</TableHead>
+                  <TableHead className="w-40">Nomor Izin BPOM</TableHead>
+                  <TableHead className="hidden lg:table-cell">Kegunaan / Khasiat</TableHead>
+                  <TableHead align="right" className="w-24">Detail</TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>

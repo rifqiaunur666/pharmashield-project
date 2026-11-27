@@ -2,6 +2,7 @@
 
 import React, { useState } from 'react';
 import { usePathname } from 'next/navigation';
+import Link from 'next/link';
 import {
   Menu,
   Sun,
@@ -10,20 +11,21 @@ import {
   LogOut,
   FileBadge,
   ChevronDown,
+  Globe,
 } from 'lucide-react';
 import { useSidebar } from './AdminShell';
 import { useAuth } from '@/lib/AuthContext';
 import { useTheme } from '@/lib/ThemeContext';
 
 const PAGE_METADATA = {
-  '/app':          { title: 'Dashboard & Pemindai', breadcrumb: 'Konsol / Pemindai Obat' },
-  '/':             { title: 'Dashboard & Pemindai', breadcrumb: 'Konsol / Pemindai Obat' },
-  '/medicines':    { title: 'Datasheet Obat ID',    breadcrumb: 'Konsol / Datasheet Obat' },
-  '/interactions': { title: 'Uji Interaksi Obat',   breadcrumb: 'Konsol / Interaksi Obat' },
-  '/reminders':    { title: 'Pengingat Jadwal',     breadcrumb: 'Konsol / Jadwal Pasien' },
-  '/history':      { title: 'Riwayat Pemindaian',   breadcrumb: 'Konsol / Log Evaluasi' },
-  '/analytics':    { title: 'Analitik & Distribusi',breadcrumb: 'Konsol / Analitik Data' },
-  '/settings':     { title: 'Pengaturan Sistem',    breadcrumb: 'Konsol / Konfigurasi' },
+  '/app':          { title: 'Pindai Foto Obat',    breadcrumb: 'Pemeriksaan / Ambil Foto' },
+  '/':             { title: 'Halaman Utama',       breadcrumb: 'MedikaGuard ID / Beranda' },
+  '/medicines':    { title: 'Katalog Obat BPOM',   breadcrumb: 'Informasi / Daftar Obat' },
+  '/interactions': { title: 'Cek Campuran Obat',   breadcrumb: 'Pemeriksaan / Bahaya Campuran' },
+  '/reminders':    { title: 'Jadwal Minum Obat',   breadcrumb: 'Pengingat / WhatsApp' },
+  '/history':      { title: 'Riwayat Pemeriksaan', breadcrumb: 'Catatan / Obat Teruji' },
+  '/analytics':    { title: 'Laporan & Statistik', breadcrumb: 'Data / Golongan Obat BPOM' },
+  '/settings':     { title: 'Pengaturan',          breadcrumb: 'Akun & Tampilan' },
 };
 
 export default function TopHeader({ onOpenAuth, onOpenProfile }) {
@@ -83,6 +85,16 @@ export default function TopHeader({ onOpenAuth, onOpenProfile }) {
             <span>Profil Pasien</span>
           </button>
         )}
+
+        {/* Shortcut to Public Website Landing Page */}
+        <Link
+          href="/"
+          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--surface-subtle)] border border-[var(--border-hairline)] min-h-[38px] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--border-focus)]"
+          title="Kembali ke Halaman Utama"
+        >
+          <Globe size={14} strokeWidth={1.75} className="text-[var(--brand-clinical)] shrink-0" />
+          <span className="hidden sm:inline">Halaman Utama</span>
+        </Link>
 
         {/* Theme Toggle (Sun / Moon) */}
         <button

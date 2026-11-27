@@ -85,7 +85,7 @@ export default function AuthModal({ isOpen, onClose, initialMode = 'login', onSu
     setSuccessMsg(null);
 
     if (!validateEmail(email)) {
-      setError('Format email tidak valid (contoh: klinisi@rumah-sakit.id).');
+      setError('Format email tidak valid. Contoh: nama@email.com');
       return;
     }
 
@@ -100,7 +100,7 @@ export default function AuthModal({ isOpen, onClose, initialMode = 'login', onSu
         return;
       }
       if (!acceptTerms) {
-        setError('Anda harus menyetujui kebijakan privasi dan kepatuhan medis.');
+        setError('Anda harus menyetujui kebijakan privasi terlebih dahulu.');
         return;
       }
     }
@@ -122,7 +122,7 @@ export default function AuthModal({ isOpen, onClose, initialMode = 'login', onSu
         setSuccessMsg(res.message || 'Tautan pemulihan akun telah dikirim ke email terdaftar Anda.');
       }
     } catch (err) {
-      setError(err.message || 'Terjadi kendala autentikasi. Silakan periksa kembali kredensial Anda.');
+      setError(err.message || 'Gagal masuk. Silakan periksa kembali email dan kata sandi Anda.');
     } finally {
       setLoading(false);
     }
@@ -147,12 +147,12 @@ export default function AuthModal({ isOpen, onClose, initialMode = 'login', onSu
             </div>
             <div>
               <h3 id="auth-modal-title" className="text-base font-bold text-[var(--text-primary)]">
-                {mode === 'login' && 'Masuk ke MedikaGuard ID'}
-                {mode === 'register' && 'Registrasi Akun Klinis'}
-                {mode === 'forgot' && 'Pemulihan Kata Sandi'}
+                {mode === 'login' && 'Masuk ke Akun Anda'}
+                {mode === 'register' && 'Daftar Akun Baru'}
+                {mode === 'forgot' && 'Lupa Kata Sandi'}
               </h3>
               <p className="text-[11px] text-[var(--text-muted)]">
-                Platform Verifikasi &amp; Keamanan Sediaan Obat
+                Platform Verifikasi &amp; Keamanan Obat
               </p>
             </div>
           </div>
@@ -160,7 +160,7 @@ export default function AuthModal({ isOpen, onClose, initialMode = 'login', onSu
           <button
             onClick={onClose}
             className="p-1.5 text-[var(--text-muted)] hover:text-[var(--text-primary)] hover:bg-[var(--surface-subtle)] rounded-md transition-colors"
-            aria-label="Tutup jendela autentikasi"
+            aria-label="Tutup"
           >
             <X size={18} strokeWidth={2} />
           </button>
@@ -171,8 +171,8 @@ export default function AuthModal({ isOpen, onClose, initialMode = 'login', onSu
           <div className="rounded-md border border-amber-200 bg-amber-50 dark:border-amber-800 dark:bg-amber-950/40 p-3 text-xs text-amber-700 dark:text-amber-300 flex items-start gap-2">
             <WifiOff size={15} strokeWidth={2} className="mt-0.5 shrink-0" />
             <span>
-              Server backend tidak aktif saat ini. Autentikasi memerlukan server lokal yang berjalan.
-              Jalankan <code className="font-mono bg-amber-100 dark:bg-amber-900 px-1 rounded">.\start-all.ps1</code> pada mesin lokal terlebih dahulu.
+              Server sedang tidak aktif. Fitur masuk dan daftar memerlukan server yang berjalan.
+              Jalankan <code className="font-mono bg-amber-100 dark:bg-amber-900 px-1 rounded">.\start-all.ps1</code> di komputer Anda terlebih dahulu.
             </span>
           </div>
         )}
@@ -199,7 +199,7 @@ export default function AuthModal({ isOpen, onClose, initialMode = 'login', onSu
           {mode === 'register' && (
             <div className="space-y-1">
               <label className="font-semibold text-[var(--text-primary)]">
-                Nama Lengkap / Tenaga Kesehatan
+                Nama Lengkap
               </label>
               <Input
                 type="text"
@@ -207,7 +207,7 @@ export default function AuthModal({ isOpen, onClose, initialMode = 'login', onSu
                 autoComplete="name"
                 value={fullName}
                 onChange={(e) => setFullName(e.target.value)}
-                placeholder="Nama Lengkap Anda"
+                placeholder="Nama lengkap Anda"
                 leftIcon={<User size={15} strokeWidth={1.75} />}
               />
             </div>
@@ -216,7 +216,7 @@ export default function AuthModal({ isOpen, onClose, initialMode = 'login', onSu
           {/* Email */}
           <div className="space-y-1">
             <label className="font-semibold text-[var(--text-primary)]">
-              Alamat Email Terdaftar
+              Alamat Email
             </label>
             <Input
               type="email"
@@ -281,7 +281,7 @@ export default function AuthModal({ isOpen, onClose, initialMode = 'login', onSu
                   onChange={(e) => setAcceptTerms(e.target.checked)}
                   className="rounded border-[var(--border-hairline)] text-[var(--brand-clinical)] focus:ring-[var(--border-focus)]"
                 />
-                <span>Saya menyetujui Kebijakan Privasi &amp; Standar Evaluasi MedikaGuard ID.</span>
+                <span>Saya menyetujui Kebijakan Privasi MedikaGuard ID.</span>
               </label>
             </>
           )}
@@ -311,7 +311,7 @@ export default function AuthModal({ isOpen, onClose, initialMode = 'login', onSu
               {loading
                 ? 'Memproses...'
                 : mode === 'login'
-                ? 'Masuk ke Konsol'
+                ? 'Masuk'
                 : mode === 'register'
                 ? 'Daftar Akun'
                 : 'Kirim Tautan Pemulihan'}

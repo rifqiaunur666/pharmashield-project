@@ -42,13 +42,13 @@ function PublicLandingNavbar({ onOpenAuth }) {
 
         <nav className="hidden md:flex items-center gap-6 text-xs font-medium text-[var(--text-secondary)]">
           <a href="#fitur" className="hover:text-[var(--text-primary)] transition-colors">
-            Fitur Klinis
+            Fitur Utama
           </a>
           <a href="#metodologi" className="hover:text-[var(--text-primary)] transition-colors">
-            Metodologi &amp; DOEN
+            Sumber Data
           </a>
           <a href="#alur-verifikasi" className="hover:text-[var(--text-primary)] transition-colors">
-            Alur Verifikasi
+            Cara Pakai
           </a>
           <a href="#faq" className="hover:text-[var(--text-primary)] transition-colors">
             Pemberitahuan Medis
@@ -73,7 +73,7 @@ function PublicLandingNavbar({ onOpenAuth }) {
             href="/app"
             className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-md text-xs font-semibold bg-[var(--brand-clinical)] text-white hover:bg-[var(--brand-clinical-hover)] min-h-[38px] transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--border-focus)] dark:text-[#0b0f17]"
           >
-            <span>Buka Konsol</span>
+            <span>Mulai Periksa Obat</span>
             <ArrowRight size={14} strokeWidth={2} />
           </Link>
         </div>
@@ -85,7 +85,7 @@ function PublicLandingNavbar({ onOpenAuth }) {
 // ─── Inner Shell Component ────────────────────────────────────────────────────
 function AdminShellInner({ children }) {
   const pathname = usePathname();
-  const isLandingPage = pathname === '/';
+  const isLandingPage = !pathname || pathname === '/' || pathname.replace(/\/$/, '') === '';
 
   const [collapsed, setCollapsed] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -131,20 +131,20 @@ function AdminShellInner({ children }) {
               <div className="space-y-1.5">
                 <div className="flex items-center gap-2">
                   <span className="font-bold text-sm text-[var(--text-primary)]">MedikaGuard ID</span>
-                  <span className="text-[11px] text-[var(--text-muted)]">— Standar Klinis Keamanan Sediaan Farmasi</span>
+                  <span className="text-[11px] text-[var(--text-muted)]">— Layanan Cek Keamanan &amp; Izin Resmi Obat</span>
                 </div>
                 <p className="text-[11px] text-[var(--text-muted)] max-w-2xl leading-relaxed">
-                  Pemberitahuan Klinis: Hasil evaluasi inferensi cerdas dan pemindaian OCR kemasan ini ditujukan untuk sarana skrining dan edukasi pendukung. Informasi ini bukan diagnosis medis, resep, atau pengganti nasihat dokter dan apoteker berlisensi.
+                  Pemberitahuan: Informasi pada MedikaGuard ID bersumber dari data resmi pemerintah dan ditujukan sebagai alat bantu informasi awal. Layanan ini bukan pengganti diagnosis medis, resep, atau pemeriksaan langsung oleh dokter atau apoteker.
                 </p>
               </div>
 
               <div className="shrink-0 text-left md:text-right text-[11px] text-[var(--text-muted)] space-y-1">
-                <p className="font-medium text-[var(--text-primary)]">Koleksi Data Rujukan Resmi:</p>
+                <p className="font-medium text-[var(--text-primary)]">Data Rujukan Resmi:</p>
                 <p className="font-mono text-[10px] text-[var(--text-secondary)]">
-                  Daftar Obat Esensial Nasional (DOEN) Kemenkes RI
+                  Badan Pengawas Obat dan Makanan (BPOM) RI
                 </p>
                 <p className="font-mono text-[10px] text-[var(--text-secondary)]">
-                  Direktori Registrasi Badan Pengawas Obat &amp; Makanan (BPOM) RI
+                  Daftar Obat Esensial Nasional (DOEN) Kemenkes RI
                 </p>
               </div>
             </div>

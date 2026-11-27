@@ -212,16 +212,16 @@ export default function CameraScanner({
         <div>
           <div className="flex items-center gap-2">
             <h2 className="text-lg font-bold text-[var(--text-primary)]">
-              Pemindaian Kemasan Obat
+              Foto Kemasan Obat
             </h2>
             <StatusPill
               status={isLoading ? 'info' : selectedImage ? 'caution' : 'safe'}
-              label={isLoading ? 'Mengevaluasi' : selectedImage ? 'Pratinjau Foto' : 'Siap Memindai'}
+              label={isLoading ? 'Memeriksa...' : selectedImage ? 'Foto Terpilih' : 'Kamera Siap'}
               size="sm"
             />
           </div>
           <p className="text-xs text-[var(--text-secondary)] mt-0.5">
-            Gunakan kamera untuk membidik teks etiket kemasan atau unggah foto dari perangkat.
+            Arahkan kamera ke tulisan nama obat atau pilih foto dari HP/laptop Anda.
           </p>
         </div>
 
@@ -241,7 +241,7 @@ export default function CameraScanner({
               }`}
             >
               <Camera size={14} strokeWidth={1.75} />
-              <span>Kamera Langsung</span>
+              <span>Gunakan Kamera</span>
             </button>
             <button
               type="button"
@@ -256,7 +256,7 @@ export default function CameraScanner({
               }`}
             >
               <Upload size={14} strokeWidth={1.75} />
-              <span>Unggah Berkas</span>
+              <span>Unggah Foto</span>
             </button>
           </div>
         )}
@@ -320,10 +320,10 @@ export default function CameraScanner({
 
                 <div className="space-y-1 max-w-sm">
                   <h3 className="text-sm font-bold text-slate-100">
-                    Menjalankan Evaluasi Keamanan Sediaan
+                    Sedang Memeriksa Kemasan Obat
                   </h3>
                   <p className="text-xs text-slate-400">
-                    Mengekstrak karakter optik (OCR) kemasan dan memvalidasi izin edar BPOM RI...
+                    Membaca tulisan pada kemasan dan mencocokkan izin edar resmi BPOM...
                   </p>
                 </div>
 
@@ -331,15 +331,15 @@ export default function CameraScanner({
                 <div className="w-full max-w-xs space-y-2 text-left bg-slate-900/90 p-3 rounded-md border border-slate-800 text-[11px] font-mono">
                   <div className="flex items-center gap-2 text-teal-300">
                     <span className="w-1.5 h-1.5 rounded-full bg-teal-400 animate-ping" />
-                    <span>01. Ekstraksi Teks Etiket &amp; NIE BPOM</span>
+                    <span>01. Membaca Nama Obat &amp; No. Izin BPOM</span>
                   </div>
                   <div className="flex items-center gap-2 text-slate-400">
                     <span className="w-1.5 h-1.5 rounded-full bg-slate-600" />
-                    <span>02. Validasi Silang Registri DOEN</span>
+                    <span>02. Mengecek Database Resmi Pemerintah</span>
                   </div>
                   <div className="flex items-center gap-2 text-slate-400">
                     <span className="w-1.5 h-1.5 rounded-full bg-slate-600" />
-                    <span>03. Skrining Interaksi &amp; Alergi Pasien</span>
+                    <span>03. Memastikan Aman dari Riwayat Alergi</span>
                   </div>
                 </div>
               </div>
@@ -452,7 +452,7 @@ export default function CameraScanner({
               className="text-xs font-medium text-[var(--text-secondary)] hover:text-[var(--brand-clinical)] transition-colors flex items-center gap-1.5"
             >
               <Search size={14} strokeWidth={1.75} />
-              <span>Masukkan Nama Sediaan Secara Manual</span>
+              <span>Atau Cari Nama Obat Secara Manual</span>
             </button>
           )}
         </div>
@@ -479,7 +479,7 @@ export default function CameraScanner({
                 rightIcon={<ArrowRight size={15} strokeWidth={2} />}
                 className="flex-1 sm:flex-none"
               >
-                Mulai Evaluasi Klinis
+                Periksa Keamanan Obat Ini
               </Button>
             </>
           ) : mode === 'camera' ? (
@@ -491,7 +491,7 @@ export default function CameraScanner({
               leftIcon={<Camera size={16} strokeWidth={2} />}
               className="w-full sm:w-auto"
             >
-              Bidik &amp; Simpan Foto
+              Ambil Foto Kemasan
             </Button>
           ) : (
             <Button
@@ -501,7 +501,7 @@ export default function CameraScanner({
               leftIcon={<Upload size={16} strokeWidth={1.75} />}
               className="w-full sm:w-auto"
             >
-              Pilih Berkas Foto
+              Pilih Foto dari HP/Laptop
             </Button>
           )}
         </div>

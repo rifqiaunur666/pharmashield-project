@@ -17,19 +17,21 @@ import {
   Search,
   Shield,
   Check,
+  Globe,
 } from 'lucide-react';
 import { useSidebar } from './AdminShell';
 import { useAccessibility } from '@/lib/AccessibilityContext';
 
 // ─── Clean Navigation Items (Zero Decorative Badges) ──────────────────────────
 const NAV_ITEMS = [
-  { href: '/app',          label: 'Dashboard & Pemindai', Icon: ScanLine          },
-  { href: '/medicines',    label: 'Datasheet Obat ID',    Icon: BookOpen          },
-  { href: '/interactions', label: 'Uji Interaksi Obat',   Icon: GitCompare        },
-  { href: '/reminders',    label: 'Pengingat Obat',       Icon: Bell              },
-  { href: '/history',      label: 'Riwayat Pemindaian',   Icon: History           },
-  { href: '/analytics',    label: 'Analitik & Distribusi',Icon: BarChart2         },
-  { href: '/settings',     label: 'Pengaturan Sistem',    Icon: Settings          },
+  { href: '/',             label: 'Halaman Utama',        Icon: Globe             },
+  { href: '/app',          label: 'Pindai Foto Obat',     Icon: ScanLine          },
+  { href: '/medicines',    label: 'Katalog Obat BPOM',    Icon: BookOpen          },
+  { href: '/interactions', label: 'Cek Campuran Obat',    Icon: GitCompare        },
+  { href: '/reminders',    label: 'Jadwal Minum Obat',    Icon: Bell              },
+  { href: '/history',      label: 'Riwayat Pemeriksaan',  Icon: History           },
+  { href: '/analytics',    label: 'Laporan & Statistik',  Icon: BarChart2         },
+  { href: '/settings',     label: 'Pengaturan',           Icon: Settings          },
 ];
 
 // ─── Single Nav Item ──────────────────────────────────────────────────────────

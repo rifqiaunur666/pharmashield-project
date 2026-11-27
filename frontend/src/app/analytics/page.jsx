@@ -147,42 +147,42 @@ export default function AnalyticsPage() {
   return (
     <div className="space-y-8 animate-fade-in">
       <PageHeader
-        title="Analitik &amp; Distribusi Regulasi Sediaan"
-        description="Pemetaan presisi hasil evaluasi keamanan sediaan farmasi teruji, tren volume pemindaian, dan sebaran klasifikasi regulasi resmi BPOM RI."
+        title="Laporan &amp; Statistik Obat"
+        description="Ringkasan hasil pemeriksaan obat Anda dan data golongan obat resmi dari BPOM RI."
         breadcrumbs={[
-          { label: 'Konsol', href: '/app' },
-          { label: 'Analitik & Grafik' },
+          { label: 'Beranda', href: '/app' },
+          { label: 'Laporan & Statistik' },
         ]}
       />
 
       {/* ── Metric Summary Grid ── */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         <StatBlock
-          label="Total Log Pemindaian"
+          label="Total Obat Diperiksa"
           value={hasData ? totalScans : null}
-          unit="evaluasi"
-          caption={hasData ? 'Rekam jejak evaluasi terenkripsi' : 'Belum ada rekam pemindaian'}
+          unit="obat"
+          caption={hasData ? 'Tersimpan di riwayat Anda' : 'Belum ada obat yang diperiksa'}
           icon={<Activity size={16} strokeWidth={1.75} />}
         />
         <StatBlock
-          label="Rasio Kelayakan Konsumsi"
+          label="Persentase Obat Aman"
           value={hasData ? `${safePct}%` : null}
-          caption={hasData ? `${safeCount} dari ${totalScans} sediaan aman` : 'Memerlukan pemindaian pertama'}
+          caption={hasData ? `${safeCount} dari ${totalScans} obat aman diminum` : 'Periksa obat pertama Anda'}
           intent={safePct >= 80 ? 'safe' : safePct > 0 ? 'caution' : 'default'}
           icon={<ShieldCheck size={16} strokeWidth={1.75} />}
         />
         <StatBlock
-          label="Direktori Terindeks BPOM"
+          label="Katalog Resmi BPOM"
           value={TOTAL_BPOM_REGULATORY}
-          unit="sediaan"
-          caption="Standar registrasi DOEN & BPOM"
+          unit="obat"
+          caption="Standar resmi DOEN & BPOM"
           icon={<BookOpen size={16} strokeWidth={1.75} />}
         />
         <StatBlock
           label="Proporsi Obat Keras (K)"
           value="67.2%"
-          unit={`${BPOM_REGULATORY_BENCHMARK[0].count} sediaan`}
-          caption="Wajib resep & pengawasan medis"
+          unit={`${BPOM_REGULATORY_BENCHMARK[0].count} obat`}
+          caption="Wajib resep dan anjuran dokter"
           intent="caution"
           icon={<AlertTriangle size={16} strokeWidth={1.75} />}
         />
@@ -193,10 +193,10 @@ export default function AnalyticsPage() {
         {/* Left: AI Status Distribution (Stacked Bar & Donut) */}
         <div className="lg:col-span-7">
           <ChartWrapper
-            title="Distribusi Status Evaluasi AI"
-            subtitle="Rasio klasifikasi keamanan sediaan obat yang telah dipindai dan diverifikasi sistem."
+            title="Hasil Pemeriksaan Obat Anda"
+            subtitle="Perbandingan obat yang aman diminum, perlu perhatian resep dokter, atau berisiko."
             isEmpty={!hasData}
-            emptyText="Belum ada riwayat pemindaian. Lakukan pemindaian kemasan obat di konsol untuk memetakan status keamanan secara otomatis."
+            emptyText="Belum ada riwayat pemeriksaan obat. Foto kemasan obat Anda untuk melihat ringkasan keamanan di sini."
           >
             {hasData && (
               <div className="space-y-6 py-2">
@@ -204,10 +204,10 @@ export default function AnalyticsPage() {
                 <div className="space-y-2">
                   <div className="flex items-center justify-between text-xs text-[var(--text-secondary)]">
                     <span className="font-semibold text-[var(--text-primary)]">
-                      Komposisi Kelayakan Sediaan
+                      Komposisi Keamanan Obat
                     </span>
                     <span className="font-mono tabular-nums text-[11px]">
-                      {totalScans} Total Sediaan Teruji
+                      {totalScans} Total Obat Diperiksa
                     </span>
                   </div>
 
@@ -221,21 +221,21 @@ export default function AnalyticsPage() {
                       <div
                         style={{ width: `${safePct}%` }}
                         className="h-full bg-[var(--status-safe)] transition-all duration-500 relative group cursor-pointer"
-                        title={`Aman Dikonsumsi: ${safeCount} (${safePct}%)`}
+                        title={`Aman Diminum: ${safeCount} (${safePct}%)`}
                       />
                     )}
                     {warningCount > 0 && (
                       <div
                         style={{ width: `${warnPct}%` }}
                         className="h-full bg-[var(--status-caution)] transition-all duration-500 relative group cursor-pointer"
-                        title={`Perhatian Khusus: ${warningCount} (${warnPct}%)`}
+                        title={`Perlu Resep Dokter: ${warningCount} (${warnPct}%)`}
                       />
                     )}
                     {dangerCount > 0 && (
                       <div
                         style={{ width: `${dangPct}%` }}
                         className="h-full bg-[var(--status-risk)] transition-all duration-500 relative group cursor-pointer"
-                        title={`Kontraindikasi: ${dangerCount} (${dangPct}%)`}
+                        title={`Berbahaya / Dihindari: ${dangerCount} (${dangPct}%)`}
                       />
                     )}
                   </div>
@@ -252,7 +252,7 @@ export default function AnalyticsPage() {
                     </div>
                     <div className="flex items-center gap-1.5">
                       <span className="w-2.5 h-2.5 rounded-xs bg-[var(--status-risk)] shrink-0" />
-                      <span className="text-[var(--text-secondary)]">Kontraindikasi ({dangPct}%)</span>
+                      <span className="text-[var(--text-secondary)]">Bahaya ({dangPct}%)</span>
                     </div>
                   </div>
                 </div>
@@ -317,7 +317,7 @@ export default function AnalyticsPage() {
                         {safePct}%
                       </span>
                       <span className="text-[10px] font-semibold uppercase tracking-wider text-[var(--status-safe)]">
-                        Layak
+                        Aman
                       </span>
                     </div>
                   </div>
@@ -328,11 +328,11 @@ export default function AnalyticsPage() {
                       <div className="flex items-center gap-2">
                         <span className="w-2 h-2 rounded-full bg-[var(--status-safe)]" />
                         <span className="font-medium text-[var(--text-primary)]">
-                          Aman Dikonsumsi
+                          Aman Diminum
                         </span>
                       </div>
                       <span className="font-mono font-semibold tabular-nums text-[var(--text-primary)]">
-                        {safeCount} sediaan ({safePct}%)
+                        {safeCount} obat ({safePct}%)
                       </span>
                     </div>
 
@@ -340,11 +340,11 @@ export default function AnalyticsPage() {
                       <div className="flex items-center gap-2">
                         <span className="w-2 h-2 rounded-full bg-[var(--status-caution)]" />
                         <span className="font-medium text-[var(--text-primary)]">
-                          Perhatian Khusus / Resep
+                          Perlu Resep / Aturan Dokter
                         </span>
                       </div>
                       <span className="font-mono font-semibold tabular-nums text-[var(--text-primary)]">
-                        {warningCount} sediaan ({warnPct}%)
+                        {warningCount} obat ({warnPct}%)
                       </span>
                     </div>
 
@@ -352,11 +352,11 @@ export default function AnalyticsPage() {
                       <div className="flex items-center gap-2">
                         <span className="w-2 h-2 rounded-full bg-[var(--status-risk)]" />
                         <span className="font-medium text-[var(--text-primary)]">
-                          Kontraindikasi / Alergi
+                          Berbahaya / Ada Risiko Alergi
                         </span>
                       </div>
                       <span className="font-mono font-semibold tabular-nums text-[var(--text-primary)]">
-                        {dangerCount} sediaan ({dangPct}%)
+                        {dangerCount} obat ({dangPct}%)
                       </span>
                     </div>
                   </div>
@@ -366,7 +366,7 @@ export default function AnalyticsPage() {
                 <p className="text-[11px] text-[var(--text-muted)] flex items-center gap-1.5 pt-1">
                   <Info size={13} className="shrink-0" />
                   <span>
-                    Sumber data: Log evaluasi inferensi OCR &amp; riwayat pasien tersimpan.
+                    Sumber data: Riwayat pemeriksaan foto obat di akun Anda.
                   </span>
                 </p>
               </div>
@@ -377,16 +377,16 @@ export default function AnalyticsPage() {
         {/* Right: Scan Volume Trends (7-Day Bar Chart) */}
         <div className="lg:col-span-5">
           <ChartWrapper
-            title="Tren Aktivitas Pemindaian"
-            subtitle="Volume evaluasi sediaan farmasi dalam rentang 7 hari terakhir."
+            title="Aktivitas Pemeriksaan Mingguan"
+            subtitle="Jumlah obat yang Anda periksa dalam 7 hari terakhir."
           >
             <div className="space-y-4 py-2">
               {/* SVG Accessible Bar Chart */}
               <div className="relative pt-6 pb-2">
                 {/* Y-axis indicator */}
                 <div className="flex justify-between items-center text-[10px] font-mono text-[var(--text-muted)] border-b border-dashed border-[var(--border-hairline)] pb-1">
-                  <span>Maks: {scanTrendData.maxCount} evaluasi</span>
-                  <span>Skala Harian</span>
+                  <span>Maks: {scanTrendData.maxCount} obat</span>
+                  <span>Hari Ini</span>
                 </div>
 
                 <div className="h-36 flex items-end justify-between gap-2 pt-4 px-1">
@@ -407,7 +407,7 @@ export default function AnalyticsPage() {
                         {/* Tooltip on hover */}
                         {isHovered && (
                           <div className="absolute -top-9 z-20 px-2 py-1 bg-slate-900 text-white text-[10px] rounded shadow-md whitespace-nowrap pointer-events-none font-mono">
-                            {item.date}: {item.count} scan
+                            {item.date}: {item.count} obat
                           </div>
                         )}
 
@@ -438,7 +438,7 @@ export default function AnalyticsPage() {
                   <span>Periode: 7 Hari Terakhir</span>
                 </span>
                 <span className="font-mono tabular-nums">
-                  Total: {historyItems.length} scan
+                  Total: {historyItems.length} obat diperiksa
                 </span>
               </div>
             </div>
@@ -451,15 +451,15 @@ export default function AnalyticsPage() {
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-[var(--border-hairline)] pb-3">
           <div>
             <h2 className="text-lg font-bold text-[var(--text-primary)] tracking-tight">
-              Distribusi Klasifikasi Regulasi BPOM RI
+              Golongan Obat Resmi BPOM RI
             </h2>
             <p className="text-xs text-[var(--text-secondary)]">
-              Pemetaan proporsi sediaan obat nasional berdasarkan kategori izin edar resmi dan regulasi penyerahan resep.
+              Mengenal tanda lingkaran pada kemasan obat dan aturan pembeliannya di apotek.
             </p>
           </div>
 
           <div className="text-[11px] font-mono text-[var(--text-muted)]">
-            Basis Terdaftar: <strong className="text-[var(--text-primary)]">1.223 Sediaan</strong> (DOEN 2024 &amp; BPOM RI)
+            Total Terdaftar: <strong className="text-[var(--text-primary)]">1.223 Obat</strong> (DOEN &amp; BPOM RI)
           </div>
         </div>
 
@@ -480,7 +480,7 @@ export default function AnalyticsPage() {
                   </div>
                   <div className="flex items-center gap-2">
                     <span className="font-mono font-bold text-[var(--text-primary)] tabular-nums">
-                      {cat.count} sediaan
+                      {cat.count} obat
                     </span>
                     <span className="text-[11px] font-mono text-[var(--text-muted)]">
                       ({cat.percentage}%)
@@ -500,13 +500,13 @@ export default function AnalyticsPage() {
 
           <p className="text-[11px] text-[var(--text-muted)] pt-2 border-t border-[var(--border-hairline)] flex items-center justify-between">
             <span>
-              Keterangan: Lambang resmi mengacu pada Peraturan Kepala BPOM RI tentang Penandaan Obat.
+              Keterangan: Lambang resmi sesuai standar penandaan obat dari Badan Pengawas Obat dan Makanan (BPOM) RI.
             </span>
             <Link
               href="/medicines"
               className="text-[var(--brand-clinical)] hover:underline inline-flex items-center gap-1 font-medium"
             >
-              <span>Buka Katalog Sediaan</span>
+              <span>Buka Katalog Obat</span>
               <ArrowRight size={12} strokeWidth={2} />
             </Link>
           </p>
@@ -517,12 +517,12 @@ export default function AnalyticsPage() {
           <Table>
             <TableHeader>
               <TableRow>
-                <TableHead className="w-16">Lambang</TableHead>
+                <TableHead className="w-16">Tanda</TableHead>
                 <TableHead>Golongan Obat</TableHead>
-                <TableHead>Ketentuan Penyerahan</TableHead>
-                <TableHead className="text-right">Jumlah Sediaan</TableHead>
-                <TableHead className="text-right">Porsi Katalog</TableHead>
-                <TableHead>Keterangan Signage</TableHead>
+                <TableHead>Aturan Pembelian</TableHead>
+                <TableHead className="text-right">Jumlah Terdaftar</TableHead>
+                <TableHead className="text-right">Porsi</TableHead>
+                <TableHead>Keterangan Simbol</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>

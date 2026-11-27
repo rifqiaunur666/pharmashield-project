@@ -7,8 +7,8 @@ import MedicineCatalog from '@/components/MedicineCatalog';
 import { PageHeader } from '@/components/ui';
 
 export const metadata = {
-  title: 'Datasheet Obat Indonesia — MedikaGuard ID',
-  description: 'Direktori sediaan obat esensial dan referensi klinis resmi BPOM RI dan DOEN Kemenkes RI.',
+  title: 'Katalog Obat Resmi BPOM — MedikaGuard ID',
+  description: 'Daftar obat resmi, aturan pakai, kandungan, dan nomor izin edar BPOM RI & Kemenkes RI.',
 };
 
 export default function MedicinesPage({ searchParams }) {
@@ -17,11 +17,11 @@ export default function MedicinesPage({ searchParams }) {
   return (
     <div className="space-y-6 animate-fade-in">
       <PageHeader
-        title="Datasheet Obat &amp; Direktori Sediaan Nasional"
-        description="Basis data sediaan obat esensial terkurasi berdasarkan Daftar Obat Esensial Nasional (DOEN) Kemenkes RI dan izin edar resmi BPOM RI."
+        title="Katalog Obat &amp; Informasi BPOM"
+        description="Cari informasi resmi mengenai kegunaan, aturan minum, dosis, dan nomor izin edar obat sesuai data BPOM dan Kementerian Kesehatan RI."
         breadcrumbs={[
-          { label: 'Konsol', href: '/app' },
-          { label: 'Datasheet Obat ID' },
+          { label: 'Beranda', href: '/app' },
+          { label: 'Katalog Obat' },
         ]}
       />
 

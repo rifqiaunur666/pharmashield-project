@@ -20,9 +20,9 @@ const getBaseUrl = () => {
 function handleNetworkError(err, context = '') {
   if (err instanceof TypeError && err.message.toLowerCase().includes('fetch')) {
     throw new Error(
-      'Server backend tidak dapat dijangkau. ' +
+      'Tidak dapat terhubung ke server. ' +
       (context ? `(${context}) ` : '') +
-      'Pastikan server lokal sedang berjalan, atau hubungi administrator sistem.'
+      'Pastikan koneksi internet Anda aktif, atau coba lagi nanti.'
     );
   }
   throw err;

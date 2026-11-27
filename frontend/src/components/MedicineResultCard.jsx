@@ -64,32 +64,32 @@ export default function MedicineResultCard({
   const stateConfigs = {
     green: {
       statusType: 'safe',
-      title: 'Sediaan Terverifikasi — Layak Konsumsi Sesuai Dosis',
-      sub: 'Kemasan terverifikasi resmi dan tidak terdeteksi riwayat alergi atau kontraindikasi pada rekam medis Anda.',
+      title: 'Obat Terdaftar Resmi — Aman Diminum Sesuai Aturan Pakai',
+      sub: 'Kemasan obat asli terdaftar di BPOM dan tidak ditemukan catatan alergi pada riwayat kesehatan Anda.',
       border: 'border-[var(--status-safe-border)]',
       bg: 'bg-[var(--status-safe-bg)]',
       text: 'text-[var(--status-safe)]',
     },
     yellow: {
       statusType: 'caution',
-      title: 'Perhatian Khusus / Pengawasan Dosis Diperlukan',
-      sub: 'Terdapat catatan perhatian medis: golongan Obat Keras (K), anjuran resep apoteker/dokter, atau potensi interaksi ringan.',
+      title: 'Perlu Perhatian — Wajib Sesuai Resep & Anjuran Dokter',
+      sub: 'Obat ini termasuk golongan Obat Keras atau memerlukan dosis khusus dari dokter dan apoteker.',
       border: 'border-[var(--status-caution-border)]',
       bg: 'bg-[var(--status-caution-bg)]',
       text: 'text-[var(--status-caution)]',
     },
     red: {
       statusType: 'risk',
-      title: 'Kontraindikasi Terdeteksi — Tunda Penggunaan',
-      sub: 'Ditemukan potensi konflik keselamatan: riwayat alergi pasien atau kontraindikasi aktif dengan obat lain yang sedang dikonsumsi.',
+      title: 'Peringatan Bahaya — Sebaiknya Jangan Diminum Dulu',
+      sub: 'Ditemukan risiko alergi atau kemungkinan bahaya jika diminum bersama obat lain yang sedang Anda konsumsi.',
       border: 'border-[var(--status-risk-border)]',
       bg: 'bg-[var(--status-risk-bg)]',
       text: 'text-[var(--status-risk)]',
     },
     gray: {
       statusType: 'neutral',
-      title: 'Identitas Sediaan Belum Dapat Divalidasi Sempurna',
-      sub: 'Teks kemasan fisik kurang terbaca atau tidak cocok dengan direktori resmi. Gunakan pencarian manual di katalog DOEN.',
+      title: 'Foto Kurang Jelas — Belum Dapat Dipastikan',
+      sub: 'Tulisan pada kemasan agak buram atau terpotong. Silakan ambil foto ulang dengan cahaya yang lebih terang.',
       border: 'border-[var(--border-hairline)]',
       bg: 'bg-[var(--surface-subtle)]',
       text: 'text-[var(--text-secondary)]',
@@ -238,16 +238,16 @@ export default function MedicineResultCard({
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
           <div className="p-4 rounded-md border border-[var(--border-hairline)] bg-[var(--surface-subtle)] space-y-1.5">
             <span className="font-semibold text-[var(--text-primary)] uppercase tracking-wide text-[10px]">
-              Indikasi Medis &amp; Kegunaan Terverifikasi
+              Kegunaan &amp; Khasiat Obat
             </span>
             <p className="text-[var(--text-secondary)] leading-relaxed">
-              {result.purpose || 'Informasi indikasi umum sediaan.'}
+              {result.purpose || 'Informasi kegunaan umum obat.'}
             </p>
           </div>
 
           <div className="p-4 rounded-md border border-[var(--border-hairline)] bg-[var(--surface-subtle)] space-y-1.5">
             <span className="font-semibold text-[var(--text-primary)] uppercase tracking-wide text-[10px]">
-              Aturan Penggunaan &amp; Anjuran Dosis
+              Aturan Minum &amp; Dosis
             </span>
             <p className="text-[var(--text-secondary)] leading-relaxed">
               {result.usage || result.recommendation || 'Gunakan sesuai anjuran tertulis dokter atau apoteker.'}
@@ -260,7 +260,7 @@ export default function MedicineResultCard({
           <div className="p-4 rounded-md border border-[var(--border-hairline)] bg-[var(--surface-subtle)] space-y-2">
             <div className="flex items-center gap-1.5 text-[10px] uppercase font-semibold text-[var(--text-primary)]">
               <FlaskConical size={13} strokeWidth={1.75} className="text-[var(--brand-clinical)]" />
-              <span>Zat Aktif &amp; Komposisi</span>
+              <span>Kandungan Obat</span>
             </div>
             <div className="flex flex-wrap gap-1.5">
               {result.ingredients?.length > 0 ? (
@@ -274,7 +274,7 @@ export default function MedicineResultCard({
                 ))
               ) : (
                 <span className="text-[var(--text-muted)] italic">
-                  Lihat komposisi lengkap pada brosur kemasan.
+                  Lihat komposisi lengkap pada kemasan.
                 </span>
               )}
             </div>
@@ -283,10 +283,10 @@ export default function MedicineResultCard({
           <div className="p-4 rounded-md border border-[var(--border-hairline)] bg-[var(--surface-subtle)] space-y-2">
             <div className="flex items-center gap-1.5 text-[10px] uppercase font-semibold text-[var(--text-primary)]">
               <Package size={13} strokeWidth={1.75} className="text-[var(--brand-clinical)]" />
-              <span>Instruksi Penyimpanan</span>
+              <span>Cara Menyimpan Obat</span>
             </div>
             <p className="text-[var(--text-secondary)] leading-relaxed">
-              {result.storageInfo || 'Simpan di tempat kering dan sejuk di bawah 30°C, terlindung dari paparan sinar matahari langsung.'}
+              {result.storageInfo || 'Simpan di tempat kering dan sejuk di bawah 30°C, hindari terkena sinar matahari langsung.'}
             </p>
           </div>
         </div>
@@ -296,7 +296,7 @@ export default function MedicineResultCard({
           {result.sideEffects?.length > 0 && (
             <div className="p-4 rounded-md border border-[var(--border-hairline)] bg-[var(--surface-subtle)] space-y-1.5">
               <span className="font-semibold text-[var(--text-primary)] uppercase tracking-wide text-[10px]">
-                Efek Samping Umum
+                Efek Samping yang Mungkin Terjadi
               </span>
               <ul className="list-disc pl-4 space-y-1 text-[var(--text-secondary)]">
                 {result.sideEffects.map((ef, i) => (
@@ -309,7 +309,7 @@ export default function MedicineResultCard({
           {result.contraindications?.length > 0 && (
             <div className="p-4 rounded-md border border-[var(--status-risk-border)] bg-[var(--status-risk-bg)] space-y-1.5">
               <span className="font-semibold text-[var(--status-risk)] uppercase tracking-wide text-[10px]">
-                Parameter Kontraindikasi
+                Kondisi yang Dilarang Minum Obat Ini
               </span>
               <ul className="list-disc pl-4 space-y-1 text-[var(--status-risk)] font-medium">
                 {result.contraindications.map((ci, i) => (
@@ -391,7 +391,7 @@ export default function MedicineResultCard({
           </div>
 
           <div className="p-3 rounded-md border border-[var(--border-hairline)] bg-[var(--surface-subtle)] space-y-1">
-            <span className="text-[10px] text-[var(--text-muted)] uppercase font-semibold">3. Skrining Alergi</span>
+            <span className="text-[10px] text-[var(--text-muted)] uppercase font-semibold">3. Pengecekan Alergi</span>
             <div className="flex items-center gap-1.5 mt-1">
               {clinical.allergy_screen_passed !== false ? (
                 <CheckCircle2 size={14} strokeWidth={2} className="text-[var(--status-safe)]" />
@@ -399,16 +399,16 @@ export default function MedicineResultCard({
                 <AlertTriangle size={14} strokeWidth={2} className="text-[var(--status-risk)]" />
               )}
               <span className="font-semibold text-[var(--text-primary)]">
-                {clinical.allergy_screen_passed !== false ? 'Bebas Konflik' : 'Peringatan Alergi'}
+                {clinical.allergy_screen_passed !== false ? 'Aman (Tidak Ada Alergi)' : 'Peringatan Alergi'}
               </span>
             </div>
             <p className="text-[10px] text-[var(--text-muted)]">
-              Profil Rekam Medis
+              Sesuai Catatan Anda
             </p>
           </div>
 
           <div className="p-3 rounded-md border border-[var(--border-hairline)] bg-[var(--surface-subtle)] space-y-1">
-            <span className="text-[10px] text-[var(--text-muted)] uppercase font-semibold">4. Interaksi Obat</span>
+            <span className="text-[10px] text-[var(--text-muted)] uppercase font-semibold">4. Campuran Obat Lain</span>
             <div className="flex items-center gap-1.5 mt-1">
               {clinical.interaction_screen_passed !== false ? (
                 <CheckCircle2 size={14} strokeWidth={2} className="text-[var(--status-safe)]" />
@@ -416,11 +416,11 @@ export default function MedicineResultCard({
                 <AlertCircle size={14} strokeWidth={2} className="text-[var(--status-caution)]" />
               )}
               <span className="font-semibold text-[var(--text-primary)]">
-                {clinical.interaction_screen_passed !== false ? 'Kompatibel' : 'Perlu Evaluasi'}
+                {clinical.interaction_screen_passed !== false ? 'Aman Diminum' : 'Perlu Hati-Hati'}
               </span>
             </div>
             <p className="text-[10px] text-[var(--text-muted)]">
-              Resep Aktif Pasien
+              Obat Rutin Anda
             </p>
           </div>
         </div>
@@ -432,7 +432,7 @@ export default function MedicineResultCard({
             onClick={() => setShowRaw(!showRaw)}
             className="text-[11px] font-medium text-[var(--text-muted)] hover:text-[var(--text-primary)] underline"
           >
-            {showRaw ? 'Sembunyikan Teks Mentah OCR' : 'Lihat Teks Mentah Hasil Ekstraksi Kemasan'}
+            {showRaw ? 'Sembunyikan Bacaan Teks Foto' : 'Lihat Hasil Bacaan Teks Foto Asli'}
           </button>
           {showRaw && (
             <pre className="mt-2 p-3 rounded-md bg-[var(--surface-subtle)] border border-[var(--border-hairline)] text-[10px] text-[var(--text-primary)] font-mono whitespace-pre-wrap max-h-36 overflow-y-auto">

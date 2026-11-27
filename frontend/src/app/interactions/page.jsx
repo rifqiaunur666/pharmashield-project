@@ -259,7 +259,7 @@ export default function DrugInteractionsPage() {
           <div className="flex flex-wrap items-center gap-2 p-3 rounded-md border border-[var(--border-hairline)] bg-[var(--surface-subtle)] min-h-[52px]">
             {selectedDrugs.length === 0 ? (
               <span className="text-xs text-[var(--text-muted)] italic">
-                Belum ada obat yang dipilih. Masukkan minimal 2 nama sediaan obat di atas untuk memulai evaluasi.
+                Belum ada obat yang dipilih. Masukkan minimal 2 nama obat di atas untuk mengecek apakah aman diminum bersamaan.
               </span>
             ) : (
               selectedDrugs.map((drug, index) => (
@@ -288,15 +288,15 @@ export default function DrugInteractionsPage() {
           <div className="rounded-md border border-[var(--status-risk-border)] bg-[var(--status-risk-bg)] p-4 text-xs text-[var(--status-risk)] space-y-1.5 animate-fade-in">
             <div className="flex items-center gap-2 font-bold text-sm">
               <AlertTriangle size={16} strokeWidth={2} />
-              <span>Peringatan Konflik Alergi Rekam Medis Terdeteksi</span>
+              <span>Peringatan: Kandungan Obat Cocok dengan Catatan Alergi Anda</span>
             </div>
             <p className="leading-relaxed">
-              Profil medis pasien mencatat riwayat alergi yang cocok dengan sediaan yang Anda pilih:
+              Profil kesehatan Anda mencatat adanya alergi terhadap obat yang Anda pilih:
             </p>
             <ul className="list-disc list-inside font-mono text-[11px] font-semibold space-y-0.5">
               {detectedAllergyConflicts.map((c, idx) => (
                 <li key={idx}>
-                  Sediaan &quot;{c.drug}&quot; berpotensi memicu reaksi alergi pasien (&quot;{c.allergy}&quot;)
+                  Obat &quot;{c.drug}&quot; berpotensi memicu reaksi alergi Anda (&quot;{c.allergy}&quot;)
                 </li>
               ))}
             </ul>

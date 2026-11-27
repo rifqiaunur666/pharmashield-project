@@ -101,13 +101,13 @@ export default function MedicalProfileModal({ isOpen, onClose, initialProfile, o
         <div className="flex items-start justify-between border-b border-slate-200 dark:border-white/5 pb-4">
           <div>
             <span className="text-[11px] font-black uppercase tracking-wider text-[#0284c7] dark:text-[#10b981]">
-              Stage 1 &amp; Profil Klinis Pribadi
+              Profil Kesehatan Anda
             </span>
             <h2 className="text-xl font-black text-slate-900 dark:text-white mt-1">
-              Pengaturan Profil Medis &amp; Riwayat Alergi
+              Riwayat Alergi &amp; Kondisi Kesehatan
             </h2>
             <p className="text-xs text-slate-500 dark:text-neutral-400 mt-0.5">
-              Data ini dianalisis otomatis untuk mencegah syok anafilaktik, interaksi obat berbahaya, dan kontraindikasi.
+              Data ini digunakan untuk memperingatkan Anda jika obat yang Anda periksa berisiko memicu alergi atau tidak cocok diminum.
             </p>
           </div>
           <button
@@ -123,7 +123,7 @@ export default function MedicalProfileModal({ isOpen, onClose, initialProfile, o
           {/* Allergies */}
           <div className="space-y-1">
             <label className="font-bold text-slate-700 dark:text-neutral-200">
-              Riwayat Alergi Obat (Pisahkan dengan tanda koma)
+              Alergi Obat (Pisahkan dengan tanda koma)
             </label>
             <input
               type="text"
@@ -137,7 +137,7 @@ export default function MedicalProfileModal({ isOpen, onClose, initialProfile, o
           {/* Current Prescriptions */}
           <div className="space-y-1">
             <label className="font-bold text-slate-700 dark:text-neutral-200">
-              Obat Rutin / Resep Dokter Saat Ini
+              Obat Rutin yang Sedang Diminum
             </label>
             <input
               type="text"
@@ -151,13 +151,13 @@ export default function MedicalProfileModal({ isOpen, onClose, initialProfile, o
           {/* Medical Conditions */}
           <div className="space-y-1">
             <label className="font-bold text-slate-700 dark:text-neutral-200">
-              Kondisi Medis / Penyakit Bawaan
+              Riwayat Penyakit / Keluhan Saat Ini
             </label>
             <input
               type="text"
               value={conditions}
               onChange={(e) => setConditions(e.target.value)}
-              placeholder="Contoh: Maag / Gastritis, GERD, Asma, Hipertensi, Gangguan Ginjal"
+              placeholder="Contoh: Sakit Maag, Asma, Darah Tinggi, Gangguan Ginjal"
               className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-[#161922] text-slate-900 dark:text-white focus:outline-none focus:border-[#0284c7] dark:focus:border-[#10b981] placeholder-slate-400"
             />
           </div>
@@ -166,7 +166,7 @@ export default function MedicalProfileModal({ isOpen, onClose, initialProfile, o
             {/* OTC Meds */}
             <div className="space-y-1">
               <label className="font-bold text-slate-700 dark:text-neutral-200">
-                Obat Bebas (OTC) yang Sedang Dikonsumsi
+                Obat Warung / Bebas yang Sering Diminum
               </label>
               <input
                 type="text"
@@ -194,7 +194,7 @@ export default function MedicalProfileModal({ isOpen, onClose, initialProfile, o
 
           {/* Pregnancy & Lactation */}
           <div className="pt-2 border-t border-slate-200 dark:border-white/5 space-y-2">
-            <span className="font-bold text-slate-700 dark:text-neutral-200 block">Status Khusus Fisiologis</span>
+            <span className="font-bold text-slate-700 dark:text-neutral-200 block">Kondisi Khusus</span>
             <div className="flex flex-wrap gap-5">
               <label className="flex items-center gap-2 cursor-pointer text-slate-600 dark:text-neutral-300">
                 <input

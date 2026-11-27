@@ -61,7 +61,7 @@ export default function HistoryTable({
       <div className="rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] p-12 text-center space-y-3">
         <div className="animate-spin w-7 h-7 border-2 border-[var(--brand-clinical)] border-t-transparent rounded-full mx-auto" />
         <p className="text-xs text-[var(--text-muted)] font-mono">
-          Memuat rekam riwayat evaluasi klinis...
+          Memuat riwayat pemeriksaan obat...
         </p>
       </div>
     );
@@ -70,10 +70,10 @@ export default function HistoryTable({
   if (isGuest) {
     return (
       <EmptyState
-        title="Sesi Tamu Terbuka"
-        description="Riwayat evaluasi klinis bersifat personal dan dienkripsi untuk keamanan data Anda. Silakan masuk untuk menyimpan log pemindaian sediaan obat Anda secara permanen."
+        title="Anda Belum Masuk Akun"
+        description="Riwayat pemeriksaan disimpan secara aman di akun Anda. Silakan masuk atau daftar akun agar catatan obat yang Anda periksa tidak hilang."
         icon={<Lock size={22} strokeWidth={1.5} />}
-        actionLabel="Mulai Pemindaian di Konsol"
+        actionLabel="Mulai Periksa Obat"
         onAction={() => {
           window.location.href = '/app';
         }}
@@ -84,10 +84,10 @@ export default function HistoryTable({
   if (!items.length) {
     return (
       <EmptyState
-        title="Belum Ada Riwayat Pemindaian"
-        description="Hasil evaluasi kemasan obat atau pemilihan sediaan dari katalog akan otomatis tercatat di log ini untuk pemantauan keamanan konsumsi."
+        title="Belum Ada Riwayat Obat"
+        description="Setiap obat yang Anda foto atau cari akan otomatis tersimpan di sini agar mudah dicek kembali kapan saja."
         icon={<Inbox size={22} strokeWidth={1.5} />}
-        actionLabel="Pindai Kemasan Sekarang"
+        actionLabel="Coba Foto Obat Sekarang"
         onAction={() => {
           window.location.href = '/app';
         }}

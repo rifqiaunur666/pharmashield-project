@@ -73,7 +73,7 @@ export default function HistoryPage() {
   }, []);
 
   const handleClear = useCallback(async () => {
-    if (!window.confirm('Hapus seluruh rekam jejak evaluasi pemindaian? Tindakan ini tidak dapat dibatalkan.')) return;
+    if (!window.confirm('Hapus semua riwayat pemeriksaan obat? Riwayat yang dihapus tidak dapat dikembalikan.')) return;
     const ok = await clearAllHistory();
     if (ok) {
       setItems([]);
@@ -107,11 +107,11 @@ export default function HistoryPage() {
   return (
     <div className="space-y-6 animate-fade-in">
       <PageHeader
-        title="Riwayat Evaluasi Sediaan"
-        description="Log rekaman lengkap hasil ekstraksi label sediaan obat, indikasi klinis, dan status evaluasi keamanan konsumsi."
+        title="Riwayat Pemeriksaan Obat"
+        description="Daftar obat yang pernah Anda periksa beserta aturan pakai dan status keamanannya."
         breadcrumbs={[
-          { label: 'Konsol', href: '/app' },
-          { label: 'Riwayat Pemindaian' },
+          { label: 'Beranda', href: '/app' },
+          { label: 'Riwayat Pemeriksaan' },
         ]}
         actions={
           <div className="flex items-center gap-2">
@@ -142,33 +142,33 @@ export default function HistoryPage() {
       {items.length > 0 && (
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4">
           <StatBlock
-            label="Total Log Tersimpan"
+            label="Total Obat Diperiksa"
             value={totalCount}
-            unit="evaluasi"
-            caption="Rekam jejak terenkripsi"
+            unit="obat"
+            caption="Tersimpan di akun Anda"
             icon={<Activity size={16} strokeWidth={1.75} />}
           />
           <StatBlock
-            label="Layak Konsumsi"
+            label="Aman Diminum"
             value={safeCount}
-            unit="sediaan"
-            caption="Tanpa kontraindikasi"
+            unit="obat"
+            caption="Sesuai aturan pakai"
             intent="safe"
             icon={<ShieldCheck size={16} strokeWidth={1.75} />}
           />
           <StatBlock
-            label="Perhatian Khusus"
+            label="Perlu Resep Dokter"
             value={cautionCount}
-            unit="sediaan"
-            caption="Obat Keras / anjuran dokter"
+            unit="obat"
+            caption="Harus petunjuk dokter"
             intent="caution"
             icon={<AlertTriangle size={16} strokeWidth={1.75} />}
           />
           <StatBlock
-            label="Kontraindikasi"
+            label="Berbahaya / Dihindari"
             value={riskCount}
-            unit="sediaan"
-            caption="Risiko alergi / interaksi"
+            unit="obat"
+            caption="Risiko alergi atau bahaya"
             intent={riskCount > 0 ? 'risk' : 'default'}
             icon={<AlertCircle size={16} strokeWidth={1.75} />}
           />
@@ -182,7 +182,7 @@ export default function HistoryPage() {
             <Input
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Cari nama sediaan obat, indikasi klinis, atau nomor BPOM..."
+              placeholder="Cari nama obat, khasiat, atau nomor BPOM..."
               leftIcon={<Search size={15} strokeWidth={1.75} />}
             />
           </div>
@@ -190,9 +190,9 @@ export default function HistoryPage() {
           <div className="flex items-center gap-1.5 overflow-x-auto pb-1 sm:pb-0 text-xs">
             {[
               { id: 'all', label: 'Semua Status' },
-              { id: 'green', label: 'Layak Konsumsi' },
-              { id: 'yellow', label: 'Perhatian Khusus' },
-              { id: 'red', label: 'Kontraindikasi' },
+              { id: 'green', label: 'Aman Diminum' },
+              { id: 'yellow', label: 'Perlu Resep Dokter' },
+              { id: 'red', label: 'Berbahaya / Dihindari' },
             ].map(({ id, label }) => (
               <button
                 key={id}

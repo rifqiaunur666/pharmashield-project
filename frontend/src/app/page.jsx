@@ -1,9 +1,9 @@
 /**
  * src/app/page.jsx
- * MedikaGuard ID — Public Clinical Editorial Landing Page.
+ * MedikaGuard ID — Website Pemeriksa Keamanan & Izin Obat Indonesia.
  *
- * Professional, calm, trustworthy presentation of the MedikaGuard ID clinical system.
- * Designed for healthcare professionals, patients, and portfolio showcase.
+ * Menggunakan bahasa sehari-hari yang formal, ramah, dan sangat mudah dipahami
+ * oleh masyarakat umum tanpa memandang latar belakang teknis atau medis.
  */
 import React from 'react';
 import Link from 'next/link';
@@ -29,8 +29,8 @@ import {
 import { Button, StatusPill, BpomOfficialBadge } from '@/components/ui';
 
 export const metadata = {
-  title: 'MedikaGuard ID — Pemeriksa Keamanan & Registrasi Obat Indonesia',
-  description: 'Foto kemasan obat. Ketahui apakah aman untuk Anda berbasis pengenalan optik etiket, katalog BPOM & DOEN, serta skrining alergi rekam medis.',
+  title: 'MedikaGuard ID — Cek Keamanan & Izin Obat Resmi BPOM',
+  description: 'Foto kemasan obat untuk mengetahui apakah obat aman diminum, terdaftar resmi di BPOM, dan cocok dengan kondisi kesehatan Anda.',
 };
 
 export default function LandingPage() {
@@ -38,9 +38,9 @@ export default function LandingPage() {
     <div className="w-full space-y-16 sm:space-y-24 py-8 sm:py-16">
       {/* ── HERO SECTION ── */}
       <section className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-6">
-        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-[var(--border-hairline)] bg-[var(--surface-subtle)] text-[11px] font-medium text-[var(--text-secondary)]">
+        <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full border border-[var(--border-hairline)] bg-[var(--surface-subtle)] text-[11px] font-medium text-[var(--text-secondary)]">
           <span className="w-1.5 h-1.5 rounded-full bg-[var(--brand-clinical)]" aria-hidden="true" />
-          <span>Pemeriksa Keamanan Obat</span>
+          <span>Aplikasi Cek Keamanan &amp; Izin Resmi Obat</span>
         </div>
 
         <h1 className="text-3xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-[var(--text-primary)] max-w-4xl mx-auto leading-[1.15]">
@@ -48,7 +48,7 @@ export default function LandingPage() {
         </h1>
 
         <p className="text-sm sm:text-lg text-[var(--text-secondary)] max-w-2xl mx-auto leading-relaxed">
-          Pemeriksa keamanan sediaan farmasi berbasis AI, verifikasi registrasi BPOM RI, dan skrining alergi rekam medis sebelum dikonsumsi.
+          Cukup ambil foto kemasan obat dari HP atau laptop. Kami akan membaca nama obatnya, memastikan terdaftar resmi di BPOM, dan mengecek apakah aman diminum sesuai kondisi tubuh Anda.
         </p>
 
         <div className="pt-2 flex flex-col sm:flex-row items-center justify-center gap-3">
@@ -58,20 +58,20 @@ export default function LandingPage() {
               size="lg"
               rightIcon={<ArrowRight size={16} strokeWidth={2} />}
             >
-              Buka Konsol MedikaGuard
+              Coba Pindai Obat Sekarang
             </Button>
           </Link>
           <Link href="/medicines">
             <Button variant="outline" size="lg" leftIcon={<BookOpen size={16} strokeWidth={1.75} />}>
-              Eksplorasi Katalog DOEN
+              Lihat Daftar Obat BPOM
             </Button>
           </Link>
         </div>
 
-        {/* ── Visual Produk Nyata di Hero (Mockup Browser dengan Contoh Evaluasi) ── */}
+        {/* ── Visual Produk Nyata di Hero (Mockup Sederhana & Jelas) ── */}
         <div className="pt-6 max-w-4xl mx-auto text-left">
           <div className="rounded-xl border border-[var(--border-hairline)] bg-[var(--surface-card)] shadow-xs overflow-hidden">
-            {/* Browser chrome header */}
+            {/* Window bar */}
             <div className="flex items-center justify-between px-4 py-2.5 bg-[var(--surface-subtle)] border-b border-[var(--border-hairline)] text-xs text-[var(--text-muted)]">
               <div className="flex items-center gap-2">
                 <div className="flex gap-1.5">
@@ -80,101 +80,98 @@ export default function LandingPage() {
                   <span className="w-2.5 h-2.5 rounded-full bg-slate-300 dark:bg-slate-700" />
                 </div>
                 <span className="ml-2 font-mono text-[11px] text-[var(--text-secondary)]">
-                  app.medikaguard.id/evaluasi/DKL1234567801A1
+                  medikaguard.id/contoh-hasil-pemeriksaan
                 </span>
               </div>
               <div className="flex items-center gap-2">
                 <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded text-[10px] font-medium bg-amber-50 text-amber-700 dark:bg-amber-950/60 dark:text-amber-300 border border-amber-200 dark:border-amber-800">
-                  Contoh Hasil Evaluasi
-                </span>
-                <span className="text-[11px] font-mono text-[var(--text-muted)] hidden sm:inline">
-                  Inference Engine v2.4
+                  Contoh Tampilan Hasil
                 </span>
               </div>
             </div>
 
-            {/* Mockup content */}
+            {/* Konten Contoh Hasil */}
             <div className="p-5 sm:p-6 grid grid-cols-1 md:grid-cols-12 gap-6">
-              {/* Left Column: BBOX Extraction Preview */}
+              {/* Kolom Kiri: Hasil Bacaan Foto */}
               <div className="md:col-span-5 space-y-3">
                 <div className="flex items-center justify-between text-xs font-semibold text-[var(--text-primary)]">
                   <span className="flex items-center gap-1.5">
                     <ScanLine size={14} className="text-[var(--brand-clinical)]" />
-                    <span>Ekstraksi Optik Kemasan</span>
+                    <span>Hasil Pembacaan Foto</span>
                   </span>
                   <span className="font-mono text-[11px] text-[var(--status-safe)] tabular-nums">
-                    OCR 98.4%
+                    Terbaca Jelas (98%)
                   </span>
                 </div>
 
-                <div className="rounded-md border border-teal-800 bg-slate-950 p-3 text-[11px] font-mono text-teal-300 space-y-1.5 shadow-inner">
-                  <div className="flex justify-between text-[10px] text-teal-500 border-b border-teal-900 pb-1">
-                    <span>BBOX [12, 45, 180, 72]</span>
-                    <span className="text-teal-400">TAJAM &amp; FOKUS</span>
+                <div className="rounded-md border border-teal-800 bg-slate-950 p-3.5 text-[11px] font-mono text-teal-300 space-y-1.5 shadow-inner">
+                  <div className="flex justify-between text-[10px] text-teal-400 border-b border-teal-900 pb-1">
+                    <span>AREA TULISAN OBAT</span>
+                    <span className="text-emerald-400 font-semibold">FOKUS &amp; TAJAM</span>
                   </div>
-                  <p className="font-bold text-white tracking-wide">
+                  <p className="font-bold text-white text-xs tracking-wide">
                     AMOXICILLIN TRIHYDRATE 500 MG
                   </p>
-                  <p className="text-[10px] text-slate-400">
-                    NIE: DKL1234567801A1 | BATCH: 24K891
+                  <p className="text-[10px] text-slate-300">
+                    No. Izin BPOM: DKL1234567801A1
                   </p>
-                  <p className="text-[9px] text-teal-600">
-                    Resolusi: 1920x1080 • Sensitivitas Kontras AA
+                  <p className="text-[10px] text-slate-400">
+                    Nomor Batch: 24K891
                   </p>
                 </div>
 
-                <div className="text-[11px] space-y-1 text-[var(--text-secondary)]">
+                <div className="text-[11px] space-y-1.5 text-[var(--text-secondary)]">
                   <div className="flex justify-between">
-                    <span className="text-[var(--text-muted)]">Format Sediaan:</span>
-                    <span className="font-medium text-[var(--text-primary)]">Kaplet Salut Selaput</span>
+                    <span className="text-[var(--text-muted)]">Bentuk Obat:</span>
+                    <span className="font-medium text-[var(--text-primary)]">Kaplet (Obat Minum)</span>
                   </div>
                   <div className="flex justify-between">
-                    <span className="text-[var(--text-muted)]">Verifikasi Registrasi:</span>
-                    <span className="font-medium text-[var(--status-safe)]">Cocok Resmi BPOM</span>
+                    <span className="text-[var(--text-muted)]">Status di BPOM:</span>
+                    <span className="font-medium text-[var(--status-safe)]">Resmi Terdaftar &amp; Asli</span>
                   </div>
                 </div>
               </div>
 
-              {/* Right Column: Clinical Evaluation & Safety Assessment */}
+              {/* Kolom Kanan: Penjelasan Keamanan & Aturan Minum */}
               <div className="md:col-span-7 space-y-4">
                 <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-2 border-b border-[var(--border-hairline)] pb-3">
                   <div>
                     <div className="flex items-center gap-2">
                       <h3 className="text-base font-bold text-[var(--text-primary)]">
-                        Amoxicillin Trihydrate 500 mg
+                        Amoxicillin 500 mg
                       </h3>
                       <BpomOfficialBadge type="keras" size={18} />
                     </div>
                     <p className="text-xs text-[var(--text-secondary)] mt-0.5">
-                      Antibiotik Golongan Penisilin • Sediaan Esensial DOEN 2024
+                      Antibiotik • Golongan Obat Keras (Resep Dokter)
                     </p>
                   </div>
-                  <StatusPill status="caution" label="Perhatian Khusus" size="sm" />
+                  <StatusPill status="caution" label="Perlu Resep Dokter" size="sm" />
                 </div>
 
                 <div className="rounded-md p-3 bg-[var(--surface-subtle)] border border-[var(--border-hairline)] space-y-1 text-xs">
                   <div className="flex items-center justify-between text-[11px] font-semibold text-[var(--text-primary)]">
-                    <span>Aturan Konsumsi &amp; Kewaspadaan:</span>
-                    <span className="text-[var(--brand-clinical)]">Wajib Resep Dokter</span>
+                    <span>Petunjuk &amp; Anjuran Penting:</span>
+                    <span className="text-[var(--brand-clinical)]">Harus Sampai Habis</span>
                   </div>
                   <p className="text-[11px] text-[var(--text-secondary)] leading-relaxed">
-                    Sediaan antibiotik bakterisid. Wajib dihabiskan sesuai periode terapi yang diresepkan dokter guna mencegah timbulnya resistensi antimikroba (AMR).
+                    Obat ini adalah antibiotik untuk mengatasi infeksi bakteri. Wajib diminum sampai habis sesuai petunjuk dokter agar kuman penyakit tidak menjadi kebal.
                   </p>
                 </div>
 
                 <div className="grid grid-cols-2 gap-2 text-xs">
                   <div className="p-2.5 rounded border border-[var(--status-safe-border)] bg-[var(--status-safe-bg)]">
                     <p className="text-[10px] font-bold text-[var(--status-safe)] uppercase tracking-wider">
-                      Skrining Alergi Pasien
+                      Pengecekan Alergi
                     </p>
                     <p className="font-semibold text-[var(--text-primary)] mt-0.5 text-[11px]">
-                      Nihil Alergi Penisilin
+                      Aman (Tidak Ada Alergi)
                     </p>
                   </div>
 
                   <div className="p-2.5 rounded border border-[var(--border-hairline)] bg-[var(--surface-card)]">
                     <p className="text-[10px] font-bold text-[var(--text-muted)] uppercase tracking-wider">
-                      Registrasi Izin Edar
+                      Nomor Izin BPOM
                     </p>
                     <p className="font-mono font-semibold text-[var(--text-primary)] mt-0.5 text-[11px]">
                       DKL1234567801A1
@@ -183,9 +180,9 @@ export default function LandingPage() {
                 </div>
 
                 <div className="pt-1 flex items-center justify-between text-[11px] text-[var(--text-muted)]">
-                  <span>Waktu Audit: 27 Nov 2026, 17:50 WIB</span>
-                  <Link href="/app" className="text-[var(--brand-clinical)] hover:underline font-medium inline-flex items-center gap-1">
-                    <span>Uji Kemasan Anda Sendiri</span>
+                  <span>Ingin coba memeriksa obat Anda sendiri?</span>
+                  <Link href="/app" className="text-[var(--brand-clinical)] hover:underline font-semibold inline-flex items-center gap-1">
+                    <span>Ambil Foto Sekarang</span>
                     <ArrowRight size={12} strokeWidth={2} />
                   </Link>
                 </div>
@@ -194,53 +191,53 @@ export default function LandingPage() {
           </div>
         </div>
 
-        {/* Factual Data Highlights (Real Metrics Only) */}
+        {/* 4 Kartu Fakta Penting */}
         <div className="pt-8 grid grid-cols-2 md:grid-cols-4 gap-4 border-t border-[var(--border-hairline)] max-w-4xl mx-auto text-left">
           <div className="p-4 rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)]">
             <p className="text-[11px] font-semibold text-[var(--text-muted)] uppercase tracking-wider">
-              Katalog Terindeks
+              Daftar Obat Resmi
             </p>
             <p className="mt-1 text-2xl font-bold font-mono tabular-nums text-[var(--text-primary)]">
               1.223
             </p>
             <p className="text-[11px] text-[var(--text-secondary)] mt-0.5">
-              Sediaan DOEN &amp; BPOM RI
+              Obat terdata di BPOM RI
             </p>
           </div>
 
           <div className="p-4 rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)]">
             <p className="text-[11px] font-semibold text-[var(--text-muted)] uppercase tracking-wider">
-              Golongan Regulasi
+              Kategori Obat
             </p>
             <p className="mt-1 text-2xl font-bold font-mono tracking-tight text-[var(--text-primary)]">
-              3 Kategori
+              3 Golongan
             </p>
             <p className="text-[11px] text-[var(--text-secondary)] mt-0.5">
-              Bebas, Terbatas, Obat Keras
+              Obat Bebas, Terbatas, &amp; Keras
             </p>
           </div>
 
           <div className="p-4 rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)]">
             <p className="text-[11px] font-semibold text-[var(--text-muted)] uppercase tracking-wider">
-              Uji Kontraindikasi
+              Keamanan Campuran
             </p>
             <p className="mt-1 text-2xl font-bold font-mono tracking-tight text-[var(--brand-clinical)]">
-              Interaksi Obat
+              Cek Interaksi
             </p>
             <p className="text-[11px] text-[var(--text-secondary)] mt-0.5">
-              Pencegahan efek antagonis
+              Cegah bahaya minum 2 obat sekaligus
             </p>
           </div>
 
           <div className="p-4 rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)]">
             <p className="text-[11px] font-semibold text-[var(--text-muted)] uppercase tracking-wider">
-              Pemrosesan AI
+              Cara Pakai
             </p>
             <p className="mt-1 text-2xl font-bold font-mono tracking-tight text-[var(--status-safe)]">
-              Server API
+              Cukup Foto
             </p>
             <p className="text-[11px] text-[var(--text-secondary)] mt-0.5">
-              OCR &amp; inferensi terpusat
+              Langsung dari kamera HP Anda
             </p>
           </div>
         </div>
@@ -250,13 +247,13 @@ export default function LandingPage() {
       <section id="alur-verifikasi" className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
         <div className="text-left space-y-2 border-b border-[var(--border-hairline)] pb-4">
           <p className="text-xs font-semibold text-[var(--brand-clinical)] uppercase tracking-wider">
-            Alur Kerja Sederhana
+            Sangat Mudah Digunakan
           </p>
           <h2 className="text-2xl sm:text-3xl font-bold text-[var(--text-primary)] tracking-tight">
-            Cara Kerja Tiga Langkah MedikaGuard ID
+            Tiga Langkah Mudah Memeriksa Obat Anda
           </h2>
           <p className="text-xs sm:text-sm text-[var(--text-secondary)] max-w-2xl">
-            Proses deterministik yang memadukan ekstraksi optik kemasan fisik dengan audit basis data klinis terpercaya.
+            Tidak perlu paham istilah medis yang rumit. Sistem kami yang akan membaca dan memeriksa obat untuk Anda.
           </p>
         </div>
 
@@ -267,10 +264,10 @@ export default function LandingPage() {
             </div>
             <div className="space-y-1.5">
               <h3 className="text-base font-bold text-[var(--text-primary)]">
-                Pemindaian Optik Kemasan
+                Ambil Foto Kemasan Obat
               </h3>
               <p className="text-xs text-[var(--text-secondary)] leading-relaxed">
-                Bidik atau unggah satu foto kemasan obat. Sistem secara otomatis mengekstrak nama sediaan, takaran dosis, nomor batch, dan Nomor Izin Edar (NIE) BPOM.
+                Foto strip obat, botol, atau kotak kemasan menggunakan kamera HP atau unggah gambar yang sudah Anda simpan.
               </p>
             </div>
           </div>
@@ -281,10 +278,10 @@ export default function LandingPage() {
             </div>
             <div className="space-y-1.5">
               <h3 className="text-base font-bold text-[var(--text-primary)]">
-                Validasi Silang BPOM &amp; DOEN
+                Sistem Mengecek Data Resmi
               </h3>
               <p className="text-xs text-[var(--text-secondary)] leading-relaxed">
-                Mencocokkan zat aktif dengan kompendium obat nasional untuk memverifikasi keaslian izin edar, status registrasi, dan klasifikasi golongan (Bebas, Terbatas, Keras).
+                Sistem membaca tulisan di kemasan obat dan otomatis mencocokkannya dengan daftar izin edar resmi Badan POM RI.
               </p>
             </div>
           </div>
@@ -295,27 +292,27 @@ export default function LandingPage() {
             </div>
             <div className="space-y-1.5">
               <h3 className="text-base font-bold text-[var(--text-primary)]">
-                Evaluasi Keamanan &amp; Rekomendasi
+                Lihat Hasil &amp; Petunjuk Minum
               </h3>
               <p className="text-xs text-[var(--text-secondary)] leading-relaxed">
-                Membandingkan kandungan obat dengan profil alergi dan resep rutin pasien, kemudian menerbitkan status keamanan (Aman / Perhatian / Peringatan) beserta aturan pakainya.
+                Anda langsung mengetahui apakah obat ini aman, aturan minumnya, serta peringatan apakah boleh diminum dengan obat lain.
               </p>
             </div>
           </div>
         </div>
       </section>
 
-      {/* ── CORE CAPABILITIES ── */}
+      {/* ── CORE CAPABILITIES / FITUR LENGKAP ── */}
       <section id="fitur" className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
         <div className="text-left space-y-2 border-b border-[var(--border-hairline)] pb-4">
           <p className="text-xs font-semibold text-[var(--brand-clinical)] uppercase tracking-wider">
-            Modul Fungsional Konsol
+            Fitur Bermanfaat
           </p>
           <h2 className="text-2xl sm:text-3xl font-bold text-[var(--text-primary)] tracking-tight">
-            Kapabilitas Lengkap MedikaGuard ID
+            Fitur Lengkap untuk Menjaga Kesehatan Keluarga
           </h2>
           <p className="text-xs sm:text-sm text-[var(--text-secondary)] max-w-2xl">
-            Seluruh fitur beroperasi terpadu untuk mendukung keamanan preventif di tingkat keluarga dan fasilitas layanan kesehatan primer.
+            Bantu Anda dan keluarga menghindari salah minum obat, obat palsu, atau efek samping yang berbahaya.
           </p>
         </div>
 
@@ -325,10 +322,10 @@ export default function LandingPage() {
               <ScanLine size={20} strokeWidth={1.75} />
             </div>
             <h3 className="text-base font-semibold text-[var(--text-primary)]">
-              Pemindai Kemasan Mandiri
+              Pindai Kemasan Cepat
             </h3>
             <p className="text-xs text-[var(--text-secondary)] leading-relaxed">
-              Dukungan kamera langsung dan unggah berkas gambar kemasan dengan visualisasi reticle presisi dan konfirmasi pratinjau.
+              Cukup arahkan kamera ke tulisan obat. Informasi kandungan, kegunaan obat, dan status izin edar langsung muncul di layar.
             </p>
           </div>
 
@@ -337,10 +334,10 @@ export default function LandingPage() {
               <GitCompare size={20} strokeWidth={1.75} />
             </div>
             <h3 className="text-base font-semibold text-[var(--text-primary)]">
-              Pemeriksaan Interaksi Obat
+              Cek Campuran Obat
             </h3>
             <p className="text-xs text-[var(--text-secondary)] leading-relaxed">
-              Uji kompatibilitas antara dua atau lebih obat untuk mencegah efek antagonis atau peningkatan toksisitas tak terduga.
+              Punya 2 obat atau lebih yang harus diminum? Cek apakah obat-obatan tersebut boleh diminum berbarengan atau harus dijeda.
             </p>
           </div>
 
@@ -349,10 +346,10 @@ export default function LandingPage() {
               <Bell size={20} strokeWidth={1.75} />
             </div>
             <h3 className="text-base font-semibold text-[var(--text-primary)]">
-              Penjadwalan Dosis Adaptif
+              Pengingat Minum Obat WhatsApp
             </h3>
             <p className="text-xs text-[var(--text-secondary)] leading-relaxed">
-              Integrasi pengingat waktu konsumsi via pesan terstruktur dengan perhitungan jeda medis ketika dosis tertunda.
+              Kirimkan jadwal minum obat langsung ke WhatsApp Anda atau orang tua agar tidak ada dosis yang terlewat.
             </p>
           </div>
         </div>
@@ -363,21 +360,21 @@ export default function LandingPage() {
         <div className="p-6 sm:p-8 rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-subtle)] space-y-4">
           <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[var(--brand-clinical)]">
             <Database size={16} strokeWidth={1.75} />
-            <span>Transparansi Metodologi &amp; Sumber Rujukan</span>
+            <span>Sumber Data Resmi &amp; Terpercaya</span>
           </div>
 
           <h2 className="text-xl sm:text-2xl font-bold text-[var(--text-primary)] tracking-tight">
-            Integritas Sumber Data Tanpa Kompromi
+            Data Resmi dari Badan POM &amp; Kementerian Kesehatan RI
           </h2>
 
           <p className="text-xs sm:text-sm text-[var(--text-secondary)] leading-relaxed max-w-3xl">
-            Sistem katalog obat MedikaGuard ID dikurasi dari <strong>Daftar Obat Esensial Nasional (DOEN)</strong> yang diterbitkan oleh Kementerian Kesehatan Republik Indonesia, serta diselaraskan dengan klasifikasi izin edar resmi dari <strong>Badan Pengawas Obat dan Makanan (BPOM) RI</strong>. Setiap evaluasi memaparkan derajat keyakinan pencocokan data secara terbuka guna menghindari kesimpulan yang keliru.
+            Semua nama obat, nomor izin edar, dan aturan penggunaan pada MedikaGuard ID diambil langsung dari rujukan resmi <strong>Badan Pengawas Obat dan Makanan (BPOM) RI</strong> serta <strong>Daftar Obat Esensial Nasional (DOEN) Kementerian Kesehatan RI</strong>. Kami tidak membuat data sendiri sehingga Anda mendapatkan informasi yang akurat dan dapat dipercaya.
           </p>
 
           <div className="pt-2 flex flex-wrap gap-4 text-xs font-mono text-[var(--text-muted)]">
-            <span>• Ekstraksi OCR &amp; Inferensi di Server Backend</span>
-            <span>• Tanpa Klaim Akurasi Fiktif</span>
-            <span>• Pengelolaan Sesi Privat</span>
+            <span>• Data Terverifikasi BPOM RI</span>
+            <span>• Informasi Aturan Minum Jelas</span>
+            <span>• Privasi Anda Terjaga</span>
           </div>
         </div>
       </section>
@@ -386,10 +383,10 @@ export default function LandingPage() {
       <section id="faq" className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-6">
         <div className="space-y-3">
           <h2 className="text-2xl sm:text-3xl font-bold text-[var(--text-primary)] tracking-tight">
-            Siap Memverifikasi Sediaan Obat Anda?
+            Ingin Memastikan Obat Anda Aman?
           </h2>
           <p className="text-xs sm:text-sm text-[var(--text-secondary)] max-w-xl mx-auto">
-            Buka konsol kerja MedikaGuard ID langsung dari peramban Anda tanpa perlu instalasi tambahan.
+            Gunakan MedikaGuard ID sekarang langsung dari browser Anda. Gratis, mudah, dan tidak perlu mengunduh aplikasi tambahan.
           </p>
         </div>
 
@@ -400,14 +397,14 @@ export default function LandingPage() {
               size="lg"
               rightIcon={<ArrowRight size={16} strokeWidth={2} />}
             >
-              Mulai Pemindaian di Konsol
+              Mulai Periksa Obat Sekarang
             </Button>
           </Link>
         </div>
 
-        {/* Pernyataan singkat dekat CTA */}
+        {/* Pernyataan singkat yang ramah dan mudah dipahami */}
         <p className="text-xs text-[var(--text-muted)] max-w-lg mx-auto leading-relaxed">
-          Pemberitahuan: Hasil evaluasi AI ini berfungsi sebagai instrumen skrining dan verifikasi pendukung, bukan pengganti penilaian dokter atau apoteker.
+          Catatan: Layanan ini adalah alat bantu informasi awal. Jika Anda ragu, mengalami gejala sakit berat, atau memiliki kondisi khusus, selalu tanyakan kepada dokter atau apoteker terdekat.
         </p>
       </section>
     </div>

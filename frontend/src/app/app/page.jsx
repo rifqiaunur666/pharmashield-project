@@ -203,15 +203,15 @@ export default function WorkspacePage() {
         <div className="rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
           <div className="space-y-1">
             <h3 className="text-sm font-semibold text-[var(--text-primary)]">
-              Mode Akses Terbuka (Tamu)
+              Mode Pengunjung (Belum Masuk Akun)
             </h3>
             <p className="text-xs text-[var(--text-secondary)] leading-relaxed max-w-2xl">
-              Anda dapat melakukan pemindaian kemasan obat secara instan. Untuk menyimpan log riwayat dan mengaktifkan skrining alergi rekam medis otomatis, silakan masuk ke akun Anda.
+              Anda bisa langsung mencoba foto obat tanpa mendaftar. Untuk menyimpan riwayat pemeriksaan dan menyetel pengingat minum obat, silakan masuk ke akun Anda.
             </p>
           </div>
           <div className="shrink-0">
             <Button variant="outline" size="sm" onClick={openAuthModal}>
-              Masuk / Registrasi Akun
+              Masuk / Daftar Akun
             </Button>
           </div>
         </div>
@@ -224,10 +224,10 @@ export default function WorkspacePage() {
           <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-4 border-b border-[var(--border-hairline)]">
             <div>
               <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-[var(--text-primary)]">
-                {isAuthenticated ? `Konsol Klinis — ${user?.full_name || 'Pengguna'}` : 'Konsol Verifikasi Keamanan Obat'}
+                {isAuthenticated ? `Halo, ${user?.full_name || 'Pengguna'}` : 'Pemeriksaan & Pemindai Obat'}
               </h1>
               <p className="mt-1 text-xs sm:text-sm text-[var(--text-secondary)] max-w-2xl">
-                Evaluasi kelayakan konsumsi sediaan farmasi, verifikasi izin edar BPOM, dan skrining kontraindikasi pasien.
+                Ambil foto kemasan obat Anda untuk mengecek apakah terdaftar resmi di BPOM dan aman diminum.
               </p>
             </div>
 
@@ -241,7 +241,7 @@ export default function WorkspacePage() {
                   setCurrentStage('scanner');
                 }}
               >
-                Pindai Kemasan Obat
+                Ambil Foto Obat Sekarang
               </Button>
             </div>
           </div>

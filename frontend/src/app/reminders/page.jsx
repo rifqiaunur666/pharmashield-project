@@ -375,18 +375,18 @@ export default function RemindersPage() {
       const instNote = medForm.instructions ? `\n*Aturan Minum:* ${medForm.instructions}` : '';
 
       const welcomeText = 
-        `*[Pemberitahuan Jadwal MedikaGuard ID]*\n` +
+        `*[Jadwal Minum Obat — MedikaGuard ID]*\n` +
         `━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n` +
-        `Yth. ${patientName},\n\n` +
-        `Data jadwal pengingat sediaan obat Anda telah terdaftar:\n\n` +
+        `Halo ${patientName},\n\n` +
+        `Jadwal pengingat minum obat Anda sudah aktif:\n\n` +
         `*Nama Obat:* ${medForm.name.trim()}\n` +
         `*Dosis:* ${medForm.dosage.trim()}${instNote}\n` +
-        `*Waktu Konsumsi:* ${timesStr} WIB\n\n` +
-        `Notifikasi akan dikirimkan secara otomatis:\n` +
-        `1. Pengingat persiapan (H-10 menit sebelum konsumsi).\n` +
-        `2. Pengingat interaktif saat tiba waktu konsumsi.\n\n` +
+        `*Waktu Minum:* ${timesStr} WIB\n\n` +
+        `Pengingat akan dikirimkan otomatis:\n` +
+        `1. 10 menit sebelum waktu minum (untuk menyiapkan obat)\n` +
+        `2. Saat waktu minum tiba (cukup balas untuk mencatat)\n\n` +
         `━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n` +
-        `_Layanan Otomasi MedikaGuard ID_`;
+        `_Layanan Pengingat MedikaGuard ID_`;
 
       setShowMedModal(false);
       setMedForm({
@@ -490,17 +490,17 @@ export default function RemindersPage() {
         if (actionType === 'BTN_ONTIME_TAKEN') {
           setFeedback({
             type: 'success',
-            message: 'Konfirmasi Tepat Waktu: Pasien memilih [Ya, Sudah Minum]. Status diperbarui menjadi COMPLETED.',
+            message: 'Tepat Waktu: Pasien mengonfirmasi [Sudah Minum]. Status tercatat selesai.',
           });
         } else if (actionType === 'BTN_ONTIME_NOT') {
           setFeedback({
             type: 'warning',
-            message: 'Dosis Tertunda: Pasien memilih [Belum Minum]. Sistem mengaktifkan Dynamic Rescheduling.',
+            message: 'Dosis Tertunda: Pasien memilih [Belum Minum]. Pengingat akan dikirim ulang.',
           });
         } else if (actionType === 'BTN_LATE_TAKEN') {
           setFeedback({
             type: 'info',
-            message: 'Dynamic Rescheduling Aktif: Jadwal dosis berikutnya disesuaikan secara adaptif menjaga jeda terapeutik.',
+            message: 'Jadwal Disesuaikan: Waktu minum obat berikutnya otomatis digeser agar jarak minum tetap aman.',
           });
         }
         await loadData();
