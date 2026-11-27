@@ -52,7 +52,7 @@ export function deriveQualityFactors(result) {
   const clarityFactor = {
     id:     'text_clarity',
     label:  'Kejelasan Teks Kemasan',
-    icon:   '🔤',
+    icon:   'FileText',
     score:  clarityScore,
     status: clarityScore >= 80 ? 'ok' : clarityScore >= 55 ? 'warn' : 'fail',
     detail: isManual
@@ -72,7 +72,7 @@ export function deriveQualityFactors(result) {
   const lightingFactor = {
     id:     'lighting',
     label:  'Kondisi Pencahayaan',
-    icon:   '💡',
+    icon:   'Sun',
     score:  Math.max(0, lightingScore),
     status: lightingScore >= 75 ? 'ok' : lightingScore >= 50 ? 'warn' : 'fail',
     detail: isManual
@@ -90,7 +90,7 @@ export function deriveQualityFactors(result) {
   const bpomFactor = {
     id:     'bpom_detection',
     label:  'Deteksi Logo & Registrasi BPOM',
-    icon:   '🏛️',
+    icon:   'Shield',
     score:  Math.max(0, Math.min(100, bpomScore)),
     status: bpomVerified ? 'ok' : 'warn',
     detail: bpomVerified
@@ -103,7 +103,7 @@ export function deriveQualityFactors(result) {
   const dbFactor = {
     id:     'db_match',
     label:  'Akurasi Pencocokan Basis Data',
-    icon:   '🗄️',
+    icon:   'Database',
     score:  Math.max(0, dbScore),
     status: dbScore >= 85 ? 'ok' : dbScore >= 60 ? 'warn' : 'fail',
     detail: isManual
@@ -126,7 +126,7 @@ export function deriveQualityFactors(result) {
   const angleFactor = {
     id:     'angle',
     label:  'Sudut & Orientasi Pengambilan Gambar',
-    icon:   '📐',
+    icon:   'Maximize',
     score:  Math.max(0, Math.min(100, angleScore)),
     status: angleScore >= 75 ? 'ok' : angleScore >= 50 ? 'warn' : 'fail',
     detail: isManual
@@ -159,13 +159,13 @@ export function buildAIReasoning(pct, factors, result) {
   if (tier.id === 'high') {
     const bullets = [
       isManual
-        ? '✅ Data dipilih langsung dari katalog 1.000+ obat — keandalan 100%.'
-        : `✅ Pencahayaan optimal dan teks nama obat "${result.name}" sangat tajam terbaca.`,
+        ? 'Data dipilih langsung dari katalog 1.000+ obat — keandalan 100%.'
+        : `Pencahayaan optimal dan teks nama obat "${result.name}" sangat tajam terbaca.`,
       isManual
-        ? '✅ Seluruh atribut obat (komposisi, dosis, peringatan) tersedia lengkap.'
-        : '✅ Sudut pengambilan gambar lurus dan area kemasan tidak terpotong.',
-      `✅ Nomor registrasi BPOM ${result.bpomRegistration ? `(${result.bpomRegistration}) ` : ''}terverifikasi cocok dengan basis data resmi.`,
-      '✅ Pencocokan multi-algoritma (Levenshtein, Jaro-Winkler, Trigram) menghasilkan skor kecocokan sangat tinggi.',
+        ? 'Seluruh atribut obat (komposisi, dosis, peringatan) tersedia lengkap.'
+        : 'Sudut pengambilan gambar lurus dan area kemasan tidak terpotong.',
+      `Nomor registrasi BPOM ${result.bpomRegistration ? `(${result.bpomRegistration}) ` : ''}terverifikasi cocok dengan basis data resmi.`,
+      'Pencocokan multi-algoritma (Levenshtein, Jaro-Winkler, Trigram) menghasilkan skor kecocokan sangat tinggi.',
     ];
     return {
       headline: `Sistem AI berhasil mengidentifikasi kemasan dengan keyakinan tinggi (${pct}%). Semua faktor kualitas terpenuhi dengan baik.`,
@@ -177,31 +177,31 @@ export function buildAIReasoning(pct, factors, result) {
   // ── MEDIUM tier reasoning ──────────────────────────────────────────────────
   if (tier.id === 'medium') {
     const bullets = [
-      `⚠️ Skor akurasi ${pct}% berada di rentang "Konfirmasi Sebagian" — identifikasi zat aktif utama berhasil, namun terdapat ketidakpastian pada beberapa detail.`,
-      ...weakFactors.map((f) => `⚠️ ${f.label}: ${f.detail}`),
-      '🔍 Zat aktif dan nama generik masih dapat diidentifikasi dengan probabilitas tinggi dari basis data.',
-      '💡 Disarankan untuk mengkonfirmasi identitas obat ini secara visual pada kemasan fisik atau melalui apoteker.',
+      `Skor akurasi ${pct}% berada di rentang konfirmasi sebagian — identifikasi zat aktif utama berhasil, namun terdapat ketidakpastian pada beberapa detail.`,
+      ...weakFactors.map((f) => `${f.label}: ${f.detail}`),
+      'Zat aktif dan nama generik masih dapat diidentifikasi dengan probabilitas tinggi dari basis data.',
+      'Disarankan untuk mengkonfirmasi identitas obat ini secara visual pada kemasan fisik atau melalui apoteker.',
     ];
     return {
       headline: `Sistem AI dapat mengidentifikasi sebagian data obat dengan keyakinan sedang (${pct}%). Verifikasi tambahan disarankan.`,
       bullets,
       retakeAdvice: pct < 70
-        ? '📸 Saran Sistem: Ambil ulang foto dengan pencahayaan lebih terang, pastikan seluruh nama obat masuk dalam frame, dan hindari bayangan pada kemasan untuk hasil yang lebih akurat.'
+        ? 'Saran Teknis: Ambil ulang foto dengan pencahayaan lebih terang, pastikan seluruh nama obat masuk dalam frame, dan hindari bayangan pada kemasan untuk hasil yang lebih akurat.'
         : null,
     };
   }
 
   // ── LOW tier reasoning ─────────────────────────────────────────────────────
   const bullets = [
-    `🔴 Skor akurasi ${pct}% terlalu rendah untuk identifikasi yang andal dan aman.`,
-    ...failFactors.map((f) => `🔴 ${f.label}: ${f.detail}`),
-    ...weakFactors.filter((f) => f.status === 'warn').map((f) => `⚠️ ${f.label}: ${f.detail}`),
-    '🚨 JANGAN mengambil keputusan konsumsi obat berdasarkan hasil dengan akurasi di bawah 60%.',
+    `Skor akurasi ${pct}% terlalu rendah untuk identifikasi yang andal dan aman.`,
+    ...failFactors.map((f) => `${f.label}: ${f.detail}`),
+    ...weakFactors.filter((f) => f.status === 'warn').map((f) => `${f.label}: ${f.detail}`),
+    'Peringatan Keamanan: Jangan mengambil keputusan konsumsi obat berdasarkan hasil dengan akurasi di bawah 60%.',
   ];
   return {
     headline: `Sistem AI tidak dapat memastikan identitas obat ini dengan aman (akurasi ${pct}%). Foto ulang diperlukan.`,
     bullets,
-    retakeAdvice: '📸 Saran Keselamatan: Ambil foto ulang dengan memastikan: (1) pencahayaan cukup terang dan merata, (2) kamera fokus tajam pada nama kemasan, (3) seluruh label obat terlihat penuh dalam frame, dan (4) hindari silau dari cahaya flash langsung.',
+    retakeAdvice: 'Saran Keselamatan: Ambil foto ulang dengan memastikan: (1) pencahayaan cukup terang dan merata, (2) kamera fokus tajam pada nama kemasan, (3) seluruh label obat terlihat penuh dalam frame, dan (4) hindari silau dari cahaya flash langsung.',
   };
 }
 

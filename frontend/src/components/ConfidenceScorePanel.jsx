@@ -56,11 +56,9 @@ function FactorBar({ factor }) {
 }
 
 function ReasoningBullet({ text }) {
-  // Strip emojis if present in string
-  const cleanText = text.replace(/^[\uD83C-\uDBFF\uDC00-\uDFFF\u2600-\u27BF✅⚠️🔴🚨💡📸📊]+\s*/, '');
-  const isOk = text.includes('Terverifikasi') || text.includes('Aman') || text.includes('valid');
-  const isWarn = text.includes('Perhatian') || text.includes('Sebagian') || text.includes('manual');
-  const isFail = text.includes('Bawah') || text.includes('Konflik') || text.includes('Gagal');
+  const isOk = text.includes('Terverifikasi') || text.includes('Aman') || text.includes('valid') || text.includes('berhasil') || text.includes('optimal') || text.includes('100%');
+  const isWarn = text.includes('Perhatian') || text.includes('Sebagian') || text.includes('manual') || text.includes('Disarankan');
+  const isFail = text.includes('Bawah') || text.includes('Konflik') || text.includes('Gagal') || text.includes('rendah') || text.includes('Peringatan');
 
   const IconComp = isFail ? AlertTriangle : isWarn ? AlertCircle : CheckCircle2;
   const iconColor = isFail
@@ -72,7 +70,7 @@ function ReasoningBullet({ text }) {
   return (
     <li className="flex items-start gap-2 text-xs leading-relaxed text-[var(--text-secondary)]">
       <IconComp size={14} strokeWidth={2} className={`shrink-0 mt-0.5 ${iconColor}`} />
-      <span>{cleanText}</span>
+      <span>{text}</span>
     </li>
   );
 }
@@ -195,7 +193,7 @@ export default function ConfidenceScorePanel({ result }) {
           <div>
             <p className="font-semibold">Saran Pengambilan Foto Ulang</p>
             <p className="text-[11px] mt-0.5 leading-relaxed">
-              {reasoning.retakeAdvice.replace(/^[📸⚠️💡].+?:\s*/, '')}
+              {reasoning.retakeAdvice}
             </p>
           </div>
         </div>
@@ -205,7 +203,7 @@ export default function ConfidenceScorePanel({ result }) {
       {summaryOpen && (
         <div className="mx-4 mb-4 p-4 rounded-md border border-[var(--border-hairline)] bg-[var(--surface-subtle)] space-y-3">
           <p className="text-xs font-medium text-[var(--text-primary)] leading-relaxed">
-            {reasoning.headline?.replace(/^[🤖✅⚠️🔴].+?:\s*/, '')}
+            {reasoning.headline}
           </p>
 
           <ul className="space-y-2">

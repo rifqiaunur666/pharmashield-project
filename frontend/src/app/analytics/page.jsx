@@ -41,62 +41,8 @@ import {
   TableRow,
   TableHead,
   TableCell,
+  BpomOfficialBadge,
 } from '@/components/ui';
-
-// ── Official BPOM Emblems (SVG Standard BPOM RI) ───────────────────────────
-export function BpomOfficialBadge({ type = 'bebas', size = 20, className = '' }) {
-  if (type === 'bebas') {
-    return (
-      <svg
-        viewBox="0 0 24 24"
-        width={size}
-        height={size}
-        className={`shrink-0 ${className}`}
-        aria-label="Logo Resmi Obat Bebas BPOM (Lingkaran Hijau Garis Tepi Hitam)"
-      >
-        <circle cx="12" cy="12" r="10" fill="#10b981" stroke="#0f172a" strokeWidth="2" />
-      </svg>
-    );
-  }
-
-  if (type === 'bebas-terbatas') {
-    return (
-      <svg
-        viewBox="0 0 24 24"
-        width={size}
-        height={size}
-        className={`shrink-0 ${className}`}
-        aria-label="Logo Resmi Obat Bebas Terbatas BPOM (Lingkaran Biru Garis Tepi Hitam)"
-      >
-        <circle cx="12" cy="12" r="10" fill="#0284c7" stroke="#0f172a" strokeWidth="2" />
-      </svg>
-    );
-  }
-
-  // Obat Keras: Lingkaran merah garis tepi hitam dengan huruf K hitam di tengah
-  return (
-    <svg
-      viewBox="0 0 24 24"
-      width={size}
-      height={size}
-      className={`shrink-0 ${className}`}
-      aria-label="Logo Resmi Obat Keras BPOM (Lingkaran Merah Garis Tepi Hitam dengan Huruf K)"
-    >
-      <circle cx="12" cy="12" r="10" fill="#ef4444" stroke="#0f172a" strokeWidth="2" />
-      <text
-        x="12"
-        y="15.8"
-        textAnchor="middle"
-        fill="#0f172a"
-        fontSize="12.5"
-        fontWeight="900"
-        fontFamily="ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont"
-      >
-        K
-      </text>
-    </svg>
-  );
-}
 
 // ── Single Source of Truth for BPOM Regulatory Benchmark Data ───────────────
 export const BPOM_REGULATORY_BENCHMARK = [

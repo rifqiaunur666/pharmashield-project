@@ -136,7 +136,7 @@ export function normalizeResult(raw = {}) {
     mfgDate,
     status,
     statusId: d.status_id ?? (status === 'green' ? 'Aman' : status === 'yellow' ? 'Peringatan' : status === 'gray' ? 'Perlu Verifikasi' : 'Bahaya'),
-    statusEmoji: d.status_emoji ?? (status === 'green' ? '🟢' : status === 'yellow' ? '🟡' : status === 'gray' ? '⚪' : '🔴'),
+    statusEmoji: '',
     readabilityStatus: d.readability_status ?? 'valid',
     readabilityLabel: d.readability_label ?? 'Label Terbaca',
     isSafeToConsume: Boolean(d.is_safe_to_consume),

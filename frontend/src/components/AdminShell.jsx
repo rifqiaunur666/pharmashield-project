@@ -244,3 +244,5 @@ export default function AdminShell({ children }) {
     </AccessibilityProvider>
   );
 }
+
+export { AdminShell as AppShell };
