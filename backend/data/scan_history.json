@@ -1,5 +1,897 @@
 [
   {
+    "scan_id": "471434bf-c3e1-4463-995a-d8e6e4d28ede",
+    "user_id": "17f234cf-b56a-498e-8b8c-6e4126cb46af",
+    "user_name": "Rifqi Aunur Rahman",
+    "scanned_at": "2026-11-27T14:03:48.777280+00:00",
+    "scanned_at_formatted": "27 November 2026 21:03 WIB",
+    "identified": true,
+    "name": "Balsem Lang",
+    "medicine_name": "Balsem Lang",
+    "generic_name": "Balsem Lang",
+    "brand_names": [
+      "Balsem Lang"
+    ],
+    "category": "Obat herbal",
+    "bpom_class": "Obat Bebas (Hijau)",
+    "dosage_strength": "Sesuai kemasan produk",
+    "dosage_form": "Balsam",
+    "purpose": "Meredakan pusing, masuk angin , pegal-pegal, nyeri sendi , keseleo, melegakan pernapasan, mabuk perjalanan, dan gatal-gatal karena gigitan serangga .",
+    "usage": "Oleskan Balsem Lang pada area tubuh yang nyeri sebanyak 3–4 kali sehari. Apabila dibutuhkan, pengolesan dapat diulangi secukupnya.",
+    "ingredients": [
+      "Balsem Lang"
+    ],
+    "side_effects": [
+      "Balsem Lang umumnya jarang menimbulkan efek samping. Konsultasikan ke dokter jika timbul ruam, gatal, kemerahan, bengkak, atau rasa terbakar dan melepuh di kulit yang diolesi Balsem Lang."
+    ],
+    "warnings": [
+      "Ada beberapa hal yang harus Anda perhatikan sebelum menggunakan Balsem Lang, antara lain:"
+    ],
+    "contraindications": [
+      "Hipersensitivitas terhadap Balsem Lang."
+    ],
+    "storage_info": "Simpan pada suhu ruangan di bawah 30°C, hindari kelembapan dan sinar matahari langsung.",
+    "bpom_registration": "DBL10001014A1",
+    "bpom_status": "Terverifikasi Resmi BPOM",
+    "data_source": "Basis Data Resmi Obat & BPOM Indonesia",
+    "data_updated_at": "Oktober 2026",
+    "disclaimer": "Informasi ini bersifat edukasi dan bukan pengganti konsultasi dengan dokter atau apoteker. Jangan mengubah dosis tanpa arahan profesional kesehatan.",
+    "readability_status": "valid",
+    "readability_label": "Label Valid & Terbaca Jelas",
+    "is_safe_to_consume": true,
+    "risk_level": "Rendah",
+    "confidence_percentage": 99,
+    "status": "green",
+    "status_id": "Aman Teridentifikasi",
+    "status_emoji": "🟢",
+    "status_keamanan": "AMAN",
+    "confidence_score": 98.7,
+    "nama_produk": "Balsem Lang",
+    "golongan_bpom": "Obat Bebas (Hijau)",
+    "kekuatan_dosis": "Sesuai kemasan produk",
+    "bentuk_sediaan": "Balsam",
+    "nomor_registrasi_bpom": "DBL10001014A1",
+    "status_registrasi": "Terverifikasi Resmi BPOM",
+    "indikasi_medis": "Meredakan pusing, masuk angin , pegal-pegal, nyeri sendi , keseleo, melegakan pernapasan, mabuk perjalanan, dan gatal-gatal karena gigitan serangga .",
+    "aturan_penggunaan": "Oleskan Balsem Lang pada area tubuh yang nyeri sebanyak 3–4 kali sehari. Apabila dibutuhkan, pengolesan dapat diulangi secukupnya.",
+    "kandungan_zat_aktif": "Balsem Lang",
+    "informasi_penyimpanan": "Simpan pada suhu ruangan di bawah 30°C, hindari kelembapan dan sinar matahari langsung.",
+    "peringatan_keselamatan": "Ada beberapa hal yang harus Anda perhatikan sebelum menggunakan Balsem Lang, antara lain:",
+    "shelf_life_note": "No identified safety concern based on the information available.",
+    "recommendation": "Produk aman dan layak dikonsumsi sesuai indikasi dan aturan pakai yang tertera pada kemasan.",
+    "ocr_confidence": 0.91,
+    "match_confidence": 0.99,
+    "overall_confidence": 0.99,
+    "preprocessing_applied": [
+      "Decode Multi-format (JPG/PNG/WEBP)",
+      "Super-resolution Upscale (1.09x)",
+      "Konversi Grayscale",
+      "Normalisasi Pencahayaan & Reduksi Silau (Illumination Division)",
+      "Restorasi Ketajaman Teks (Unsharp Mask, Blur: 173.6)",
+      "Peningkatan Kontras Adaptif (CLAHE)",
+      "Pereduksi Derau (Bilateral Filter)",
+      "Thresholding Biner Adaptif"
+    ],
+    "skew_angle_corrected": 0.0,
+    "matched_drug": {
+      "id": "balsem-lang",
+      "nama_obat": "Balsem Lang",
+      "kategori_penyakit": "Demam & Nyeri",
+      "status_bpom": "Obat Bebas",
+      "merk": "Balsem Lang",
+      "sediaan": "Balsam",
+      "zat_aktif": "Balsem Lang",
+      "indikasi_kegunaan": "Meredakan pusing, masuk angin , pegal-pegal, nyeri sendi , keseleo, melegakan pernapasan, mabuk perjalanan, dan gatal-gatal karena gigitan serangga .",
+      "detail_lengkap": {
+        "dosis": "Oleskan Balsem Lang pada area tubuh yang nyeri sebanyak 3–4 kali sehari. Apabila dibutuhkan, pengolesan dapat diulangi secukupnya.",
+        "aturan_pakai": "Oleskan Balsem Lang pada area tubuh yang nyeri sebanyak 3–4 kali sehari. Apabila dibutuhkan, pengolesan dapat diulangi secukupnya.",
+        "efek_samping": [
+          "Balsem Lang umumnya jarang menimbulkan efek samping. Konsultasikan ke dokter jika timbul ruam, gatal, kemerahan, bengkak, atau rasa terbakar dan melepuh di kulit yang diolesi Balsem Lang."
+        ],
+        "kontraindikasi": [
+          "Hipersensitivitas terhadap Balsem Lang."
+        ],
+        "peringatan": [
+          "Ada beberapa hal yang harus Anda perhatikan sebelum menggunakan Balsem Lang, antara lain:"
+        ],
+        "cara_penyimpanan": "Simpan pada suhu ruangan di bawah 30°C, hindari kelembapan dan sinar matahari langsung.",
+        "nomor_bpom": "DBL10001014A1"
+      },
+      "name": "Balsem Lang",
+      "medicine_name": "Balsem Lang",
+      "generic_name": "Balsem Lang",
+      "category": "Obat herbal",
+      "categoryLabel": "Demam & Nyeri",
+      "category_icon": "🌡️",
+      "bpom_class": "Obat Bebas (Hijau)",
+      "brand_names": [
+        "Balsem Lang"
+      ],
+      "dosage_strength": "Sesuai kemasan produk",
+      "dosage_form": "Balsam",
+      "dosage_and_forms": "Balsam",
+      "indications": "Meredakan pusing, masuk angin , pegal-pegal, nyeri sendi , keseleo, melegakan pernapasan, mabuk perjalanan, dan gatal-gatal karena gigitan serangga .",
+      "purpose": "Meredakan pusing, masuk angin , pegal-pegal, nyeri sendi , keseleo, melegakan pernapasan, mabuk perjalanan, dan gatal-gatal karena gigitan serangga .",
+      "usage": "Oleskan Balsem Lang pada area tubuh yang nyeri sebanyak 3–4 kali sehari. Apabila dibutuhkan, pengolesan dapat diulangi secukupnya.",
+      "ingredients": [
+        "Balsem Lang"
+      ],
+      "side_effects": [
+        "Balsem Lang umumnya jarang menimbulkan efek samping. Konsultasikan ke dokter jika timbul ruam, gatal, kemerahan, bengkak, atau rasa terbakar dan melepuh di kulit yang diolesi Balsem Lang."
+      ],
+      "warnings": [
+        "Ada beberapa hal yang harus Anda perhatikan sebelum menggunakan Balsem Lang, antara lain:"
+      ],
+      "contraindications": [
+        "Hipersensitivitas terhadap Balsem Lang."
+      ],
+      "storage_info": "Simpan pada suhu ruangan di bawah 30°C, hindari kelembapan dan sinar matahari langsung.",
+      "bpom_registration": "DBL10001014A1",
+      "aliases": [
+        "b4lsem l4ng",
+        "ba1sem 1ang",
+        "blsem lang",
+        "balsem lan",
+        "baisem iang",
+        "bals3m lang",
+        "balsem lang",
+        "bal5em lang",
+        "balsern lang"
+      ],
+      "common_misspellings": [
+        "b4lsem l4ng",
+        "ba1sem 1ang",
+        "baisem iang",
+        "bal5em lang",
+        "bals3m lang",
+        "balsem lan",
+        "balsern lang",
+        "blsem lang"
+      ],
+      "normalized_name": "balsemlang",
+      "normalized_generic": "balsemlang"
+    },
+    "extracted_text": "BALSEMEANG\nBALSEM LANG",
+    "alternative_suggestions": [],
+    "retake_prompt": null,
+    "match_priority": "brand_name",
+    "applied_algorithms": [
+      "Levenshtein Distance",
+      "Jaro-Winkler Similarity",
+      "RapidFuzz Token Set Ratio",
+      "Trigram / N-gram Similarity",
+      "OCR Character Typo Normalization"
+    ],
+    "roi_regions": [
+      {
+        "type": "primary_brand_header",
+        "text": "BALSEMEANG",
+        "confidence": 0.81,
+        "bbox": [
+          666,
+          235,
+          287,
+          104
+        ]
+      },
+      {
+        "type": "primary_brand_header",
+        "text": "BALSEM LANG",
+        "confidence": 0.87,
+        "bbox": [
+          613,
+          214,
+          251,
+          93
+        ]
+      }
+    ],
+    "clinical_assessment": {
+      "final_status": "green",
+      "status_id": "Aman Teridentifikasi",
+      "status_emoji": "🟢",
+      "headline": "No identified safety concern based on the information available.",
+      "confidence_percentage": 99,
+      "image_quality_score": 86,
+      "identity_decision": "Verified Match",
+      "is_officially_verified": true,
+      "critical_risks": [],
+      "caution_warnings": [],
+      "verification_checks": [
+        {
+          "layer": "Image Quality Gate",
+          "score": 86,
+          "status": "PASS",
+          "detail": "Kualitas visual memadai untuk analisis OCR"
+        },
+        {
+          "layer": "Official Reference Matching (BPOM)",
+          "status": "VERIFIED",
+          "decision": "Verified Match",
+          "confidence": 99,
+          "detail": "Terverifikasi pada basis data obat Indonesia (Skor: 99%)"
+        }
+      ],
+      "profile_completed": false,
+      "allergy_screen_passed": true,
+      "interaction_screen_passed": true,
+      "assessed_at": "2026-11-27T14:03:50.122570+00:00",
+      "limitations_notice": "Hasil skrining AI ini bukan merupakan pengganti nasihat medis profesional, resep dokter, atau konsultasi resmi dengan apoteker berlisensi."
+    },
+    "notes": [
+      "Kemasan obat dipindai: scan_packaging.jpg"
+    ]
+  },
+  {
+    "scan_id": "ad5457c8-4a30-445a-a5b6-bf15d9de9a14",
+    "user_id": "17f234cf-b56a-498e-8b8c-6e4126cb46af",
+    "user_name": "Rifqi Aunur Rahman",
+    "scanned_at": "2026-11-27T13:54:47.092708+00:00",
+    "scanned_at_formatted": "27 November 2026 20:54 WIB",
+    "identified": true,
+    "name": "Balsem Lang",
+    "medicine_name": "Balsem Lang",
+    "generic_name": "Balsem Lang",
+    "brand_names": [
+      "Balsem Lang"
+    ],
+    "category": "Obat herbal",
+    "bpom_class": "Obat Bebas (Hijau)",
+    "dosage_strength": "Sesuai kemasan produk",
+    "dosage_form": "Balsam",
+    "purpose": "Meredakan pusing, masuk angin , pegal-pegal, nyeri sendi , keseleo, melegakan pernapasan, mabuk perjalanan, dan gatal-gatal karena gigitan serangga .",
+    "usage": "Oleskan Balsem Lang pada area tubuh yang nyeri sebanyak 3–4 kali sehari. Apabila dibutuhkan, pengolesan dapat diulangi secukupnya.",
+    "ingredients": [
+      "Balsem Lang"
+    ],
+    "side_effects": [
+      "Balsem Lang umumnya jarang menimbulkan efek samping. Konsultasikan ke dokter jika timbul ruam, gatal, kemerahan, bengkak, atau rasa terbakar dan melepuh di kulit yang diolesi Balsem Lang."
+    ],
+    "warnings": [
+      "Ada beberapa hal yang harus Anda perhatikan sebelum menggunakan Balsem Lang, antara lain:"
+    ],
+    "contraindications": [
+      "Hipersensitivitas terhadap Balsem Lang."
+    ],
+    "storage_info": "Simpan pada suhu ruangan di bawah 30°C, hindari kelembapan dan sinar matahari langsung.",
+    "bpom_registration": "DBL10001014A1",
+    "bpom_status": "Terverifikasi Resmi BPOM",
+    "data_source": "Basis Data Resmi Obat & BPOM Indonesia",
+    "data_updated_at": "Oktober 2026",
+    "disclaimer": "Informasi ini bersifat edukasi dan bukan pengganti konsultasi dengan dokter atau apoteker. Jangan mengubah dosis tanpa arahan profesional kesehatan.",
+    "readability_status": "valid",
+    "readability_label": "Label Valid & Terbaca Jelas",
+    "is_safe_to_consume": true,
+    "risk_level": "Rendah",
+    "confidence_percentage": 98,
+    "status": "green",
+    "status_id": "Aman Teridentifikasi",
+    "status_emoji": "🟢",
+    "status_keamanan": "AMAN",
+    "confidence_score": 98.0,
+    "nama_produk": "Balsem Lang",
+    "golongan_bpom": "Obat Bebas (Hijau)",
+    "kekuatan_dosis": "Sesuai kemasan produk",
+    "bentuk_sediaan": "Balsam",
+    "nomor_registrasi_bpom": "DBL10001014A1",
+    "status_registrasi": "Terverifikasi Resmi BPOM",
+    "indikasi_medis": "Meredakan pusing, masuk angin , pegal-pegal, nyeri sendi , keseleo, melegakan pernapasan, mabuk perjalanan, dan gatal-gatal karena gigitan serangga .",
+    "aturan_penggunaan": "Oleskan Balsem Lang pada area tubuh yang nyeri sebanyak 3–4 kali sehari. Apabila dibutuhkan, pengolesan dapat diulangi secukupnya.",
+    "kandungan_zat_aktif": "Balsem Lang",
+    "informasi_penyimpanan": "Simpan pada suhu ruangan di bawah 30°C, hindari kelembapan dan sinar matahari langsung.",
+    "peringatan_keselamatan": "Ada beberapa hal yang harus Anda perhatikan sebelum menggunakan Balsem Lang, antara lain:",
+    "shelf_life_note": "No identified safety concern based on the information available.",
+    "recommendation": "Produk aman dan layak dikonsumsi sesuai indikasi dan aturan pakai yang tertera pada kemasan.",
+    "ocr_confidence": 0.87,
+    "match_confidence": 0.98,
+    "overall_confidence": 0.98,
+    "preprocessing_applied": [
+      "Decode Multi-format (JPG/PNG/WEBP)",
+      "Super-resolution Upscale (1.09x)",
+      "Konversi Grayscale",
+      "Normalisasi Pencahayaan & Reduksi Silau (Illumination Division)",
+      "Restorasi Ketajaman Teks (Unsharp Mask, Blur: 108.4)",
+      "Peningkatan Kontras Adaptif (CLAHE)",
+      "Pereduksi Derau (Bilateral Filter)",
+      "Thresholding Biner Adaptif"
+    ],
+    "skew_angle_corrected": 0.0,
+    "matched_drug": {
+      "id": "balsem-lang",
+      "nama_obat": "Balsem Lang",
+      "kategori_penyakit": "Demam & Nyeri",
+      "status_bpom": "Obat Bebas",
+      "merk": "Balsem Lang",
+      "sediaan": "Balsam",
+      "zat_aktif": "Balsem Lang",
+      "indikasi_kegunaan": "Meredakan pusing, masuk angin , pegal-pegal, nyeri sendi , keseleo, melegakan pernapasan, mabuk perjalanan, dan gatal-gatal karena gigitan serangga .",
+      "detail_lengkap": {
+        "dosis": "Oleskan Balsem Lang pada area tubuh yang nyeri sebanyak 3–4 kali sehari. Apabila dibutuhkan, pengolesan dapat diulangi secukupnya.",
+        "aturan_pakai": "Oleskan Balsem Lang pada area tubuh yang nyeri sebanyak 3–4 kali sehari. Apabila dibutuhkan, pengolesan dapat diulangi secukupnya.",
+        "efek_samping": [
+          "Balsem Lang umumnya jarang menimbulkan efek samping. Konsultasikan ke dokter jika timbul ruam, gatal, kemerahan, bengkak, atau rasa terbakar dan melepuh di kulit yang diolesi Balsem Lang."
+        ],
+        "kontraindikasi": [
+          "Hipersensitivitas terhadap Balsem Lang."
+        ],
+        "peringatan": [
+          "Ada beberapa hal yang harus Anda perhatikan sebelum menggunakan Balsem Lang, antara lain:"
+        ],
+        "cara_penyimpanan": "Simpan pada suhu ruangan di bawah 30°C, hindari kelembapan dan sinar matahari langsung.",
+        "nomor_bpom": "DBL10001014A1"
+      },
+      "name": "Balsem Lang",
+      "medicine_name": "Balsem Lang",
+      "generic_name": "Balsem Lang",
+      "category": "Obat herbal",
+      "categoryLabel": "Demam & Nyeri",
+      "category_icon": "🌡️",
+      "bpom_class": "Obat Bebas (Hijau)",
+      "brand_names": [
+        "Balsem Lang"
+      ],
+      "dosage_strength": "Sesuai kemasan produk",
+      "dosage_form": "Balsam",
+      "dosage_and_forms": "Balsam",
+      "indications": "Meredakan pusing, masuk angin , pegal-pegal, nyeri sendi , keseleo, melegakan pernapasan, mabuk perjalanan, dan gatal-gatal karena gigitan serangga .",
+      "purpose": "Meredakan pusing, masuk angin , pegal-pegal, nyeri sendi , keseleo, melegakan pernapasan, mabuk perjalanan, dan gatal-gatal karena gigitan serangga .",
+      "usage": "Oleskan Balsem Lang pada area tubuh yang nyeri sebanyak 3–4 kali sehari. Apabila dibutuhkan, pengolesan dapat diulangi secukupnya.",
+      "ingredients": [
+        "Balsem Lang"
+      ],
+      "side_effects": [
+        "Balsem Lang umumnya jarang menimbulkan efek samping. Konsultasikan ke dokter jika timbul ruam, gatal, kemerahan, bengkak, atau rasa terbakar dan melepuh di kulit yang diolesi Balsem Lang."
+      ],
+      "warnings": [
+        "Ada beberapa hal yang harus Anda perhatikan sebelum menggunakan Balsem Lang, antara lain:"
+      ],
+      "contraindications": [
+        "Hipersensitivitas terhadap Balsem Lang."
+      ],
+      "storage_info": "Simpan pada suhu ruangan di bawah 30°C, hindari kelembapan dan sinar matahari langsung.",
+      "bpom_registration": "DBL10001014A1",
+      "aliases": [
+        "b4lsem l4ng",
+        "ba1sem 1ang",
+        "blsem lang",
+        "balsem lan",
+        "baisem iang",
+        "bals3m lang",
+        "balsem lang",
+        "bal5em lang",
+        "balsern lang"
+      ],
+      "common_misspellings": [
+        "b4lsem l4ng",
+        "ba1sem 1ang",
+        "baisem iang",
+        "bal5em lang",
+        "bals3m lang",
+        "balsem lan",
+        "balsern lang",
+        "blsem lang"
+      ],
+      "normalized_name": "balsemlang",
+      "normalized_generic": "balsemlang"
+    },
+    "extracted_text": "BALSEM'LANG\nBALSEM LANG",
+    "alternative_suggestions": [],
+    "retake_prompt": null,
+    "match_priority": "brand_name",
+    "applied_algorithms": [
+      "Levenshtein Distance",
+      "Jaro-Winkler Similarity",
+      "RapidFuzz Token Set Ratio",
+      "Trigram / N-gram Similarity",
+      "OCR Character Typo Normalization"
+    ],
+    "roi_regions": [
+      {
+        "type": "primary_brand_header",
+        "text": "BALSEM'LANG",
+        "confidence": 0.79,
+        "bbox": [
+          850,
+          341,
+          169,
+          57
+        ]
+      },
+      {
+        "type": "primary_brand_header",
+        "text": "BALSEM LANG",
+        "confidence": 0.87,
+        "bbox": [
+          777,
+          311,
+          158,
+          55
+        ]
+      }
+    ],
+    "clinical_assessment": {
+      "final_status": "green",
+      "status_id": "Aman Teridentifikasi",
+      "status_emoji": "🟢",
+      "headline": "No identified safety concern based on the information available.",
+      "confidence_percentage": 98,
+      "image_quality_score": 83,
+      "identity_decision": "Verified Match",
+      "is_officially_verified": true,
+      "critical_risks": [],
+      "caution_warnings": [],
+      "verification_checks": [
+        {
+          "layer": "Image Quality Gate",
+          "score": 83,
+          "status": "PASS",
+          "detail": "Kualitas visual memadai untuk analisis OCR"
+        },
+        {
+          "layer": "Official Reference Matching (BPOM)",
+          "status": "VERIFIED",
+          "decision": "Verified Match",
+          "confidence": 98,
+          "detail": "Terverifikasi pada basis data obat Indonesia (Skor: 98%)"
+        }
+      ],
+      "profile_completed": false,
+      "allergy_screen_passed": true,
+      "interaction_screen_passed": true,
+      "assessed_at": "2026-11-27T13:54:48.478624+00:00",
+      "limitations_notice": "Hasil skrining AI ini bukan merupakan pengganti nasihat medis profesional, resep dokter, atau konsultasi resmi dengan apoteker berlisensi."
+    },
+    "notes": [
+      "Kemasan obat dipindai: scan_packaging.jpg"
+    ]
+  },
+  {
+    "scan_id": "097375e5-52bb-4781-9795-a5eb555b5fdc",
+    "user_id": "17f234cf-b56a-498e-8b8c-6e4126cb46af",
+    "user_name": "Rifqi Aunur Rahman",
+    "scanned_at": "2026-11-27T13:51:50.360673+00:00",
+    "scanned_at_formatted": "27 November 2026 20:51 WIB",
+    "identified": true,
+    "name": "Balsem Lang",
+    "medicine_name": "Balsem Lang",
+    "generic_name": "Balsem Lang",
+    "brand_names": [
+      "Balsem Lang"
+    ],
+    "category": "Obat herbal",
+    "bpom_class": "Obat Bebas (Hijau)",
+    "dosage_strength": "Sesuai kemasan produk",
+    "dosage_form": "Balsam",
+    "purpose": "Meredakan pusing, masuk angin , pegal-pegal, nyeri sendi , keseleo, melegakan pernapasan, mabuk perjalanan, dan gatal-gatal karena gigitan serangga .",
+    "usage": "Oleskan Balsem Lang pada area tubuh yang nyeri sebanyak 3–4 kali sehari. Apabila dibutuhkan, pengolesan dapat diulangi secukupnya.",
+    "ingredients": [
+      "Balsem Lang"
+    ],
+    "side_effects": [
+      "Balsem Lang umumnya jarang menimbulkan efek samping. Konsultasikan ke dokter jika timbul ruam, gatal, kemerahan, bengkak, atau rasa terbakar dan melepuh di kulit yang diolesi Balsem Lang."
+    ],
+    "warnings": [
+      "Ada beberapa hal yang harus Anda perhatikan sebelum menggunakan Balsem Lang, antara lain:"
+    ],
+    "contraindications": [
+      "Hipersensitivitas terhadap Balsem Lang."
+    ],
+    "storage_info": "Simpan pada suhu ruangan di bawah 30°C, hindari kelembapan dan sinar matahari langsung.",
+    "bpom_registration": "DBL10001014A1",
+    "bpom_status": "Terverifikasi Resmi BPOM",
+    "data_source": "Basis Data Resmi Obat & BPOM Indonesia",
+    "data_updated_at": "Oktober 2026",
+    "disclaimer": "Informasi ini bersifat edukasi dan bukan pengganti konsultasi dengan dokter atau apoteker. Jangan mengubah dosis tanpa arahan profesional kesehatan.",
+    "readability_status": "valid",
+    "readability_label": "Label Valid & Terbaca Jelas",
+    "is_safe_to_consume": true,
+    "risk_level": "Rendah",
+    "confidence_percentage": 98,
+    "status": "green",
+    "status_id": "Aman Teridentifikasi",
+    "status_emoji": "🟢",
+    "status_keamanan": "AMAN",
+    "confidence_score": 98.2,
+    "nama_produk": "Balsem Lang",
+    "golongan_bpom": "Obat Bebas (Hijau)",
+    "kekuatan_dosis": "Sesuai kemasan produk",
+    "bentuk_sediaan": "Balsam",
+    "nomor_registrasi_bpom": "DBL10001014A1",
+    "status_registrasi": "Terverifikasi Resmi BPOM",
+    "indikasi_medis": "Meredakan pusing, masuk angin , pegal-pegal, nyeri sendi , keseleo, melegakan pernapasan, mabuk perjalanan, dan gatal-gatal karena gigitan serangga .",
+    "aturan_penggunaan": "Oleskan Balsem Lang pada area tubuh yang nyeri sebanyak 3–4 kali sehari. Apabila dibutuhkan, pengolesan dapat diulangi secukupnya.",
+    "kandungan_zat_aktif": "Balsem Lang",
+    "informasi_penyimpanan": "Simpan pada suhu ruangan di bawah 30°C, hindari kelembapan dan sinar matahari langsung.",
+    "peringatan_keselamatan": "Ada beberapa hal yang harus Anda perhatikan sebelum menggunakan Balsem Lang, antara lain:",
+    "shelf_life_note": "No identified safety concern based on the information available.",
+    "recommendation": "Produk aman dan layak dikonsumsi sesuai indikasi dan aturan pakai yang tertera pada kemasan.",
+    "ocr_confidence": 0.88,
+    "match_confidence": 0.98,
+    "overall_confidence": 0.98,
+    "preprocessing_applied": [
+      "Decode Multi-format (JPG/PNG/WEBP)",
+      "Super-resolution Upscale (1.09x)",
+      "Konversi Grayscale",
+      "Normalisasi Pencahayaan & Reduksi Silau (Illumination Division)",
+      "Restorasi Ketajaman Teks (Unsharp Mask, Blur: 121.5)",
+      "Peningkatan Kontras Adaptif (CLAHE)",
+      "Pereduksi Derau (Bilateral Filter)",
+      "Thresholding Biner Adaptif"
+    ],
+    "skew_angle_corrected": 0.0,
+    "matched_drug": {
+      "id": "balsem-lang",
+      "nama_obat": "Balsem Lang",
+      "kategori_penyakit": "Demam & Nyeri",
+      "status_bpom": "Obat Bebas",
+      "merk": "Balsem Lang",
+      "sediaan": "Balsam",
+      "zat_aktif": "Balsem Lang",
+      "indikasi_kegunaan": "Meredakan pusing, masuk angin , pegal-pegal, nyeri sendi , keseleo, melegakan pernapasan, mabuk perjalanan, dan gatal-gatal karena gigitan serangga .",
+      "detail_lengkap": {
+        "dosis": "Oleskan Balsem Lang pada area tubuh yang nyeri sebanyak 3–4 kali sehari. Apabila dibutuhkan, pengolesan dapat diulangi secukupnya.",
+        "aturan_pakai": "Oleskan Balsem Lang pada area tubuh yang nyeri sebanyak 3–4 kali sehari. Apabila dibutuhkan, pengolesan dapat diulangi secukupnya.",
+        "efek_samping": [
+          "Balsem Lang umumnya jarang menimbulkan efek samping. Konsultasikan ke dokter jika timbul ruam, gatal, kemerahan, bengkak, atau rasa terbakar dan melepuh di kulit yang diolesi Balsem Lang."
+        ],
+        "kontraindikasi": [
+          "Hipersensitivitas terhadap Balsem Lang."
+        ],
+        "peringatan": [
+          "Ada beberapa hal yang harus Anda perhatikan sebelum menggunakan Balsem Lang, antara lain:"
+        ],
+        "cara_penyimpanan": "Simpan pada suhu ruangan di bawah 30°C, hindari kelembapan dan sinar matahari langsung.",
+        "nomor_bpom": "DBL10001014A1"
+      },
+      "name": "Balsem Lang",
+      "medicine_name": "Balsem Lang",
+      "generic_name": "Balsem Lang",
+      "category": "Obat herbal",
+      "categoryLabel": "Demam & Nyeri",
+      "category_icon": "🌡️",
+      "bpom_class": "Obat Bebas (Hijau)",
+      "brand_names": [
+        "Balsem Lang"
+      ],
+      "dosage_strength": "Sesuai kemasan produk",
+      "dosage_form": "Balsam",
+      "dosage_and_forms": "Balsam",
+      "indications": "Meredakan pusing, masuk angin , pegal-pegal, nyeri sendi , keseleo, melegakan pernapasan, mabuk perjalanan, dan gatal-gatal karena gigitan serangga .",
+      "purpose": "Meredakan pusing, masuk angin , pegal-pegal, nyeri sendi , keseleo, melegakan pernapasan, mabuk perjalanan, dan gatal-gatal karena gigitan serangga .",
+      "usage": "Oleskan Balsem Lang pada area tubuh yang nyeri sebanyak 3–4 kali sehari. Apabila dibutuhkan, pengolesan dapat diulangi secukupnya.",
+      "ingredients": [
+        "Balsem Lang"
+      ],
+      "side_effects": [
+        "Balsem Lang umumnya jarang menimbulkan efek samping. Konsultasikan ke dokter jika timbul ruam, gatal, kemerahan, bengkak, atau rasa terbakar dan melepuh di kulit yang diolesi Balsem Lang."
+      ],
+      "warnings": [
+        "Ada beberapa hal yang harus Anda perhatikan sebelum menggunakan Balsem Lang, antara lain:"
+      ],
+      "contraindications": [
+        "Hipersensitivitas terhadap Balsem Lang."
+      ],
+      "storage_info": "Simpan pada suhu ruangan di bawah 30°C, hindari kelembapan dan sinar matahari langsung.",
+      "bpom_registration": "DBL10001014A1",
+      "aliases": [
+        "b4lsem l4ng",
+        "ba1sem 1ang",
+        "blsem lang",
+        "balsem lan",
+        "baisem iang",
+        "bals3m lang",
+        "balsem lang",
+        "bal5em lang",
+        "balsern lang"
+      ],
+      "common_misspellings": [
+        "b4lsem l4ng",
+        "ba1sem 1ang",
+        "baisem iang",
+        "bal5em lang",
+        "bals3m lang",
+        "balsem lan",
+        "balsern lang",
+        "blsem lang"
+      ],
+      "normalized_name": "balsemlang",
+      "normalized_generic": "balsemlang"
+    },
+    "extracted_text": "BALSEM LANG\nTerap",
+    "alternative_suggestions": [],
+    "retake_prompt": null,
+    "match_priority": "brand_name",
+    "applied_algorithms": [
+      "Levenshtein Distance",
+      "Jaro-Winkler Similarity",
+      "RapidFuzz Token Set Ratio",
+      "Trigram / N-gram Similarity",
+      "OCR Character Typo Normalization"
+    ],
+    "roi_regions": [
+      {
+        "type": "primary_brand_header",
+        "text": "BALSEM LANG",
+        "confidence": 0.89,
+        "bbox": [
+          614,
+          358,
+          144,
+          45
+        ]
+      },
+      {
+        "type": "body_metadata",
+        "text": "Terap",
+        "confidence": 0.79,
+        "bbox": [
+          709,
+          442,
+          42,
+          17
+        ]
+      }
+    ],
+    "clinical_assessment": {
+      "final_status": "green",
+      "status_id": "Aman Teridentifikasi",
+      "status_emoji": "🟢",
+      "headline": "No identified safety concern based on the information available.",
+      "confidence_percentage": 98,
+      "image_quality_score": 84,
+      "identity_decision": "Verified Match",
+      "is_officially_verified": true,
+      "critical_risks": [],
+      "caution_warnings": [],
+      "verification_checks": [
+        {
+          "layer": "Image Quality Gate",
+          "score": 84,
+          "status": "PASS",
+          "detail": "Kualitas visual memadai untuk analisis OCR"
+        },
+        {
+          "layer": "Official Reference Matching (BPOM)",
+          "status": "VERIFIED",
+          "decision": "Verified Match",
+          "confidence": 98,
+          "detail": "Terverifikasi pada basis data obat Indonesia (Skor: 98%)"
+        }
+      ],
+      "profile_completed": false,
+      "allergy_screen_passed": true,
+      "interaction_screen_passed": true,
+      "assessed_at": "2026-11-27T13:51:51.577701+00:00",
+      "limitations_notice": "Hasil skrining AI ini bukan merupakan pengganti nasihat medis profesional, resep dokter, atau konsultasi resmi dengan apoteker berlisensi."
+    },
+    "notes": [
+      "Kemasan obat dipindai: scan_packaging.jpg"
+    ]
+  },
+  {
+    "scan_id": "d2fe77c2-a4c7-4d78-ba79-184027bb00dd",
+    "user_id": "17f234cf-b56a-498e-8b8c-6e4126cb46af",
+    "user_name": "Rifqi Aunur Rahman",
+    "scanned_at": "2026-11-27T13:47:00.946169+00:00",
+    "scanned_at_formatted": "27 November 2026 20:47 WIB",
+    "identified": true,
+    "name": "Balsem Lang",
+    "medicine_name": "Balsem Lang",
+    "generic_name": "Balsem Lang",
+    "brand_names": [
+      "Balsem Lang"
+    ],
+    "category": "Obat herbal",
+    "bpom_class": "Obat Bebas (Hijau)",
+    "dosage_strength": "Sesuai kemasan produk",
+    "dosage_form": "Balsam",
+    "purpose": "Meredakan pusing, masuk angin , pegal-pegal, nyeri sendi , keseleo, melegakan pernapasan, mabuk perjalanan, dan gatal-gatal karena gigitan serangga .",
+    "usage": "Oleskan Balsem Lang pada area tubuh yang nyeri sebanyak 3–4 kali sehari. Apabila dibutuhkan, pengolesan dapat diulangi secukupnya.",
+    "ingredients": [
+      "Balsem Lang"
+    ],
+    "side_effects": [
+      "Balsem Lang umumnya jarang menimbulkan efek samping. Konsultasikan ke dokter jika timbul ruam, gatal, kemerahan, bengkak, atau rasa terbakar dan melepuh di kulit yang diolesi Balsem Lang."
+    ],
+    "warnings": [
+      "Ada beberapa hal yang harus Anda perhatikan sebelum menggunakan Balsem Lang, antara lain:"
+    ],
+    "contraindications": [
+      "Hipersensitivitas terhadap Balsem Lang."
+    ],
+    "storage_info": "Simpan pada suhu ruangan di bawah 30°C, hindari kelembapan dan sinar matahari langsung.",
+    "bpom_registration": "DBL10001014A1",
+    "bpom_status": "Terverifikasi Resmi BPOM",
+    "data_source": "Basis Data Resmi Obat & BPOM Indonesia",
+    "data_updated_at": "Oktober 2026",
+    "disclaimer": "Informasi ini bersifat edukasi dan bukan pengganti konsultasi dengan dokter atau apoteker. Jangan mengubah dosis tanpa arahan profesional kesehatan.",
+    "readability_status": "valid",
+    "readability_label": "Label Valid & Terbaca Jelas",
+    "is_safe_to_consume": true,
+    "risk_level": "Rendah",
+    "confidence_percentage": 92,
+    "status": "green",
+    "status_id": "Aman Teridentifikasi",
+    "status_emoji": "🟢",
+    "status_keamanan": "AMAN",
+    "confidence_score": 92.4,
+    "nama_produk": "Balsem Lang",
+    "golongan_bpom": "Obat Bebas (Hijau)",
+    "kekuatan_dosis": "Sesuai kemasan produk",
+    "bentuk_sediaan": "Balsam",
+    "nomor_registrasi_bpom": "DBL10001014A1",
+    "status_registrasi": "Terverifikasi Resmi BPOM",
+    "indikasi_medis": "Meredakan pusing, masuk angin , pegal-pegal, nyeri sendi , keseleo, melegakan pernapasan, mabuk perjalanan, dan gatal-gatal karena gigitan serangga .",
+    "aturan_penggunaan": "Oleskan Balsem Lang pada area tubuh yang nyeri sebanyak 3–4 kali sehari. Apabila dibutuhkan, pengolesan dapat diulangi secukupnya.",
+    "kandungan_zat_aktif": "Balsem Lang",
+    "informasi_penyimpanan": "Simpan pada suhu ruangan di bawah 30°C, hindari kelembapan dan sinar matahari langsung.",
+    "peringatan_keselamatan": "Ada beberapa hal yang harus Anda perhatikan sebelum menggunakan Balsem Lang, antara lain:",
+    "shelf_life_note": "No identified safety concern based on the information available.",
+    "recommendation": "Produk aman dan layak dikonsumsi sesuai indikasi dan aturan pakai yang tertera pada kemasan.",
+    "ocr_confidence": 0.76,
+    "match_confidence": 0.92,
+    "overall_confidence": 0.92,
+    "preprocessing_applied": [
+      "Decode Multi-format (JPG/PNG/WEBP)",
+      "Super-resolution Upscale (1.09x)",
+      "Konversi Grayscale",
+      "Normalisasi Pencahayaan & Reduksi Silau (Illumination Division)",
+      "Restorasi Ketajaman Teks (Unsharp Mask, Blur: 138.0)",
+      "Peningkatan Kontras Adaptif (CLAHE)",
+      "Pereduksi Derau (Bilateral Filter)",
+      "Thresholding Biner Adaptif"
+    ],
+    "skew_angle_corrected": 0.0,
+    "matched_drug": {
+      "id": "balsem-lang",
+      "nama_obat": "Balsem Lang",
+      "kategori_penyakit": "Demam & Nyeri",
+      "status_bpom": "Obat Bebas",
+      "merk": "Balsem Lang",
+      "sediaan": "Balsam",
+      "zat_aktif": "Balsem Lang",
+      "indikasi_kegunaan": "Meredakan pusing, masuk angin , pegal-pegal, nyeri sendi , keseleo, melegakan pernapasan, mabuk perjalanan, dan gatal-gatal karena gigitan serangga .",
+      "detail_lengkap": {
+        "dosis": "Oleskan Balsem Lang pada area tubuh yang nyeri sebanyak 3–4 kali sehari. Apabila dibutuhkan, pengolesan dapat diulangi secukupnya.",
+        "aturan_pakai": "Oleskan Balsem Lang pada area tubuh yang nyeri sebanyak 3–4 kali sehari. Apabila dibutuhkan, pengolesan dapat diulangi secukupnya.",
+        "efek_samping": [
+          "Balsem Lang umumnya jarang menimbulkan efek samping. Konsultasikan ke dokter jika timbul ruam, gatal, kemerahan, bengkak, atau rasa terbakar dan melepuh di kulit yang diolesi Balsem Lang."
+        ],
+        "kontraindikasi": [
+          "Hipersensitivitas terhadap Balsem Lang."
+        ],
+        "peringatan": [
+          "Ada beberapa hal yang harus Anda perhatikan sebelum menggunakan Balsem Lang, antara lain:"
+        ],
+        "cara_penyimpanan": "Simpan pada suhu ruangan di bawah 30°C, hindari kelembapan dan sinar matahari langsung.",
+        "nomor_bpom": "DBL10001014A1"
+      },
+      "name": "Balsem Lang",
+      "medicine_name": "Balsem Lang",
+      "generic_name": "Balsem Lang",
+      "category": "Obat herbal",
+      "categoryLabel": "Demam & Nyeri",
+      "category_icon": "🌡️",
+      "bpom_class": "Obat Bebas (Hijau)",
+      "brand_names": [
+        "Balsem Lang"
+      ],
+      "dosage_strength": "Sesuai kemasan produk",
+      "dosage_form": "Balsam",
+      "dosage_and_forms": "Balsam",
+      "indications": "Meredakan pusing, masuk angin , pegal-pegal, nyeri sendi , keseleo, melegakan pernapasan, mabuk perjalanan, dan gatal-gatal karena gigitan serangga .",
+      "purpose": "Meredakan pusing, masuk angin , pegal-pegal, nyeri sendi , keseleo, melegakan pernapasan, mabuk perjalanan, dan gatal-gatal karena gigitan serangga .",
+      "usage": "Oleskan Balsem Lang pada area tubuh yang nyeri sebanyak 3–4 kali sehari. Apabila dibutuhkan, pengolesan dapat diulangi secukupnya.",
+      "ingredients": [
+        "Balsem Lang"
+      ],
+      "side_effects": [
+        "Balsem Lang umumnya jarang menimbulkan efek samping. Konsultasikan ke dokter jika timbul ruam, gatal, kemerahan, bengkak, atau rasa terbakar dan melepuh di kulit yang diolesi Balsem Lang."
+      ],
+      "warnings": [
+        "Ada beberapa hal yang harus Anda perhatikan sebelum menggunakan Balsem Lang, antara lain:"
+      ],
+      "contraindications": [
+        "Hipersensitivitas terhadap Balsem Lang."
+      ],
+      "storage_info": "Simpan pada suhu ruangan di bawah 30°C, hindari kelembapan dan sinar matahari langsung.",
+      "bpom_registration": "DBL10001014A1",
+      "aliases": [
+        "b4lsem l4ng",
+        "ba1sem 1ang",
+        "blsem lang",
+        "balsem lan",
+        "baisem iang",
+        "bals3m lang",
+        "balsem lang",
+        "bal5em lang",
+        "balsern lang"
+      ],
+      "common_misspellings": [
+        "b4lsem l4ng",
+        "ba1sem 1ang",
+        "baisem iang",
+        "bal5em lang",
+        "bals3m lang",
+        "balsem lan",
+        "balsern lang",
+        "blsem lang"
+      ],
+      "normalized_name": "balsemlang",
+      "normalized_generic": "balsemlang"
+    },
+    "extracted_text": "BALSEMLANG\n2754",
+    "alternative_suggestions": [],
+    "retake_prompt": null,
+    "match_priority": "brand_name",
+    "applied_algorithms": [
+      "Levenshtein Distance",
+      "Jaro-Winkler Similarity",
+      "RapidFuzz Token Set Ratio",
+      "Trigram / N-gram Similarity",
+      "OCR Character Typo Normalization"
+    ],
+    "roi_regions": [
+      {
+        "type": "primary_brand_header",
+        "text": "BALSEMLANG",
+        "confidence": 0.9,
+        "bbox": [
+          559,
+          246,
+          125,
+          42
+        ]
+      },
+      {
+        "type": "primary_brand_header",
+        "text": "2754",
+        "confidence": 0.62,
+        "bbox": [
+          395,
+          529,
+          65,
+          40
+        ]
+      }
+    ],
+    "clinical_assessment": {
+      "final_status": "green",
+      "status_id": "Aman Teridentifikasi",
+      "status_emoji": "🟢",
+      "headline": "No identified safety concern based on the information available.",
+      "confidence_percentage": 92,
+      "image_quality_score": 72,
+      "identity_decision": "Verified Match",
+      "is_officially_verified": true,
+      "critical_risks": [],
+      "caution_warnings": [],
+      "verification_checks": [
+        {
+          "layer": "Image Quality Gate",
+          "score": 72,
+          "status": "PASS",
+          "detail": "Kualitas visual memadai untuk analisis OCR"
+        },
+        {
+          "layer": "Official Reference Matching (BPOM)",
+          "status": "VERIFIED",
+          "decision": "Verified Match",
+          "confidence": 92,
+          "detail": "Terverifikasi pada basis data obat Indonesia (Skor: 92%)"
+        }
+      ],
+      "profile_completed": false,
+      "allergy_screen_passed": true,
+      "interaction_screen_passed": true,
+      "assessed_at": "2026-11-27T13:47:05.005980+00:00",
+      "limitations_notice": "Hasil skrining AI ini bukan merupakan pengganti nasihat medis profesional, resep dokter, atau konsultasi resmi dengan apoteker berlisensi."
+    },
+    "notes": [
+      "Kemasan obat dipindai: scan_packaging.jpg"
+    ]
+  },
+  {
     "scan_id": "fcee6278-782b-402f-868c-1dc3c7e0cf67",
     "user_id": null,
     "user_name": null,
