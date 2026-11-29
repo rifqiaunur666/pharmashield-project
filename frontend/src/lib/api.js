@@ -14,7 +14,7 @@ const getBaseUrl = () => {
   }
   // Fallback for Vercel deployment when env var is not set in project settings
   if (typeof window !== 'undefined' && window.location.hostname.includes('vercel.app')) {
-    return 'https://profiles-shepherd-suburban-flights.trycloudflare.com';
+    return 'https://calls-stood-promise-exceed.trycloudflare.com';
   }
   // Local dev only
   return 'http://127.0.0.1:8000';
